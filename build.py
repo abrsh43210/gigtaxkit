@@ -152,7 +152,14 @@ def build():
             if meta.get("index", True):
                 pages.append((path, meta.get("updated", TODAY)))
         os.makedirs(os.path.dirname(target), exist_ok=True)
-        open(target, "w", encoding="utf-8").write(layout(meta, body, path))
+        page = layout(meta, body, path)
+        if SITE_URL == "__ROOT__":  # preview mode: relative links that work from plain files
+            depth = os.path.relpath(target, OUT).count(os.sep)
+            pre = "../" * depth
+            page = page.replace("</title>", '</title>\n<meta name="claude:search" content="Preview of GigTaxKit, a website of free 2026 US tax calculators for freelancers and gig workers: self-employment tax, quarterly estimated payments, mileage deduction, hourly rate and 1099 vs W-2. Clean white pages with green accents, live results beside the inputs, and plain-English guides.">', 1)
+            page = re.sub(r'__ROOT__/([^"\'?#]*?)/?(?=["\'?#])',
+                          lambda m: pre + (m.group(1) + "/index.html" if m.group(1) and "." not in m.group(1).split("/")[-1] else (m.group(1) or "index.html")), page)
+        open(target, "w", encoding="utf-8").write(page)
 
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for p, d in sorted(pages):

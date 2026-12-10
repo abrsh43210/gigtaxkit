@@ -93,7 +93,7 @@
     var p = new URLSearchParams();
     ids.forEach(function (id) { var el = document.getElementById(id); if (!el) return;
       var v = el.type === "checkbox" ? (el.checked ? "1" : "") : el.value; if (v !== "") p.set(id, v); });
-    history.replaceState(null, "", location.pathname + (p.toString() ? "?" + p : ""));
+    try { history.replaceState(null, "", location.pathname + (p.toString() ? "?" + p : "")); } catch (e) {}
   }
   function loadUrl(ids) {
     var p = new URLSearchParams(location.search), any = false;
