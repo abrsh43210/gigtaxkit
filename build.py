@@ -136,6 +136,9 @@ def build():
     shutil.copytree(os.path.join(SRC, "assets"), os.path.join(OUT, "assets"))
     for f in ("favicon.svg",):
         shutil.copy(os.path.join(SRC, f), os.path.join(OUT, f))
+    static = os.path.join(SRC, "static")  # files served as-is at the site root (e.g. Search Console verification)
+    for f in os.listdir(static) if os.path.isdir(static) else []:
+        shutil.copy(os.path.join(static, f), os.path.join(OUT, f))
     pages = []
     for name in sorted(os.listdir(os.path.join(SRC, "pages"))):
         if not name.endswith(".html"):
