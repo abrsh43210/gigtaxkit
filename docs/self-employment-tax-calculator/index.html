@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Self-Employment Tax Calculator 2026 (1099 + Income Tax) | GigTaxKit</title>
+<meta name="description" content="Free 2026 self-employment tax calculator. Enter your 1099 or Schedule C profit to see Social Security, Medicare, federal income tax and the QBI deduction, line by line.">
+<link rel="canonical" href="https://abrsh43210.github.io/gigtaxkit/self-employment-tax-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GigTaxKit">
+<meta property="og:title" content="Self-Employment Tax Calculator 2026 (1099 + Income Tax)">
+<meta property="og:description" content="Free 2026 self-employment tax calculator. Enter your 1099 or Schedule C profit to see Social Security, Medicare, federal income tax and the QBI deduction, line by line.">
+<meta property="og:url" content="https://abrsh43210.github.io/gigtaxkit/self-employment-tax-calculator/">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0b6e4f">
+<link rel="icon" href="https://abrsh43210.github.io/gigtaxkit/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://abrsh43210.github.io/gigtaxkit/assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Self-Employment Tax Calculator 2026 (1099 + Income Tax)", "url": "https://abrsh43210.github.io/gigtaxkit/self-employment-tax-calculator/", "description": "Free 2026 self-employment tax calculator. Enter your 1099 or Schedule C profit to see Social Security, Medicare, federal income tax and the QBI deduction, line by line.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the self-employment tax rate for 2026?", "acceptedAnswer": {"@type": "Answer", "text": "15.3% of net earnings from self-employment: 12.4% for Social Security (on the first $184,500) plus 2.9% for Medicare. Net earnings are 92.35% of your profit, so the rate works out to about 14.1% of profit for most people."}}, {"@type": "Question", "name": "Do I owe self-employment tax if I made less than $400?", "acceptedAnswer": {"@type": "Answer", "text": "No. If your net earnings from self-employment are under $400 for the year, you owe no SE tax. You may still owe income tax on that profit, and you still have to report it."}}, {"@type": "Question", "name": "Do I pay self-employment tax if I also have a W-2 job?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, on your side profit. The only link is the Social Security cap. Your W-2 wages count toward the $184,500 limit first, so someone with a high salary pays less of the 12.4% part on their side income."}}, {"@type": "Question", "name": "Is the 1099 income from DoorDash, Uber or Upwork treated the same way?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Payments reported on Form 1099-NEC or 1099-K for gig work are business income. They go on Schedule C, and the profit is subject to both SE tax and income tax. See our guide for drivers."}}, {"@type": "Question", "name": "How do I pay this tax?", "acceptedAnswer": {"@type": "Answer", "text": "Usually in four quarterly estimated payments through IRS Direct Pay or your IRS online account. Use the quarterly estimated tax calculator to see each payment."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap"><a class="logo" href="https://abrsh43210.github.io/gigtaxkit/">Gig<span>Tax</span>Kit</a><nav class="main"><a href="https://abrsh43210.github.io/gigtaxkit/">Tools</a><a href="https://abrsh43210.github.io/gigtaxkit/self-employment-tax-calculator/" aria-current=page>Self-employment tax</a><a href="https://abrsh43210.github.io/gigtaxkit/quarterly-estimated-tax-calculator/">Quarterly taxes</a><a href="https://abrsh43210.github.io/gigtaxkit/mileage-deduction-calculator/">Mileage</a><a href="https://abrsh43210.github.io/gigtaxkit/guides/">Guides</a></nav></div></header>
+<main id="main"><div class="wrap"><div class="grid"><article><div class="crumbs"><a href="https://abrsh43210.github.io/gigtaxkit/">Home</a></div>
+<h1>Self-Employment Tax Calculator for 2026</h1>
+<p class="lede">Enter what you earned as a freelancer, contractor or gig worker. You get your self-employment tax, your federal income tax and the total you should plan to pay, with every step shown.</p>
+<p class="updated">Updated December 10, 2026</p>
+
+<section class="tool" aria-label="Calculator">
+  <div class="fields">
+    <div><label for="status">Filing status</label>
+      <select id="status"><option value="single">Single</option><option value="mfj">Married filing jointly</option><option value="hoh">Head of household</option><option value="mfs">Married filing separately</option></select></div>
+    <div><label for="income">1099 / business income <span class="hint">Gross, before expenses</span></label><div class="money"><input id="income" inputmode="decimal" value="60000"></div></div>
+    <div><label for="expenses">Business expenses <span class="hint">Mileage, phone, supplies, fees...</span></label><div class="money"><input id="expenses" inputmode="decimal" value="0"></div></div>
+    <div><label for="wages">W-2 wages, if any <span class="hint">Your job's box 1 (spouse's too if joint)</span></label><div class="money"><input id="wages" inputmode="decimal" value="0"></div></div>
+    <div><label for="withholding">Tax already withheld or paid <span class="hint">W-2 withholding + estimated payments</span></label><div class="money"><input id="withholding" inputmode="decimal" value="0"></div></div>
+  </div>
+  <div class="results" aria-live="polite">
+    <div class="big">
+      <div class="stat"><b id="o-total">-</b><small>Total federal tax</small></div>
+      <div class="stat alt"><b id="o-se">-</b><small>Self-employment tax</small></div>
+      <div class="stat alt"><b id="o-it">-</b><small>Federal income tax</small></div>
+      <div class="stat alt"><b id="o-save">-</b><small>Set aside from each 1099 dollar</small></div>
+    </div>
+    <table>
+      <tbody id="o-table"></tbody>
+    </table>
+    <p id="o-msg" class="note" hidden></p>
+  </div>
+</section>
+
+<h2>How this calculator works</h2>
+<p>Self-employed people pay two federal taxes on their profit. The first is <strong>self-employment (SE) tax</strong>, which is Social Security and Medicare. An employer would normally pay half of it for you, so you pay both halves. The second is ordinary <strong>federal income tax</strong>, the same tax everyone pays. The calculator works through the same steps as IRS Schedule SE and Form 1040:</p>
+<ol>
+  <li><strong>Net profit</strong> is your income minus your business expenses. This is the bottom line of Schedule C.</li>
+  <li><strong>Net earnings from self-employment</strong> is 92.35% of that profit. The 7.65% cut stands in for the employer half of payroll tax, which employees never see on their pay.</li>
+  <li><strong>Social Security</strong> is 12.4% of net earnings, but only up to the 2026 wage base of $184,500. Any W-2 wages you earned use up part of that $184,500 first.</li>
+  <li><strong>Medicare</strong> is 2.9% of all net earnings, with no cap. If your earnings pass $200,000 (single) or $250,000 (joint), an extra 0.9% Additional Medicare Tax applies above that line.</li>
+  <li><strong>Half of your SE tax</strong> is subtracted from your income before income tax is figured. You don't have to itemize to get this.</li>
+  <li>The <strong>standard deduction</strong> ($16,100 single, $32,200 joint, $24,150 head of household for 2026) and the <strong>qualified business income (QBI) deduction</strong> come off next. QBI is generally 20% of your business profit. It is capped at 20% of your taxable income, and it shrinks once taxable income passes $201,775 (single) or $403,500 (joint).</li>
+  <li>What's left is taxed using the 2026 brackets, from 10% to 37%.</li>
+</ol>
+
+<h2>A worked example</h2>
+<p>Maria is single and does freelance graphic design. In 2026 she bills $68,000 and spends $8,000 on software, a new laptop and her home office, so her profit is $60,000. She has no other job.</p>
+<table>
+  <tbody>
+    <tr><td>Net profit</td><td class="n">$60,000</td></tr>
+    <tr><td>× 92.35% = net earnings from self-employment</td><td class="n">$55,410</td></tr>
+    <tr><td>Social Security (12.4%)</td><td class="n">$6,871</td></tr>
+    <tr><td>Medicare (2.9%)</td><td class="n">$1,607</td></tr>
+    <tr class="total"><td>Self-employment tax</td><td class="n">$8,478</td></tr>
+    <tr><td>Adjusted gross income ($60,000 minus half of SE tax)</td><td class="n">$55,761</td></tr>
+    <tr><td>Standard deduction</td><td class="n">−$16,100</td></tr>
+    <tr><td>QBI deduction (20%, capped by taxable income)</td><td class="n">−$7,932</td></tr>
+    <tr><td>Taxable income</td><td class="n">$31,729</td></tr>
+    <tr class="total"><td>Federal income tax</td><td class="n">$3,559</td></tr>
+    <tr class="total"><td>Total federal tax</td><td class="n">$12,037</td></tr>
+  </tbody>
+</table>
+<p>That is about <strong>20% of her profit</strong>. Notice that SE tax ($8,478) is more than twice her income tax. This surprises a lot of first-year freelancers. The QBI deduction lowers income tax, but nothing lowers SE tax except more business expenses.</p>
+
+<h2>What this calculator leaves out</h2>
+<ul>
+  <li><strong>State and local income tax.</strong> Most states add 3% to 7%. Nine states, including Texas, Florida, Nevada, Washington and Tennessee, have no tax on wage and business income.</li>
+  <li><strong>Itemized deductions and credits.</strong> The child tax credit, the earned income credit and education credits can lower your bill a lot. The estimate assumes the standard deduction and no credits.</li>
+  <li><strong>Other adjustments.</strong> These include SEP-IRA or solo 401(k) contributions, the self-employed health insurance deduction and HSA contributions. Each one lowers income tax, so the estimate is on the high side if you use them.</li>
+  <li><strong>Specified service businesses above the QBI threshold.</strong> Once your taxable income is in the phase-in range, the calculator assumes you pay no W-2 wages to employees. For most solo freelancers that is true, and the QBI deduction shrinks toward zero.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<div class="faq">
+<details><summary>What is the self-employment tax rate for 2026?</summary><p>15.3% of net earnings from self-employment: 12.4% for Social Security (on the first $184,500) plus 2.9% for Medicare. Net earnings are 92.35% of your profit, so the rate works out to about 14.1% of profit for most people.</p></details>
+<details><summary>Do I owe self-employment tax if I made less than $400?</summary><p>No. If your net earnings from self-employment are under $400 for the year, you owe no SE tax. You may still owe income tax on that profit, and you still have to report it.</p></details>
+<details><summary>Do I pay self-employment tax if I also have a W-2 job?</summary><p>Yes, on your side profit. The only link is the Social Security cap. Your W-2 wages count toward the $184,500 limit first, so someone with a high salary pays less of the 12.4% part on their side income.</p></details>
+<details><summary>Is the 1099 income from DoorDash, Uber or Upwork treated the same way?</summary><p>Yes. Payments reported on Form 1099-NEC or 1099-K for gig work are business income. They go on Schedule C, and the profit is subject to both SE tax and income tax. See our <a href="https://abrsh43210.github.io/gigtaxkit/guides/gig-driver-taxes/">guide for drivers</a>.</p></details>
+<details><summary>How do I pay this tax?</summary><p>Usually in four quarterly estimated payments through IRS Direct Pay or your IRS online account. Use the <a href="https://abrsh43210.github.io/gigtaxkit/quarterly-estimated-tax-calculator/">quarterly estimated tax calculator</a> to see each payment.</p></details>
+</div>
+
+<p class="sources">Sources: <a href="https://www.irs.gov/businesses/small-businesses-self-employed/self-employment-tax-social-security-and-medicare-taxes" rel="nofollow">IRS, Self-Employment Tax</a>; <a href="https://www.irs.gov/forms-pubs/about-schedule-se-form-1040" rel="nofollow">Schedule SE</a>; <a href="https://taxfoundation.org/data/all/federal/2026-tax-brackets/" rel="nofollow">Tax Foundation, 2026 Tax Brackets (IRS Rev. Proc. 2025-32)</a>; <a href="https://www.ssa.gov/oact/cola/cbb.html" rel="nofollow">SSA contribution and benefit base</a>. This is an estimate for planning, not tax advice.</p>
+
+<script src="https://abrsh43210.github.io/gigtaxkit/assets/tax.js"></script>
+<script>
+(function(){
+  var G=GTK, f=G.fmt;
+  function run(){
+    var profit=Math.max(0,G.num("income")-G.num("expenses"));
+    var o={status:G.val("status"),profit:profit,wages:G.num("wages"),withholding:G.num("withholding")};
+    var r=G.estimate(o), side=G.taxOnSideIncome(o);
+    document.getElementById("o-total").textContent=f(r.total);
+    document.getElementById("o-se").textContent=f(r.seTax+r.addlMed);
+    document.getElementById("o-it").textContent=f(r.incomeTax);
+    var inc=G.num("income");
+    document.getElementById("o-save").textContent=inc>0?G.pct(side.extra/inc,0):"-";
+    var rows=[
+      ["Net profit (income − expenses)",profit],
+      ["Net earnings from self-employment (92.35%)",r.nese],
+      ["Social Security part of SE tax",r.seSS],
+      ["Medicare part of SE tax",r.seMed]];
+    if(r.addlMed>0) rows.push(["Additional Medicare Tax (0.9%)",r.addlMed]);
+    rows=rows.concat([
+      ["Deduction for half of SE tax",-r.halfSE],
+      ["Adjusted gross income",r.agi],
+      ["Standard deduction",-r.deduction],
+      ["QBI deduction"+(r.qbiPhase>0?" (reduced: income above threshold)":""),-r.qbi],
+      ["Taxable income",r.taxable],
+      ["Federal income tax (top bracket "+Math.round(r.marginal*100)+"%)",r.incomeTax],
+      ["Total federal tax",r.total,1],
+      ["Already withheld or paid",-r.withholding],
+      [r.balance>=0?"Estimated amount still owed":"Estimated refund",Math.abs(r.balance),1]]);
+    document.getElementById("o-table").innerHTML=rows.map(function(x){
+      return '<tr'+(x[2]?' class="total"':'')+'><td>'+x[0]+'</td><td class="n">'+f(x[1])+'</td></tr>';}).join("");
+    var m=document.getElementById("o-msg");
+    if(r.nese===0&&profit>0){m.hidden=false;m.textContent="Your net earnings are under $400, so no self-employment tax is due. Income tax may still apply.";}
+    else if(r.balance>=1000&&r.withholding<r.total){m.hidden=false;m.innerHTML="You may owe $1,000 or more for the year. The IRS expects quarterly payments when that happens. <a href='https://abrsh43210.github.io/gigtaxkit/quarterly-estimated-tax-calculator/?status="+o.status+"&profit="+Math.round(profit)+"&wages="+Math.round(o.wages)+"'>Plan your quarterly payments</a>.";}
+    else m.hidden=true;
+  }
+  G.wire(["status","income","expenses","wages","withholding"],run);
+})();
+</script>
+</article><aside class="side"><div class="card"><h3>Free calculators</h3><ul><li><a href="https://abrsh43210.github.io/gigtaxkit/quarterly-estimated-tax-calculator/">Quarterly Estimated Tax Calculator</a></li><li><a href="https://abrsh43210.github.io/gigtaxkit/mileage-deduction-calculator/">Mileage Deduction Calculator</a></li><li><a href="https://abrsh43210.github.io/gigtaxkit/freelance-hourly-rate-calculator/">Freelance Hourly Rate Calculator</a></li><li><a href="https://abrsh43210.github.io/gigtaxkit/1099-vs-w2-calculator/">1099 vs. W-2 Job Calculator</a></li></ul>
+<h3 style="margin-top:18px">Guides</h3><ul><li><a href="https://abrsh43210.github.io/gigtaxkit/guides/quarterly-estimated-tax-due-dates/">Quarterly Estimated Tax Due Dates for 2026 and 2027</a></li><li><a href="https://abrsh43210.github.io/gigtaxkit/guides/how-much-to-save-for-taxes-1099/">How Much Should You Save for Taxes on 1099 Income?</a></li><li><a href="https://abrsh43210.github.io/gigtaxkit/guides/gig-driver-taxes/">Taxes for Rideshare and Delivery Drivers</a></li></ul></div></aside></div></div></main>
+<footer class="site"><div class="wrap">
+<p><a href="https://abrsh43210.github.io/gigtaxkit/about/">About</a><a href="https://abrsh43210.github.io/gigtaxkit/contact/">Contact</a><a href="https://abrsh43210.github.io/gigtaxkit/privacy-policy/">Privacy Policy</a><a href="https://abrsh43210.github.io/gigtaxkit/terms/">Terms &amp; Disclaimer</a><a href="https://abrsh43210.github.io/gigtaxkit/guides/">Guides</a></p>
+<p>&copy; 2026 GigTaxKit. Free estimates for US freelancers, contractors and gig workers. Not tax, legal or financial advice. Figures are for federal tax year 2026 and come from IRS and SSA publications.</p>
+</div></footer>
+</body>
+</html>

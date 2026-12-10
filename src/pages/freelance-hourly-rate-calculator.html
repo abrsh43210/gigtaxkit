@@ -1,0 +1,77 @@
+<!--{"path":"/freelance-hourly-rate-calculator/","kind":"tool","updated":"2026-12-10",
+"title":"Freelance Hourly Rate Calculator (After Taxes and Time Off)",
+"description":"Find the hourly rate you need as a freelancer or contractor to reach your take-home pay goal after self-employment tax, income tax, expenses, unbillable hours and time off."}-->
+<h1>Freelance Hourly Rate Calculator</h1>
+<p class="lede">Start with the money you want to keep and work backward. This calculator adds back self-employment tax, federal income tax, an estimate for state tax, your business costs and the hours nobody pays you for. The result is the rate you need to charge.</p>
+{{UPDATED}}
+
+<section class="tool" aria-label="Calculator">
+  <div class="fields">
+    <div><label for="takehome">Take-home pay you want per year <span class="hint">After all taxes and costs</span></label><div class="money"><input id="takehome" inputmode="decimal" value="60000"></div></div>
+    <div><label for="expenses">Yearly business costs <span class="hint">Software, equipment, insurance, health plan, fees</span></label><div class="money"><input id="expenses" inputmode="decimal" value="6000"></div></div>
+    <div><label for="hours">Billable hours per week <span class="hint">Paid client work only</span></label><input id="hours" inputmode="decimal" value="25"></div>
+    <div><label for="weeksoff">Weeks off per year <span class="hint">Vacation, holidays, sick days</span></label><input id="weeksoff" inputmode="decimal" value="6"></div>
+    <div><label for="status">Filing status</label>
+      <select id="status"><option value="single">Single</option><option value="mfj">Married filing jointly</option><option value="hoh">Head of household</option><option value="mfs">Married filing separately</option></select></div>
+    <div><label for="state">State income tax rate <span class="hint">Rough flat %, 0 for TX, FL, WA...</span></label><input id="state" inputmode="decimal" value="4"></div>
+  </div>
+  <div class="results" aria-live="polite">
+    <div class="big">
+      <div class="stat"><b id="o-rate">-</b><small>Minimum hourly rate</small></div>
+      <div class="stat alt"><b id="o-gross">-</b><small>Yearly billings needed</small></div>
+      <div class="stat alt"><b id="o-day">-</b><small>Day rate (8 hours)</small></div>
+    </div>
+    <table><tbody id="o-table"></tbody></table>
+  </div>
+</section>
+
+<h2>Why freelance rates look so high</h2>
+<p>A common rule of thumb says to take the salary you want, divide by 1,000, and charge that per hour. A $60,000 salary becomes $60 an hour. It sounds extreme next to $60,000 ÷ 2,080 hours = $29 an hour, but the gap is real. Three things eat it up:</p>
+<ol>
+  <li><strong>Hours you can't bill.</strong> Finding clients, writing proposals, sending invoices, learning and doing admin can take a third of your working time. Most full-time freelancers bill 20 to 30 hours a week, not 40.</li>
+  <li><strong>Time off you pay for yourself.</strong> No paid vacation, holidays or sick days. Six weeks off is a realistic total.</li>
+  <li><strong>The employer's share of tax and benefits.</strong> You pay the full 15.3% self-employment tax, plus your own health insurance, retirement savings and equipment.</li>
+</ol>
+<p>This calculator replaces the rule of thumb with your own numbers. It solves for the profit that leaves your take-home amount after the 2026 federal tax rules, including the QBI deduction. Then it adds your costs and divides by the hours you will actually bill.</p>
+
+<h2>Using the result</h2>
+<ul>
+  <li><strong>Treat it as a floor, not a price.</strong> Clients pay for results and market rates, not your costs. If similar freelancers in your field charge more, charge more.</li>
+  <li><strong>Quote by project when you can.</strong> If you work fast, a fixed project price can earn well above your hourly floor.</li>
+  <li><strong>Raise your rate yearly.</strong> Inflation alone lowers a fixed rate's value every year.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<div class="faq">
+<details><summary>How many billable hours should I assume?</summary><p>For a full-time solo freelancer, 20 to 30 hours a week is typical once you count sales and admin. New freelancers without steady clients often bill fewer.</p></details>
+<details><summary>Should health insurance go in business costs?</summary><p>Yes, for this calculator. In the real return, self-employed health insurance premiums are an adjustment to income, not a Schedule C expense. That lowers income tax but not self-employment tax. Counting them as a cost here keeps the rate on the safe side.</p></details>
+<details><summary>What state tax rate should I use?</summary><p>A rough flat rate is enough for pricing. Use 0% in states with no income tax, such as Texas, Florida, Washington, Nevada, Tennessee, South Dakota, Wyoming, Alaska and New Hampshire. Use about 4% to 5% in most others, and 6% to 9% in high-tax states such as California, New York or Oregon at middle incomes.</p></details>
+</div>
+
+<p class="sources">Tax math uses 2026 federal figures from IRS Rev. Proc. 2025-32 and the SSA. See the <a href="{{SITE}}/self-employment-tax-calculator/">self-employment tax calculator</a> for the full breakdown. This is an estimate for planning, not tax or financial advice.</p>
+
+<script src="{{SITE}}/assets/tax.js"></script>
+<script>
+(function(){
+  var G=GTK,f=G.fmt;
+  function after(p,st,sr){return p-G.estimate({status:st,profit:p}).total-p*sr;}
+  function run(){
+    var target=G.num("takehome"),exp=G.num("expenses"),st=G.val("status"),sr=Math.max(0,G.num("state"))/100;
+    var hrs=G.num("hours"),wks=Math.max(0,Math.min(51,52-G.num("weeksoff")));
+    var lo=0,hi=Math.max(1000,target*4);
+    for(var i=0;i<80;i++){var mid=(lo+hi)/2; if(after(mid,st,sr)<target) lo=mid; else hi=mid;}
+    var profit=hi, r=G.estimate({status:st,profit:profit}), stTax=profit*sr;
+    var gross=profit+exp, billHrs=hrs*wks, rate=billHrs>0?gross/billHrs:NaN;
+    document.getElementById("o-rate").textContent=isFinite(rate)?f(rate)+"/hr":"-";
+    document.getElementById("o-gross").textContent=f(gross);
+    document.getElementById("o-day").textContent=isFinite(rate)?f(rate*8):"-";
+    var rows=[["Take-home goal",target],["+ Federal income tax",r.incomeTax],["+ Self-employment tax",r.seTax+r.addlMed],["+ State income tax (estimate)",stTax],
+      ["= Profit needed",profit,1],["+ Business costs",exp],["= Yearly billings",gross,1],
+      ["Billable hours per year ("+hrs+" × "+wks+" weeks)",billHrs,0,1],["Share of billings that goes to tax",gross>0?(r.total+stTax)/gross:0,0,2]];
+    document.getElementById("o-table").innerHTML=rows.map(function(x){
+      var v=x[3]===1?Math.round(x[1]).toLocaleString("en-US"):x[3]===2?G.pct(x[1],0):f(x[1]);
+      return "<tr"+(x[2]?" class='total'":"")+"><td>"+x[0]+"</td><td class='n'>"+v+"</td></tr>";}).join("");
+  }
+  G.wire(["takehome","expenses","hours","weeksoff","status","state"],run);
+})();
+</script>
