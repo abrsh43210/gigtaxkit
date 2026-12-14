@@ -82,7 +82,7 @@ button:hover,.btn:hover{filter:brightness(1.06);color:#fff}
 .toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
 
 /* results */
-.results{margin-top:22px;border-top:1px solid var(--line);padding-top:20px}
+.results{scroll-margin-top:76px;margin-top:22px;border-top:1px solid var(--line);padding-top:20px}
 .big{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-bottom:14px}
 .stat{border-radius:18px;padding:14px 16px;background:rgba(255,255,255,.55);border:1px solid var(--glass-line)}
 .stat b{display:block;font-size:28px;line-height:1.15;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
@@ -137,6 +137,17 @@ footer.site p{margin:8px 0}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
   :root{--glass:rgba(255,255,255,.92);--glass-2:rgba(255,255,255,.8)}
 }
+/* phone result bar (built by tax.js) */
+.rbar{display:none}
+@media(max-width:760px){
+  .rbar{display:flex;align-items:center;justify-content:space-between;gap:12px;position:fixed;left:10px;right:10px;bottom:max(10px,env(safe-area-inset-bottom));z-index:35;
+    padding:10px 12px 10px 16px;border-radius:18px;background:var(--grad);color:#fff;box-shadow:0 10px 30px rgba(10,132,255,.35);transition:transform .25s,opacity .25s}
+  .rbar.off{transform:translateY(130%);opacity:0;pointer-events:none}
+  .rbar b{display:block;font-size:21px;line-height:1.15;font-variant-numeric:tabular-nums}
+  .rbar small{display:block;font-size:12.5px;line-height:1.3;color:rgba(255,255,255,.9)}
+  .rbar button{flex:none;font:inherit;font-size:14px;font-weight:600;color:#fff;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:9px 14px;cursor:pointer}
+  body:has(.rbar){padding-bottom:84px}
+}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
 /* dark */
@@ -152,4 +163,4 @@ footer.site p{margin:8px 0}
   tr.total td{border-top-color:var(--ink)}
   .skip:focus{background:#111}
 }
-@media print{header.site,footer.site,.side,.ad-slot,button,.toolbar{display:none}body:before{display:none}body{background:#fff}.tool,.card{box-shadow:none;border:1px solid #ccc;background:#fff}}
+@media print{header.site,footer.site,.side,.ad-slot,button,.toolbar,.rbar{display:none}body:before{display:none}body{background:#fff}.tool,.card{box-shadow:none;border:1px solid #ccc;background:#fff}}

@@ -1,7 +1,8 @@
 /* GigTaxKit federal tax engine. Tax year 2026 figures.
    Sources: IRS Rev. Proc. 2025-32 via Tax Foundation (brackets, standard deduction, QBI thresholds),
    SSA (2026 wage base $184,500), IRS Topic 554 / Schedule SE (92.35%, 12.4% + 2.9%),
-   IRS Topic 560 (Additional Medicare Tax thresholds, not indexed). */
+   IRS Topic 560 (Additional Medicare Tax thresholds, not indexed),
+   IRS "No tax on tips" guidance (qualified tips deduction, 2025-2028). */
 (function (w) {
   "use strict";
   var Y2026 = {
@@ -15,9 +16,12 @@
     stdDed: { single: 16100, mfj: 32200, hoh: 24150, mfs: 16100 },
     ssWageBase: 184500,
     addlMedicare: { single: 200000, hoh: 200000, mfj: 250000, mfs: 125000 },
-    qbi: { start: { single: 201775, hoh: 201775, mfs: 201775, mfj: 403500 },
+    qbi: { start: { single: 201750, hoh: 201750, mfs: 201750, mfj: 403500 },
            range: { single: 75000, hoh: 75000, mfs: 75000, mfj: 150000 } },
-    mileage: 0.725
+    mileage: 0.725,
+    /* Qualified tips deduction: up to $25,000 per return, cut by $100 per $1,000 of MAGI over the limit.
+       Not allowed for married filing separately. Lowers income tax only, not SE tax. */
+    tips: { cap: 25000, phaseStart: { single: 150000, hoh: 150000, mfs: 150000, mfj: 300000 } }
   };
 
   function bracketTax(taxable, status, Y) {
@@ -34,7 +38,8 @@
     return r;
   }
 
-  /* opts: {status, profit (Schedule C net), wages (W-2 box 1), withholding, otherDeductions (above the line), itemized} */
+  /* opts: {status, profit (Schedule C net), wages (W-2 box 1), withholding, otherDeductions (above the line), itemized,
+           tips (qualified tips included in profit, for the tips deduction)} */
   function estimate(o) {
     var Y = Y2026, s = o.status || "single";
     var profit = Math.max(0, +o.profit || 0), wages = Math.max(0, +o.wages || 0);
@@ -50,8 +55,15 @@
     var adj = Math.max(0, +o.otherDeductions || 0);
     var agi = Math.max(0, wages + profit - halfSE - adj);
     var ded = Math.max(Y.stdDed[s], +o.itemized || 0);
-    var preQbi = Math.max(0, agi - ded);
-    var qbiBase = Math.max(0, profit - halfSE);
+    /* Tips deduction: capped at $25,000 and at the business's net profit, then phased out by MAGI (= AGI here). */
+    var tipsDed = 0;
+    if (s !== "mfs") {
+      tipsDed = Math.min(Math.max(0, +o.tips || 0), Y.tips.cap, profit);
+      tipsDed = Math.max(0, tipsDed - Math.max(0, agi - Y.tips.phaseStart[s]) / 1000 * 100);
+    }
+    var preQbi = Math.max(0, agi - ded - tipsDed);
+    /* Deducted tips are left out of QBI (conservative reading of the new rules). */
+    var qbiBase = Math.max(0, profit - halfSE - tipsDed);
     var qbi = Math.min(qbiBase * 0.2, preQbi * 0.2);
     var phase = 0, st = Y.qbi.start[s], rg = Y.qbi.range[s];
     if (preQbi > st) phase = Math.min(1, (preQbi - st) / rg);
@@ -61,7 +73,7 @@
     var total = incomeTax + seTax + addlMed;
     return {
       nese: nese, seSS: seSS, seMed: seMed, seTax: seTax, addlMed: addlMed, halfSE: halfSE,
-      agi: agi, deduction: ded, qbi: qbi, qbiPhase: phase, taxable: taxable, incomeTax: incomeTax,
+      agi: agi, deduction: ded, tipsDed: tipsDed, qbi: qbi, qbiPhase: phase, taxable: taxable, incomeTax: incomeTax,
       total: total, withholding: Math.max(0, +o.withholding || 0),
       balance: total - Math.max(0, +o.withholding || 0),
       marginal: marginalRate(taxable, s, Y)
@@ -112,11 +124,31 @@
       if (navigator.clipboard) navigator.clipboard.writeText(location.href).then(done, function () {}); });
     r.appendChild(t);
   }
+  /* Phone: a small bar pinned to the bottom of the screen shows the main result while the inputs are being filled in.
+     It hides itself once the results box is on screen. */
+  var bar = null;
+  function resultBar() {
+    var r = document.querySelector(".tool .results"), st = r && r.querySelector(".stat");
+    if (!st || !("IntersectionObserver" in w)) return;
+    bar = document.createElement("div"); bar.className = "rbar"; bar.setAttribute("aria-hidden", "true");
+    bar.innerHTML = '<div><b></b><small></small></div><button type="button" tabindex="-1">See details</button>';
+    bar.querySelector("button").addEventListener("click", function () { r.scrollIntoView({ behavior: "smooth", block: "start" }); });
+    document.body.appendChild(bar);
+    new IntersectionObserver(function (e) { bar.classList.toggle("off", e[0].isIntersecting); }).observe(r);
+    bar.classList.add("off");
+  }
+  function updateBar() {
+    if (!bar) return;
+    var st = document.querySelector(".tool .results .stat");
+    bar.querySelector("b").textContent = st.querySelector("b").textContent;
+    bar.querySelector("small").textContent = st.querySelector("small").textContent;
+  }
   function wire(ids, run) {
     toolbar();
+    resultBar();
     loadUrl(ids);
-    ids.forEach(function (id) { var el = document.getElementById(id); if (el) el.addEventListener("input", function () { run(); syncUrl(ids); }); });
-    run();
+    ids.forEach(function (id) { var el = document.getElementById(id); if (el) el.addEventListener("input", function () { run(); updateBar(); syncUrl(ids); }); });
+    run(); updateBar();
   }
 
   w.GTK = { Y: Y2026, estimate: estimate, taxOnSideIncome: taxOnSideIncome, bracketTax: bracketTax,
