@@ -119,6 +119,7 @@ def layout(meta, body, path):
 <meta property="og:image" content="{SITE_URL}/assets/og.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="msvalidate.01" content="C99909A7F5CE118C5712D96F6952C9E7">
 <meta name="theme-color" content="#0a84ff">
 <link rel="icon" href="{SITE_URL}/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="{SITE_URL}/assets/site.css">
