@@ -1,12 +1,13 @@
-<!--{"path":"/self-employment-tax-calculator/","kind":"tool","updated":"2026-12-10",
-"title":"Self-Employment Tax Calculator 2026 (1099 + Income Tax)",
-"description":"Free 2026 self-employment tax calculator. Enter your 1099 or Schedule C profit to see Social Security, Medicare, federal income tax and the QBI deduction, line by line."}-->
-<h1>Self-Employment Tax Calculator for 2026</h1>
+<!--{"path":"/self-employment-tax-calculator/","kind":"tool","updated":"2026-12-15",
+"title":"Self-Employment Tax Calculator 2026 and 2027 (1099 + Income Tax)",
+"description":"Free 2026 and 2027 self-employment tax calculator. Enter your 1099 or Schedule C profit to see Social Security, Medicare, federal income tax and the QBI deduction, line by line."}-->
+<h1>Self-Employment Tax Calculator for 2026 and 2027</h1>
 <p class="lede">Enter what you earned as a freelancer, contractor or gig worker. You get your self-employment tax, your federal income tax and the total you should plan to pay, with every step shown.</p>
 {{UPDATED}}
 
 <section class="tool" aria-label="Calculator">
   <div class="fields">
+    <div><label for="taxyear">Tax year</label><select id="taxyear"><option value="2026">2026 (the return you file in 2027)</option><option value="2027">2027 (plan ahead)</option></select></div>
     <div><label for="status">Filing status</label>
       <select id="status"><option value="single">Single</option><option value="mfj">Married filing jointly</option><option value="hoh">Head of household</option><option value="mfs">Married filing separately</option></select></div>
     <div><label for="income">1099 / business income <span class="hint">Gross, before expenses</span></label><div class="money"><input id="income" inputmode="decimal" value="60000"></div></div>
@@ -38,6 +39,7 @@
   <li><strong>Half of your SE tax</strong> is subtracted from your income before income tax is figured. You don't have to itemize to get this.</li>
   <li>The <strong>standard deduction</strong> ($16,100 single, $32,200 joint, $24,150 head of household for 2026) and the <strong>qualified business income (QBI) deduction</strong> come off next. QBI is generally 20% of your business profit. It is capped at 20% of your taxable income, and it shrinks once taxable income passes $201,775 (single) or $403,500 (joint).</li>
   <li>What's left is taxed using the 2026 brackets, from 10% to 37%.</li>
+  <li>Switch the tax year to <strong>2027</strong> to plan next year. For 2027 the wage base rises to $192,300, the standard deduction to $16,600 single, $33,200 joint and $24,925 head of household, and every bracket moves up about 3%.</li>
 </ol>
 
 <h2>A worked example</h2>
@@ -76,7 +78,7 @@
 <details><summary>How do I pay this tax?</summary><p>Usually in four quarterly estimated payments through IRS Direct Pay or your IRS online account. Use the <a href="{{SITE}}/quarterly-estimated-tax-calculator/">quarterly estimated tax calculator</a> to see each payment.</p></details>
 </div>
 
-<p class="sources">Sources: <a href="https://www.irs.gov/businesses/small-businesses-self-employed/self-employment-tax-social-security-and-medicare-taxes" rel="nofollow">IRS, Self-Employment Tax</a>; <a href="https://www.irs.gov/forms-pubs/about-schedule-se-form-1040" rel="nofollow">Schedule SE</a>; <a href="https://taxfoundation.org/data/all/federal/2026-tax-brackets/" rel="nofollow">Tax Foundation, 2026 Tax Brackets (IRS Rev. Proc. 2025-32)</a>; <a href="https://www.ssa.gov/oact/cola/cbb.html" rel="nofollow">SSA contribution and benefit base</a>. This is an estimate for planning, not tax advice.</p>
+<p class="sources">Sources: <a href="https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts" rel="nofollow">IRS 2027 inflation adjustments (Rev. Proc. 2026-35)</a>; <a href="https://www.irs.gov/businesses/small-businesses-self-employed/self-employment-tax-social-security-and-medicare-taxes" rel="nofollow">IRS, Self-Employment Tax</a>; <a href="https://www.irs.gov/forms-pubs/about-schedule-se-form-1040" rel="nofollow">Schedule SE</a>; <a href="https://taxfoundation.org/data/all/federal/2026-tax-brackets/" rel="nofollow">Tax Foundation, 2026 Tax Brackets (IRS Rev. Proc. 2025-32)</a>; <a href="https://www.ssa.gov/oact/cola/cbb.html" rel="nofollow">SSA contribution and benefit base</a>. This is an estimate for planning, not tax advice.</p>
 
 <script src="{{SITE}}/assets/tax.js"></script>
 <script>
