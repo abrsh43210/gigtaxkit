@@ -8,7 +8,7 @@ import json, os, re, shutil, datetime, html
 # ---------------- CONFIG ----------------
 SITE_NAME = "GigTaxKit"
 SITE_URL = os.environ.get("SITE_URL", "https://abrsh43210.github.io/gigtaxkit")  # no trailing slash; change when you add a domain
-CONTACT_EMAIL = os.environ.get("CONTACT_EMAIL", "hello@gigtaxkit.com")           # put a real inbox you read here
+CONTACT_EMAIL = os.environ.get("CONTACT_EMAIL", "gigtaxkit.help@gmail.com")           # put a real inbox you read here
 ADSENSE_CLIENT = os.environ.get("ADSENSE_CLIENT", "")                            # e.g. "ca-pub-1234567890123456" after AdSense gives it to you
 GA_ID = os.environ.get("GA_ID", "")                                              # optional Google Analytics 4 id, e.g. "G-XXXXXXX"
 # ----------------------------------------
