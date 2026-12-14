@@ -101,7 +101,19 @@
       any = true; if (el.type === "checkbox") el.checked = p.get(id) === "1"; else el.value = p.get(id); });
     return any;
   }
+  function toolbar() {
+    var r = document.querySelector(".tool .results"); if (!r || r.querySelector(".toolbar")) return;
+    var t = document.createElement("div"); t.className = "toolbar";
+    t.innerHTML = '<button type="button" class="btn-ghost" data-a="copy">Copy link to these results</button><button type="button" class="btn-ghost" data-a="print">Print</button>';
+    t.addEventListener("click", function (e) {
+      var a = e.target.getAttribute("data-a"); if (!a) return;
+      if (a === "print") { try { window.print(); } catch (x) {} return; }
+      var done = function () { e.target.textContent = "Link copied"; setTimeout(function () { e.target.textContent = "Copy link to these results"; }, 2000); };
+      if (navigator.clipboard) navigator.clipboard.writeText(location.href).then(done, function () {}); });
+    r.appendChild(t);
+  }
   function wire(ids, run) {
+    toolbar();
     loadUrl(ids);
     ids.forEach(function (id) { var el = document.getElementById(id); if (el) el.addEventListener("input", function () { run(); syncUrl(ids); }); });
     run();

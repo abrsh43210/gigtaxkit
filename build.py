@@ -46,6 +46,7 @@ def layout(meta, body, path):
     desc = meta.get("description", "")
     nav = "".join(
         f'<a href="{SITE_URL}{p}"{" aria-current=page" if p == path else ""}>{html.escape(n)}</a>' for n, p in NAV)
+    mnav = "".join(f'<a href="{SITE_URL}{p}">{html.escape(t)}</a>' for p, t, _ in TOOLS) + f'<a href="{SITE_URL}/guides/">All guides</a>'
     side_tools = "".join(f'<li><a href="{SITE_URL}{p}">{html.escape(t)}</a></li>' for p, t, _ in TOOLS if p != path)
     side_guides = "".join(f'<li><a href="{SITE_URL}{p}">{html.escape(t)}</a></li>' for p, t, _ in GUIDES if p != path)
     crumbs = ""
@@ -90,6 +91,9 @@ def layout(meta, body, path):
     body = body.replace("{{SITE}}", SITE_URL).replace("{{EMAIL}}", CONTACT_EMAIL).replace("{{NAME}}", SITE_NAME)
     body = body.replace("{{UPDATED}}", updated_html)
 
+    band = ""
+    if "<!--BAND-->" in body:
+        band, body = body.split("<!--BAND-->", 1)
     sidebar = ""
     if meta.get("sidebar", True):
         sidebar = f'''<aside class="side"><div class="card"><h3>Free calculators</h3><ul>{side_tools}</ul>
@@ -112,7 +116,9 @@ def layout(meta, body, path):
 <meta property="og:title" content="{html.escape(title)}">
 <meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:url" content="{url(path)}">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="{SITE_URL}/assets/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0b6e4f">
 <link rel="icon" href="{SITE_URL}/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="{SITE_URL}/assets/site.css">
@@ -120,8 +126,8 @@ def layout(meta, body, path):
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="site"><div class="wrap"><a class="logo" href="{SITE_URL}/">Gig<span>Tax</span>Kit</a><nav class="main">{nav}</nav></div></header>
-<main id="main"><div class="wrap">{content}</div></main>
+<header class="site"><div class="wrap"><a class="logo" href="{SITE_URL}/">Gig<span>Tax</span>Kit</a><nav class="main">{nav}</nav><details class="menu"><summary>Menu</summary><nav>{mnav}</nav></details></div></header>
+<main id="main">{('<div class="band"><div class="wrap">' + band + '</div></div>') if band else ''}<div class="wrap">{content}</div></main>
 <footer class="site"><div class="wrap">
 <p><a href="{SITE_URL}/about/">About</a><a href="{SITE_URL}/contact/">Contact</a><a href="{SITE_URL}/privacy-policy/">Privacy Policy</a><a href="{SITE_URL}/terms/">Terms &amp; Disclaimer</a><a href="{SITE_URL}/guides/">Guides</a></p>
 <p>&copy; {year} {SITE_NAME}. Free estimates for US freelancers, contractors and gig workers. Not tax, legal or financial advice. Figures are for federal tax year 2026 and come from IRS and SSA publications.</p>
