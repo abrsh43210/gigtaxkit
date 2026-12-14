@@ -10,7 +10,7 @@ SITE_NAME = "GigTaxKit"
 SITE_URL = os.environ.get("SITE_URL", "https://abrsh43210.github.io/gigtaxkit")  # no trailing slash; change when you add a domain
 CONTACT_EMAIL = os.environ.get("CONTACT_EMAIL", "gigtaxkit.help@gmail.com")           # put a real inbox you read here
 ADSENSE_CLIENT = os.environ.get("ADSENSE_CLIENT", "")                            # e.g. "ca-pub-1234567890123456" after AdSense gives it to you
-GA_ID = os.environ.get("GA_ID", "")                                              # optional Google Analytics 4 id, e.g. "G-XXXXXXX"
+GA_ID = os.environ.get("GA_ID", "GTM-MNXD93D2")                                            # optional Google Analytics 4 id, e.g. "G-XXXXXXX"
 # ----------------------------------------
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -61,8 +61,10 @@ def layout(meta, body, path):
         head_extra += (f'<meta name="google-adsense-account" content="{ADSENSE_CLIENT}">\n'
                        f'<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={ADSENSE_CLIENT}" crossorigin="anonymous"></script>\n')
     if GA_ID:
-        head_extra += (f'<script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>'
-                       f"<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag('js',new Date());gtag('config','{GA_ID}');</script>\n")
+        src = "gtm.js" if GA_ID.startswith("GTM-") else "gtag/js"
+        cfg = "" if GA_ID.startswith("GTM-") else f"gtag('config','{GA_ID}');"
+        head_extra += (f'<script async src="https://www.googletagmanager.com/{src}?id={GA_ID}"></script>'
+                       f"<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag('js',new Date());{cfg}</script>\n")
 
     ld = []
     kind = meta.get("kind")
