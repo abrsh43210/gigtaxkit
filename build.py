@@ -24,6 +24,7 @@ NAV = [("Tools", "/"), ("Self-employment tax", "/self-employment-tax-calculator/
 TOOLS = [
     ("/self-employment-tax-calculator/", "Self-Employment Tax Calculator", "Social Security, Medicare and federal income tax on 1099 income, with the QBI deduction."),
     ("/quarterly-estimated-tax-calculator/", "Quarterly Estimated Tax Calculator", "What to pay each quarter, using the IRS safe-harbor rules."),
+    ("/driver-tax-calculator/", "Rideshare & Delivery Driver Tax Calculator", "Uber, Lyft and DoorDash: tax on your driving and what to save each week."),
     ("/mileage-deduction-calculator/", "Mileage Deduction Calculator", "Standard mileage vs. actual expenses, and how much tax it saves."),
     ("/freelance-hourly-rate-calculator/", "Freelance Hourly Rate Calculator", "The rate you need to hit a take-home goal after tax and unpaid time."),
     ("/1099-vs-w2-calculator/", "1099 vs. W-2 Job Calculator", "Compare a contract rate with a salary offer, side by side."),

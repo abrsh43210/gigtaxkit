@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Uber, Lyft &amp; DoorDash Driver Tax Calculator (2026) | GigTaxKit</title>
+<meta name="description" content="Free 2026 tax calculator for rideshare and delivery drivers. Enter your app earnings and miles to see your mileage deduction, self-employment tax, income tax and how much to save from each weekly payout.">
+<link rel="canonical" href="https://abrsh43210.github.io/gigtaxkit/driver-tax-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GigTaxKit">
+<meta property="og:title" content="Uber, Lyft &amp; DoorDash Driver Tax Calculator (2026)">
+<meta property="og:description" content="Free 2026 tax calculator for rideshare and delivery drivers. Enter your app earnings and miles to see your mileage deduction, self-employment tax, income tax and how much to save from each weekly payout.">
+<meta property="og:url" content="https://abrsh43210.github.io/gigtaxkit/driver-tax-calculator/">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0b6e4f">
+<link rel="icon" href="https://abrsh43210.github.io/gigtaxkit/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://abrsh43210.github.io/gigtaxkit/assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Uber, Lyft & DoorDash Driver Tax Calculator (2026)", "url": "https://abrsh43210.github.io/gigtaxkit/driver-tax-calculator/", "description": "Free 2026 tax calculator for rideshare and delivery drivers. Enter your app earnings and miles to see your mileage deduction, self-employment tax, income tax and how much to save from each weekly payout.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much should a DoorDash driver save for taxes?", "acceptedAnswer": {"@type": "Answer", "text": "With a good mileage log, most full-time delivery drivers owe 10% to 15% of what the app pays them in federal tax, plus any state tax. Without a mileage log it can be twice that. Enter your own numbers above for your figure."}}, {"@type": "Question", "name": "Do Uber and Lyft take taxes out of my pay?", "acceptedAnswer": {"@type": "Answer", "text": "No. Drivers are independent contractors, so nothing is withheld. You pay through quarterly estimated payments. The next deadline is January 15, 2027."}}, {"@type": "Question", "name": "Are tips included in my earnings?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Tips are taxable income and are usually part of the totals on your 1099 and yearly tax summary. Recent federal law adds a limited deduction for qualified tips in some jobs. Check IRS guidance before you claim it."}}, {"@type": "Question", "name": "I drive for two apps at once. How do I count miles?", "acceptedAnswer": {"@type": "Answer", "text": "Count each mile once, even with both apps on. Add the earnings and expenses from all apps together on one Schedule C."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap"><a class="logo" href="https://abrsh43210.github.io/gigtaxkit/">Gig<span>Tax</span>Kit</a><nav class="main"><a href="https://abrsh43210.github.io/gigtaxkit/">Tools</a><a href="https://abrsh43210.github.io/gigtaxkit/self-employment-tax-calculator/">Self-employment tax</a><a href="https://abrsh43210.github.io/gigtaxkit/quarterly-estimated-tax-calculator/">Quarterly taxes</a><a href="https://abrsh43210.github.io/gigtaxkit/mileage-deduction-calculator/">Mileage</a><a href="https://abrsh43210.github.io/gigtaxkit/guides/">Guides</a></nav></div></header>
+<main id="main"><div class="wrap"><div class="grid"><article><div class="crumbs"><a href="https://abrsh43210.github.io/gigtaxkit/">Home</a></div>
+<h1>Rideshare and Delivery Driver Tax Calculator</h1>
+<p class="lede">This calculator is for Uber, Lyft, DoorDash, Instacart, Grubhub and Amazon Flex drivers. Enter what the apps paid you and how far you drove. It shows your 2026 federal tax and how much to move aside from each weekly payout.</p>
+<p class="updated">Updated December 15, 2026</p>
+
+<section class="tool" aria-label="Calculator">
+  <div class="fields">
+    <div><label for="earn">Earnings from all apps <span class="hint">Fares, delivery pay, tips, bonuses</span></label><div class="money"><input id="earn" inputmode="decimal" value="45000"></div></div>
+    <div><label for="miles">Business miles <span class="hint">Your own log, including miles between trips</span></label><input id="miles" inputmode="decimal" value="20000"></div>
+    <div><label for="fees">App fees taken out <span class="hint">Only if your 1099-K shows gross before fees</span></label><div class="money"><input id="fees" inputmode="decimal" value="0"></div></div>
+    <div><label for="other">Other costs <span class="hint">Phone share, bags, mounts, tolls, parking</span></label><div class="money"><input id="other" inputmode="decimal" value="900"></div></div>
+    <div><label for="status">Filing status</label>
+      <select id="status"><option value="single">Single</option><option value="mfj">Married filing jointly</option><option value="hoh">Head of household</option><option value="mfs">Married filing separately</option></select></div>
+    <div><label for="wages">W-2 job wages, if any</label><div class="money"><input id="wages" inputmode="decimal" value="0"></div></div>
+    <div><label for="weeks">Weeks you drive per year</label><input id="weeks" inputmode="decimal" value="50"></div>
+  </div>
+  <div class="results" aria-live="polite">
+    <div class="big">
+      <div class="stat"><b id="o-tax">-</b><small>Federal tax on your driving</small></div>
+      <div class="stat"><b id="o-week">-</b><small>Set aside each week</small></div>
+      <div class="stat alt"><b id="o-pct">-</b><small>Of every dollar the apps pay</small></div>
+      <div class="stat alt"><b id="o-saved">-</b><small>Tax the mileage log saves</small></div>
+    </div>
+    <table><tbody id="o-table"></tbody></table>
+  </div>
+</section>
+
+<h2>Why drivers usually owe less than other freelancers</h2>
+<p>A graphic designer with $45,000 of income might have $40,000 of profit. A driver who earns $45,000 and drives 20,000 business miles deducts $14,500 for mileage alone at the 2026 rate of 72.5 cents per mile. Their profit falls to about $30,000. Both self-employment tax and income tax are figured on profit, so the mileage log is worth thousands of dollars. That's also why most drivers can save a smaller share of each payout than the usual "save 30%" advice.</p>
+<p>The catch is that the deduction has to be backed by records. The trip miles the apps track miss the miles you drive between orders and to pickups. Keep your own log, and note your odometer on January 1 and December 31.</p>
+
+<h2>How the numbers are worked out</h2>
+<ol>
+  <li><strong>Profit</strong> = earnings − mileage (miles × $0.725) − app fees − other costs.</li>
+  <li><strong>Self-employment tax</strong> = 15.3% of 92.35% of profit. If you also have a W-2 job, Social Security stops at the $184,500 wage base.</li>
+  <li><strong>Income tax</strong> comes after half of SE tax, the standard deduction and the 20% QBI deduction, using the 2026 brackets.</li>
+  <li><strong>Tax on your driving</strong> is your full federal tax minus what you'd owe with no driving income. If you have a day job, this shows only the extra the driving adds.</li>
+  <li><strong>Weekly set-aside</strong> divides that tax over the weeks you drive.</li>
+</ol>
+<p>The full line-by-line breakdown is in the <a href="https://abrsh43210.github.io/gigtaxkit/self-employment-tax-calculator/">self-employment tax calculator</a>. To compare the standard rate with actual car costs, use the <a href="https://abrsh43210.github.io/gigtaxkit/mileage-deduction-calculator/">mileage deduction calculator</a>.</p>
+
+<h2>Frequently asked questions</h2>
+<div class="faq">
+<details><summary>How much should a DoorDash driver save for taxes?</summary><p>With a good mileage log, most full-time delivery drivers owe 10% to 15% of what the app pays them in federal tax, plus any state tax. Without a mileage log it can be twice that. Enter your own numbers above for your figure.</p></details>
+<details><summary>Do Uber and Lyft take taxes out of my pay?</summary><p>No. Drivers are independent contractors, so nothing is withheld. You pay through quarterly estimated payments. The next deadline is January 15, 2027.</p></details>
+<details><summary>Are tips included in my earnings?</summary><p>Yes. Tips are taxable income and are usually part of the totals on your 1099 and yearly tax summary. Recent federal law adds a limited deduction for qualified tips in some jobs. Check IRS guidance before you claim it.</p></details>
+<details><summary>I drive for two apps at once. How do I count miles?</summary><p>Count each mile once, even with both apps on. Add the earnings and expenses from all apps together on one Schedule C.</p></details>
+</div>
+
+<p class="sources">Sources: <a href="https://www.irs.gov/businesses/gig-economy-tax-center" rel="nofollow">IRS Gig Economy Tax Center</a>; <a href="https://www.irs.gov/newsroom/irs-sets-2026-business-standard-mileage-rate-at-725-cents-per-mile-up-25-cents" rel="nofollow">IRS 2026 mileage rate</a>; 2026 brackets from IRS Rev. Proc. 2025-32. This is an estimate for planning, not tax advice.</p>
+
+<script src="https://abrsh43210.github.io/gigtaxkit/assets/tax.js"></script>
+<script>
+(function(){
+  var G=GTK,f=G.fmt;
+  function run(){
+    var earn=G.num("earn"),miles=G.num("miles"),fees=G.num("fees"),other=G.num("other"),st=G.val("status"),wages=G.num("wages"),wk=Math.max(1,G.num("weeks"));
+    var mile=miles*G.Y.mileage, profit=Math.max(0,earn-mile-fees-other);
+    var side=G.taxOnSideIncome({status:st,profit:profit,wages:wages}), r=side.withP;
+    var noLog=G.taxOnSideIncome({status:st,profit:Math.max(0,earn-fees-other),wages:wages}).extra;
+    document.getElementById("o-tax").textContent=f(side.extra);
+    document.getElementById("o-week").textContent=f(side.extra/wk);
+    document.getElementById("o-pct").textContent=earn>0?G.pct(side.extra/earn,0):"-";
+    document.getElementById("o-saved").textContent=f(noLog-side.extra);
+    var rows=[["Earnings from apps",earn],["Mileage deduction ("+Math.round(miles).toLocaleString("en-US")+" × $0.725)",-mile],["App fees",-fees],["Other costs",-other],
+      ["Net profit (Schedule C)",profit,1],["Self-employment tax",r.seTax+r.addlMed],["Federal income tax (whole return)",r.incomeTax],["Federal tax caused by driving",side.extra,1]];
+    document.getElementById("o-table").innerHTML=rows.map(function(x){return "<tr"+(x[2]?" class='total'":"")+"><td>"+x[0]+"</td><td class='n'>"+f(x[1])+"</td></tr>";}).join("");
+  }
+  G.wire(["earn","miles","fees","other","status","wages","weeks"],run);
+})();
+</script>
+</article><aside class="side"><div class="card"><h3>Free calculators</h3><ul><li><a href="https://abrsh43210.github.io/gigtaxkit/self-employment-tax-calculator/">Self-Employment Tax Calculator</a></li><li><a href="https://abrsh43210.github.io/gigtaxkit/quarterly-estimated-tax-calculator/">Quarterly Estimated Tax Calculator</a></li><li><a href="https://abrsh43210.github.io/gigtaxkit/mileage-deduction-calculator/">Mileage Deduction Calculator</a></li><li><a href="https://abrsh43210.github.io/gigtaxkit/freelance-hourly-rate-calculator/">Freelance Hourly Rate Calculator</a></li><li><a href="https://abrsh43210.github.io/gigtaxkit/1099-vs-w2-calculator/">1099 vs. W-2 Job Calculator</a></li></ul>
+<h3 style="margin-top:18px">Guides</h3><ul><li><a href="https://abrsh43210.github.io/gigtaxkit/guides/quarterly-estimated-tax-due-dates/">Quarterly Estimated Tax Due Dates for 2026 and 2027</a></li><li><a href="https://abrsh43210.github.io/gigtaxkit/guides/how-much-to-save-for-taxes-1099/">How Much Should You Save for Taxes on 1099 Income?</a></li><li><a href="https://abrsh43210.github.io/gigtaxkit/guides/gig-driver-taxes/">Taxes for Rideshare and Delivery Drivers</a></li></ul></div></aside></div></div></main>
+<footer class="site"><div class="wrap">
+<p><a href="https://abrsh43210.github.io/gigtaxkit/about/">About</a><a href="https://abrsh43210.github.io/gigtaxkit/contact/">Contact</a><a href="https://abrsh43210.github.io/gigtaxkit/privacy-policy/">Privacy Policy</a><a href="https://abrsh43210.github.io/gigtaxkit/terms/">Terms &amp; Disclaimer</a><a href="https://abrsh43210.github.io/gigtaxkit/guides/">Guides</a></p>
+<p>&copy; 2026 GigTaxKit. Free estimates for US freelancers, contractors and gig workers. Not tax, legal or financial advice. Figures are for federal tax year 2026 and come from IRS and SSA publications.</p>
+</div></footer>
+</body>
+</html>
