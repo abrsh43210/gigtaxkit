@@ -1,4 +1,4 @@
-<!--{"path":"/freelance-hourly-rate-calculator/","kind":"tool","updated":"2026-12-10",
+<!--{"path":"/freelance-hourly-rate-calculator/","kind":"tool","updated":"2026-12-15",
 "title":"Freelance Hourly Rate Calculator (After Taxes and Time Off)",
 "description":"Find the hourly rate you need as a freelancer or contractor to reach your take-home pay goal after self-employment tax, income tax, expenses, unbillable hours and time off."}-->
 <h1>Freelance Hourly Rate Calculator</h1>
@@ -7,6 +7,7 @@
 
 <section class="tool" aria-label="Calculator">
   <div class="fields">
+    <div><label for="taxyear">Tax year</label><select id="taxyear"><option value="2026">2026 (the return you file in 2027)</option><option value="2027">2027 (plan ahead)</option></select></div>
     <div><label for="takehome">Take-home pay you want per year <span class="hint">After all taxes and costs</span></label><div class="money"><input id="takehome" inputmode="decimal" value="60000"></div></div>
     <div><label for="expenses">Yearly business costs <span class="hint">Software, equipment, insurance, health plan, fees</span></label><div class="money"><input id="expenses" inputmode="decimal" value="6000"></div></div>
     <div><label for="hours">Billable hours per week <span class="hint">Paid client work only</span></label><input id="hours" inputmode="decimal" value="25"></div>
@@ -48,7 +49,7 @@
 <details><summary>What state tax rate should I use?</summary><p>A rough flat rate is enough for pricing. Use 0% in states with no income tax, such as Texas, Florida, Washington, Nevada, Tennessee, South Dakota, Wyoming, Alaska and New Hampshire. Use about 4% to 5% in most others, and 6% to 9% in high-tax states such as California, New York or Oregon at middle incomes.</p></details>
 </div>
 
-<p class="sources">Tax math uses 2026 federal figures from IRS Rev. Proc. 2025-32 and the SSA. See the <a href="{{SITE}}/self-employment-tax-calculator/">self-employment tax calculator</a> for the full breakdown. This is an estimate for planning, not tax or financial advice.</p>
+<p class="sources">Sources: tax math uses 2026 federal figures from IRS Rev. Proc. 2025-32 and 2027 figures from <a href="https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts" rel="nofollow">IRS Rev. Proc. 2026-35</a>, plus the SSA wage base. See the <a href="{{SITE}}/self-employment-tax-calculator/">self-employment tax calculator</a> for the full breakdown. This is an estimate for planning, not tax or financial advice.</p>
 
 <script src="{{SITE}}/assets/tax.js"></script>
 <script>

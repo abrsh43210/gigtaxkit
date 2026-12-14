@@ -1,26 +1,27 @@
-<!--{"path":"/quarterly-estimated-tax-calculator/","kind":"tool","updated":"2026-12-10",
-"title":"Quarterly Estimated Tax Calculator for 1099 Workers (2026)",
-"description":"Work out your quarterly estimated tax payments with the IRS safe-harbor rules. Shows what to pay by each 2026 and 2027 deadline, including the January 15, 2027 payment."}-->
+<!--{"path":"/quarterly-estimated-tax-calculator/","kind":"tool","updated":"2026-12-15",
+"title":"Quarterly Estimated Tax Calculator for 1099 Workers (2026 and 2027)",
+"description":"Work out your quarterly estimated tax payments with the IRS safe-harbor rules. Shows what to pay by each deadline, from the January 15, 2027 payment through all four 2027 dates."}-->
 <h1>Quarterly Estimated Tax Calculator</h1>
 <p class="lede">If no employer withholds tax from your pay, the IRS expects you to pay during the year. This tool works out the smallest amount that keeps you clear of the underpayment penalty, and splits it across the deadlines you still have.</p>
 {{UPDATED}}
 
 <section class="tool" aria-label="Calculator">
   <div class="fields">
+    <div><label for="taxyear">Tax year</label><select id="taxyear" data-flip="2027-01-16"><option value="2026">2026 (the return you file in 2027)</option><option value="2027">2027 (plan ahead)</option></select></div>
     <div><label for="status">Filing status</label>
       <select id="status"><option value="single">Single</option><option value="mfj">Married filing jointly</option><option value="hoh">Head of household</option><option value="mfs">Married filing separately</option></select></div>
-    <div><label for="profit">Expected 2026 business profit <span class="hint">1099 income minus expenses</span></label><div class="money"><input id="profit" inputmode="decimal" value="50000"></div></div>
-    <div><label for="wages">W-2 wages in 2026 <span class="hint">0 if none</span></label><div class="money"><input id="wages" inputmode="decimal" value="0"></div></div>
-    <div><label for="withheld">Tax withheld from W-2 pay in 2026</label><div class="money"><input id="withheld" inputmode="decimal" value="0"></div></div>
-    <div><label for="prior">Your total tax for 2025 <span class="hint">Form 1040 line 24. Leave blank if unknown</span></label><div class="money"><input id="prior" inputmode="decimal" value=""></div></div>
-    <div><label for="paid">Estimated payments already made for 2026</label><div class="money"><input id="paid" inputmode="decimal" value="0"></div></div>
-    <div><label class="check"><input type="checkbox" id="highagi"> My 2025 AGI was over $150,000 <span class="hint">($75,000 if married filing separately)</span></label></div>
+    <div><label for="profit">Expected <span data-yr>2026</span> business profit <span class="hint">1099 income minus expenses</span></label><div class="money"><input id="profit" inputmode="decimal" value="50000"></div></div>
+    <div><label for="wages">W-2 wages in <span data-yr>2026</span> <span class="hint">0 if none</span></label><div class="money"><input id="wages" inputmode="decimal" value="0"></div></div>
+    <div><label for="withheld">Tax withheld from W-2 pay in <span data-yr>2026</span></label><div class="money"><input id="withheld" inputmode="decimal" value="0"></div></div>
+    <div><label for="prior">Your total tax for <span data-yr="-1">2025</span> <span class="hint">Form 1040 line 24. Leave blank if unknown</span></label><div class="money"><input id="prior" inputmode="decimal" value=""></div></div>
+    <div><label for="paid">Estimated payments already made for <span data-yr>2026</span></label><div class="money"><input id="paid" inputmode="decimal" value="0"></div></div>
+    <div><label class="check"><input type="checkbox" id="highagi"> My <span data-yr="-1">2025</span> AGI was over $150,000 <span class="hint">($75,000 if married filing separately)</span></label></div>
   </div>
   <div class="results" aria-live="polite">
     <div class="big">
       <div class="stat"><b id="o-next">-</b><small id="o-next-l">Next payment</small></div>
       <div class="stat alt"><b id="o-req">-</b><small>Safe-harbor total for the year</small></div>
-      <div class="stat alt"><b id="o-tax">-</b><small>Projected 2026 tax</small></div>
+      <div class="stat alt"><b id="o-tax">-</b><small>Projected <span data-yr>2026</span> tax</small></div>
     </div>
     <table><thead><tr><th>Deadline</th><th>Covers income earned</th><th class="n">Suggested payment</th></tr></thead><tbody id="o-sched"></tbody></table>
     <p id="o-msg" class="note"></p>
@@ -67,20 +68,21 @@
 <details><summary>Does this include state estimated taxes?</summary><p>No. Most states with an income tax have their own quarterly payments, usually on similar dates. Check your state's revenue department.</p></details>
 </div>
 
-<p class="sources">Sources: <a href="https://www.irs.gov/faqs/estimated-tax" rel="nofollow">IRS, Estimated tax FAQs</a>; <a href="https://www.irs.gov/forms-pubs/about-form-1040-es" rel="nofollow">Form 1040-ES</a>; <a href="https://www.irs.gov/publications/p505" rel="nofollow">Publication 505</a>; <a href="https://www.irs.gov/forms-pubs/about-form-2210" rel="nofollow">Form 2210</a>. This is an estimate for planning, not tax advice.</p>
+<p class="sources">Sources: <a href="https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts" rel="nofollow">IRS 2027 inflation adjustments (Rev. Proc. 2026-35)</a>; <a href="https://www.irs.gov/faqs/estimated-tax" rel="nofollow">IRS, Estimated tax FAQs</a>; <a href="https://www.irs.gov/forms-pubs/about-form-1040-es" rel="nofollow">Form 1040-ES</a>; <a href="https://www.irs.gov/publications/p505" rel="nofollow">Publication 505</a>; <a href="https://www.irs.gov/forms-pubs/about-form-2210" rel="nofollow">Form 2210</a>. This is an estimate for planning, not tax advice.</p>
 
 <script src="{{SITE}}/assets/tax.js"></script>
 <script>
 (function(){
   var G=GTK,f=G.fmt;
-  var DUE=[["2026-04-15","April 15, 2026","Jan 1 to Mar 31"],["2026-06-15","June 15, 2026","Apr 1 to May 31"],["2026-09-15","September 15, 2026","Jun 1 to Aug 31"],["2027-01-15","January 15, 2027","Sep 1 to Dec 31"]];
+  var DUES={2026:[["2026-04-15","April 15, 2026","Jan 1 to Mar 31"],["2026-06-15","June 15, 2026","Apr 1 to May 31"],["2026-09-15","September 15, 2026","Jun 1 to Aug 31"],["2027-01-15","January 15, 2027","Sep 1 to Dec 31"]],
+    2027:[["2027-04-15","April 15, 2027","Jan 1 to Mar 31"],["2027-06-15","June 15, 2027","Apr 1 to May 31"],["2027-09-15","September 15, 2027","Jun 1 to Aug 31"],["2028-01-18","January 18, 2028","Sep 1 to Dec 31"]]};
   function run(){
-    var st=G.val("status");
+    var st=G.val("status"),yr=G.Y.year,DUE=DUES[yr];
     var r=G.estimate({status:st,profit:G.num("profit"),wages:G.num("wages")});
     var priorRaw=document.getElementById("prior").value.trim();
     var prior=G.num("prior"), hi=document.getElementById("highagi").checked;
-    var req=0.9*r.total, basis="90% of your projected 2026 tax";
-    if(priorRaw!==""){var p=prior*(hi?1.1:1); if(p<req){req=p;basis=(hi?"110%":"100%")+" of your 2025 tax";}}
+    var req=0.9*r.total, basis="90% of your projected "+yr+" tax";
+    if(priorRaw!==""){var p=prior*(hi?1.1:1); if(p<req){req=p;basis=(hi?"110%":"100%")+" of your "+(yr-1)+" tax";}}
     var withheld=G.num("withheld"), paid=G.num("paid");
     var need=Math.max(0,req-withheld-paid);
     var today=new Date(); today.setHours(0,0,0,0);
@@ -93,7 +95,7 @@
       return "<tr><td>"+d[1]+"</td><td>"+d[2]+"</td><td class='n'>"+(open?f(per):"<span class='hint'>Date passed</span>")+"</td></tr>";}).join("");
     var nx=document.getElementById("o-next"), nl=document.getElementById("o-next-l"), m=document.getElementById("o-msg");
     if(left.length){nx.textContent=f(per);nl.textContent="Pay by "+left[0][1];}
-    else{nx.textContent=f(need);nl.textContent="Still unpaid (all 2026 dates passed)";}
+    else{nx.textContent=f(need);nl.textContent="Still unpaid (all "+yr+" dates passed)";}
     var msg="Safe-harbor target: "+basis+". ";
     if(need===0) msg+="Your withholding and payments already cover it, so no more estimated payments are needed to avoid a penalty.";
     else msg+="Withholding of "+f(withheld)+" and payments of "+f(paid)+" leave "+f(need)+" to pay. ";

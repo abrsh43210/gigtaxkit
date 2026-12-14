@@ -11,6 +11,7 @@ SITE_URL = os.environ.get("SITE_URL", "https://abrsh43210.github.io/gigtaxkit") 
 CONTACT_EMAIL = os.environ.get("CONTACT_EMAIL", "gigtaxkit.help@gmail.com")           # put a real inbox you read here
 ADSENSE_CLIENT = os.environ.get("ADSENSE_CLIENT", "")                            # e.g. "ca-pub-1234567890123456" after AdSense gives it to you
 GA_ID = os.environ.get("GA_ID", "GTM-MNXD93D2")                                            # optional Google Analytics 4 id, e.g. "G-XXXXXXX"
+AUTHOR = os.environ.get("AUTHOR", "Abraham Fikadu")                                                   # the person who writes and checks the pages; shown in each sources box
 # ----------------------------------------
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -28,11 +29,17 @@ TOOLS = [
     ("/mileage-deduction-calculator/", "Mileage Deduction Calculator", "Standard mileage vs. actual expenses, and how much tax it saves."),
     ("/freelance-hourly-rate-calculator/", "Freelance Hourly Rate Calculator", "The rate you need to hit a take-home goal after tax and unpaid time."),
     ("/1099-vs-w2-calculator/", "1099 vs. W-2 Job Calculator", "Compare a contract rate with a salary offer, side by side."),
+    ("/tips-deduction-calculator/", "Tips Deduction Calculator", "How much of your tips you can deduct, up to $25,000, and the tax it saves."),
+    ("/llc-vs-s-corp-calculator/", "LLC vs. S Corp Calculator", "Whether an S corp saves you tax after payroll and extra costs."),
+    ("/home-office-deduction-calculator/", "Home Office Deduction Calculator", "Simplified vs. regular method, and the tax each one saves."),
+    ("/estimated-tax-penalty-calculator/", "Estimated Tax Penalty Calculator", "What missed or late 2026 quarterly payments will cost you."),
 ]
 GUIDES = [
     ("/guides/quarterly-estimated-tax-due-dates/", "Quarterly Estimated Tax Due Dates for 2026 and 2027", "Every deadline, what happens if you miss one, and how to pay."),
     ("/guides/how-much-to-save-for-taxes-1099/", "How Much Should You Save for Taxes on 1099 Income?", "Real percentages by income level, worked out line by line."),
     ("/guides/gig-driver-taxes/", "Taxes for Rideshare and Delivery Drivers", "Uber, Lyft, DoorDash and Instacart: what you owe and what you can deduct."),
+    ("/guides/1099-tax-write-offs/", "1099 Tax Write-Offs for Freelancers and Gig Workers", "25 deductions for 2026, and the records to keep for each."),
+    ("/guides/2027-tax-brackets/", "2027 Tax Brackets and What Changes for the Self-Employed", "Official 2027 brackets and limits next to 2026."),
 ]
 
 
@@ -75,7 +82,8 @@ def layout(meta, body, path):
     elif kind == "guide":
         ld.append({"@context": "https://schema.org", "@type": "Article", "headline": title, "description": desc,
                    "url": url(path), "dateModified": meta.get("updated", TODAY),
-                   "author": {"@type": "Organization", "name": SITE_NAME, "url": url("/about/")},
+                   "author": ({"@type": "Person", "name": AUTHOR, "url": url("/about/")} if AUTHOR
+                              else {"@type": "Organization", "name": SITE_NAME, "url": url("/about/")}),
                    "publisher": {"@type": "Organization", "name": SITE_NAME}})
     elif path == "/":
         ld.append({"@context": "https://schema.org", "@type": "WebSite", "name": SITE_NAME, "url": url("/")})
@@ -92,6 +100,15 @@ def layout(meta, body, path):
 
     body = body.replace("{{SITE}}", SITE_URL).replace("{{EMAIL}}", CONTACT_EMAIL).replace("{{NAME}}", SITE_NAME)
     body = body.replace("{{UPDATED}}", updated_html)
+    # Every "Sources:" line becomes a sources and fact-check box (helps readers and Google trust tax pages).
+    def sources_box(m):
+        when = datetime.date.fromisoformat(updated).strftime("%B %-d, %Y") if updated else None
+        who = f"Written and checked by {html.escape(AUTHOR)}. " if AUTHOR else ""
+        chk = f"Figures last checked against IRS and SSA publications on {when}. " if when else ""
+        return (f'<aside class="sources-box" aria-label="Sources and fact check"><h2>Sources and fact check</h2>'
+                f'<p>{m.group(1)}</p><p class="checked">{who}{chk}Found a mistake? '
+                f'<a href="{SITE_URL}/contact/">Tell us</a> and we will fix it.</p></aside>')
+    body = re.sub(r'<p class="sources">(.*?)</p>', sources_box, body, flags=re.S)
 
     band = ""
     if "<!--BAND-->" in body:

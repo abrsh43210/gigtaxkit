@@ -1,0 +1,101 @@
+<!--{"path":"/llc-vs-s-corp-calculator/","kind":"tool","updated":"2026-12-15",
+"title":"LLC vs. S Corp Tax Calculator (2026 and 2027)",
+"description":"Free S corp tax savings calculator. Compare a sole proprietorship or single-member LLC with an S corporation: self-employment tax, payroll tax, income tax and the extra costs, side by side."}-->
+<h1>LLC vs. S Corp Tax Calculator</h1>
+<p class="lede">An S corporation can cut your self-employment tax, but you have to pay yourself a salary and run payroll, and it costs more to keep up. Enter your profit and a fair salary to see if the switch saves you money after those costs.</p>
+{{UPDATED}}
+
+<section class="tool" aria-label="Calculator">
+  <div class="fields">
+    <div><label for="taxyear">Tax year</label><select id="taxyear"><option value="2026">2026 (the return you file in 2027)</option><option value="2027">2027 (plan ahead)</option></select></div>
+    <div><label for="profit">Business profit before paying yourself <span class="hint">Income minus business expenses</span></label><div class="money"><input id="profit" inputmode="decimal" value="100000"></div></div>
+    <div><label for="salary">Salary the S corp pays you <span class="hint">Must be a reasonable wage for your work</span></label><div class="money"><input id="salary" inputmode="decimal" value="50000"></div></div>
+    <div><label for="costs">Extra yearly costs of an S corp <span class="hint">Payroll service, tax return, state fees</span></label><div class="money"><input id="costs" inputmode="decimal" value="2000"></div></div>
+    <div><label for="status">Filing status</label>
+      <select id="status"><option value="single">Single</option><option value="mfj">Married filing jointly</option><option value="hoh">Head of household</option><option value="mfs">Married filing separately</option></select></div>
+    <div><label for="wages">Other W-2 wages <span class="hint">From another job, or a spouse if filing jointly</span></label><div class="money"><input id="wages" inputmode="decimal" value="0"></div></div>
+  </div>
+  <div class="results" aria-live="polite">
+    <div class="big">
+      <div class="stat"><b id="o-save">-</b><small>Yearly savings as an S corp, after costs</small></div>
+      <div class="stat alt"><b id="o-llc">-</b><small>Total tax as an LLC</small></div>
+      <div class="stat alt"><b id="o-s">-</b><small>Total tax and costs as an S corp</small></div>
+    </div>
+    <table><thead><tr><th></th><th class="n">LLC / sole prop</th><th class="n">S corp</th></tr></thead><tbody id="o-table"></tbody></table>
+    <p id="o-msg" class="note"></p>
+  </div>
+</section>
+
+<h2>How an S corp saves tax</h2>
+<p>As a sole proprietor or single-member LLC, you pay 15.3% self-employment tax on almost all of your profit. An S corporation splits your profit into two parts:</p>
+<ul>
+  <li><strong>Your salary.</strong> It's paid through payroll, and the company and you together pay the same 15.3% on it.</li>
+  <li><strong>The rest of the profit.</strong> It passes to you as a distribution, and there's <strong>no Social Security or Medicare tax</strong> on it.</li>
+</ul>
+<p>The lower the salary, the bigger the saving. But the IRS requires a <strong>reasonable salary</strong>, about what you'd pay someone else to do your job. A salary set too low is the top S corp audit issue, and the IRS can treat your distributions as wages and add penalties.</p>
+
+<h2>What an S corp costs</h2>
+<ul>
+  <li>A payroll service, often $500 to $1,200 a year</li>
+  <li>A separate business tax return (Form 1120-S), often $800 to $2,000 from an accountant</li>
+  <li>State fees and taxes. Some states charge S corps extra. California, for example, has a 1.5% franchise tax with an $800 minimum.</li>
+  <li>Your time: payroll every month, separate bank accounts and cleaner books</li>
+</ul>
+<p>Because of these costs, an S corp rarely pays off below about $50,000 to $60,000 of profit. Run your own numbers above.</p>
+
+<h2>How the numbers are worked out</h2>
+<ol>
+  <li><strong>LLC:</strong> self-employment tax and income tax on the full profit, after half of SE tax, the standard deduction and the 20% QBI deduction.</li>
+  <li><strong>S corp payroll tax:</strong> 7.65% from the company and 7.65% from you on the salary. Social Security stops at the wage base ($184,500 in 2026, $192,300 in 2027).</li>
+  <li><strong>S corp profit:</strong> what's left after the salary, the company's payroll tax and the extra costs. It goes on your return through a K-1 and gets the QBI deduction.</li>
+  <li><strong>Income tax</strong> is figured on salary plus S corp profit, using the same brackets.</li>
+</ol>
+<p>This is a federal estimate. It doesn't include state tax, unemployment tax (FUTA and state), or the extra rules for QBI above $201,750 of taxable income ($403,500 joint).</p>
+
+<h2>Frequently asked questions</h2>
+<div class="faq">
+<details><summary>At what income should I become an S corp?</summary><p>There's no single number, but most people need $50,000 to $80,000 or more of steady profit before the tax saving beats the extra costs. If your profit swings a lot from year to year, wait until it's steady.</p></details>
+<details><summary>Do I need an LLC to be an S corp?</summary><p>No. An LLC or a corporation can choose S corp tax treatment by filing Form 2553 with the IRS. Most small businesses form an LLC first, then make the S corp election.</p></details>
+<details><summary>How do I pick a reasonable salary?</summary><p>Look at what businesses in your area pay employees for the same work, at the same skill level and hours. Many advisers start at 40% to 60% of profit, but the market wage for the job is what counts. Write down how you chose it.</p></details>
+<details><summary>When do I have to file to be an S corp for 2027?</summary><p>File Form 2553 by March 15, 2027 for the election to cover all of 2027. A late election is sometimes accepted with a reasonable-cause statement.</p></details>
+<details><summary>Does an S corp help with retirement savings?</summary><p>It changes how you save. In a 401(k), your own contributions and the company's matching share are based on your W-2 salary, not your total profit. A low salary can mean a smaller retirement contribution.</p></details>
+</div>
+
+<p class="sources">Sources: <a href="https://www.irs.gov/businesses/small-businesses-self-employed/s-corporations" rel="nofollow">IRS, S corporations</a>; <a href="https://www.irs.gov/businesses/small-businesses-self-employed/wage-compensation-for-s-corporation-officers" rel="nofollow">IRS, wage compensation for S corporation officers</a>; <a href="https://www.irs.gov/forms-pubs/about-form-2553" rel="nofollow">IRS Form 2553</a>; 2026 figures from IRS Rev. Proc. 2025-32 and 2027 figures from <a href="https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts" rel="nofollow">IRS Rev. Proc. 2026-35</a>, plus the SSA wage base. This is an estimate for planning, not tax advice.</p>
+
+<script src="{{SITE}}/assets/tax.js"></script>
+<script>
+(function(){
+  var G=GTK,f=G.fmt;
+  function scorp(st,profit,sal,costs,wages){
+    var Y=G.Y, ssRoom=Math.max(0,Y.ssWageBase-wages);
+    var ss=Math.min(sal,ssRoom)*0.062, med=sal*0.0145;
+    var addl=Math.max(0,sal+wages-Y.addlMedicare[st])*0.009-Math.max(0,wages-Y.addlMedicare[st])*0.009;
+    var k1=profit-sal-ss-med-costs;
+    var agi=Math.max(0,wages+sal+k1);
+    var pre=Math.max(0,agi-Y.stdDed[st]);
+    var qbi=Math.max(0,Math.min(Math.max(0,k1)*0.2,pre*0.2)), stt=Y.qbi.start[st];
+    if(pre>stt) qbi*=1-Math.min(1,(pre-stt)/Y.qbi.range[st]);
+    var it=G.bracketTax(Math.max(0,pre-qbi),st);
+    var base=G.bracketTax(Math.max(0,wages-Y.stdDed[st]),st);
+    return {fica:2*(ss+med)+addl,k1:k1,qbi:qbi,it:it-base,costs:costs,total:2*(ss+med)+addl+(it-base)+costs};
+  }
+  function run(){
+    var st=G.val("status"),p=G.num("profit"),sal=Math.min(G.num("salary"),p),costs=G.num("costs"),w=G.num("wages");
+    var l=G.taxOnSideIncome({status:st,profit:p,wages:w}), lr=l.withP, lit=lr.incomeTax-l.noP.incomeTax;
+    var s=scorp(st,p,sal,costs,w), save=l.extra-s.total;
+    document.getElementById("o-save").textContent=f(save);
+    document.getElementById("o-llc").textContent=f(l.extra);
+    document.getElementById("o-s").textContent=f(s.total);
+    var rows=[["Salary paid to you","-",f(sal)],["Self-employment / payroll tax",f(lr.seTax+lr.addlMed),f(s.fica)],
+      ["QBI deduction",f(-lr.qbi),f(-s.qbi)],["Federal income tax on the business",f(lit),f(s.it)],["Extra S corp costs","-",f(costs)],
+      ["Total",f(l.extra),f(s.total),1]];
+    document.getElementById("o-table").innerHTML=rows.map(function(x){return "<tr"+(x[3]?" class='total'":"")+"><td>"+x[0]+"</td><td class='n'>"+x[1]+"</td><td class='n'>"+x[2]+"</td></tr>";}).join("");
+    var m=save>0?"An S corp would save about "+f(save)+" a year at this salary, after "+f(costs)+" of extra costs."
+                :"An S corp would cost you about "+f(-save)+" more a year at this salary. Staying an LLC is simpler and cheaper.";
+    if(p>0&&sal<p*0.3) m+=" A salary under 30% of profit is likely to draw IRS questions. Make sure it matches the market wage for your work.";
+    document.getElementById("o-msg").textContent=m;
+  }
+  G.wire(["profit","salary","costs","status","wages"],run);
+})();
+</script>

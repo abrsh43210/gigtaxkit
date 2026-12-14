@@ -1,0 +1,117 @@
+<!--{"path":"/estimated-tax-penalty-calculator/","kind":"tool","updated":"2026-12-15",
+"title":"Estimated Tax Penalty Calculator for 2026 (IRS Underpayment Penalty)",
+"description":"Estimate the IRS underpayment penalty for missed or late 2026 quarterly estimated tax payments. Uses the safe-harbor rules and the IRS interest rate for each quarter."}-->
+<h1>Estimated Tax Penalty Calculator</h1>
+<p class="lede">Missed a quarterly payment, or paid less than you should have? The IRS charges a penalty that works like interest on each late or short payment. Enter your 2026 numbers to see roughly what it costs and how much you save by paying the rest now.</p>
+{{UPDATED}}
+
+<section class="tool" aria-label="Calculator">
+  <div class="fields">
+    <div><label for="tax">Your total tax for 2026 <span class="hint">Income tax plus self-employment tax</span></label><div class="money"><input id="tax" inputmode="decimal" value="12000"></div></div>
+    <div><label for="prior">Your total tax for 2025 <span class="hint">Form 1040 line 24. Leave blank if unknown</span></label><div class="money"><input id="prior" inputmode="decimal" value=""></div></div>
+    <div><label class="check"><input type="checkbox" id="highagi"> My 2025 AGI was over $150,000 <span class="hint">($75,000 if married filing separately)</span></label></div>
+    <div><label for="wh">Tax withheld from a W-2 job in 2026</label><div class="money"><input id="wh" inputmode="decimal" value="0"></div></div>
+    <div><label for="p1">Paid by April 15, 2026</label><div class="money"><input id="p1" inputmode="decimal" value="2500"></div></div>
+    <div><label for="p2">Paid by June 15, 2026</label><div class="money"><input id="p2" inputmode="decimal" value="0"></div></div>
+    <div><label for="p3">Paid by September 15, 2026</label><div class="money"><input id="p3" inputmode="decimal" value="2500"></div></div>
+    <div><label for="p4">Paid by January 15, 2027</label><div class="money"><input id="p4" inputmode="decimal" value="0"></div></div>
+    <div><label for="payday">Date you'll pay what's still owed</label><input id="payday" type="date" value="2027-04-15" min="2027-01-16" max="2027-04-15"></div>
+  </div>
+  <div class="results" aria-live="polite">
+    <div class="big">
+      <div class="stat"><b id="o-pen">-</b><small>Estimated penalty</small></div>
+      <div class="stat alt"><b id="o-req">-</b><small>Safe-harbor amount you needed to pay</small></div>
+      <div class="stat alt"><b id="o-short">-</b><small>Still short of that amount</small></div>
+    </div>
+    <table><thead><tr><th>Due</th><th class="n">Needed</th><th class="n">Paid</th><th class="n">Penalty</th></tr></thead><tbody id="o-table"></tbody></table>
+    <p id="o-msg" class="note"></p>
+  </div>
+</section>
+
+<h2>How the penalty works</h2>
+<p>The IRS wants tax paid as you earn the money, in four payments. If a payment is late or too small, you owe a penalty on the missing amount for the days it was missing. The rate is the IRS underpayment interest rate, which changes each quarter:</p>
+<table>
+  <thead><tr><th>Period</th><th class="n">Yearly rate</th></tr></thead>
+  <tbody>
+    <tr><td>January to March 2026</td><td class="n">7%</td></tr>
+    <tr><td>April to June 2026</td><td class="n">6%</td></tr>
+    <tr><td>July to September 2026</td><td class="n">7%</td></tr>
+    <tr><td>October to December 2026</td><td class="n">7%</td></tr>
+    <tr><td>January to March 2027</td><td class="n">8%</td></tr>
+  </tbody>
+</table>
+<p>The penalty for 2026 stops counting on April 15, 2027, or on the day you pay, if that's sooner. The rate for April 2027 isn't out yet, so the calculator uses 8%.</p>
+
+<h2>When there's no penalty</h2>
+<ul>
+  <li>You owe <strong>less than $1,000</strong> after subtracting withholding.</li>
+  <li>You paid at least <strong>90% of your 2026 tax</strong>, or <strong>100% of your 2025 tax</strong> (110% if your 2025 AGI was over $150,000), on time in four equal parts.</li>
+  <li>You owed <strong>no tax for 2025</strong> and were a US citizen or resident all year.</li>
+</ul>
+<p>Withholding from a W-2 job counts as if it was paid evenly through the year, even if it came late in the year. If you have a job, raising your withholding in December is a legal way to fix missed payments.</p>
+
+<h2>How to lower or remove the penalty</h2>
+<ul>
+  <li><strong>Pay as soon as you can.</strong> The penalty grows each day, so paying the January 15 amount now still helps.</li>
+  <li><strong>Use the annualized method</strong> on Form 2210 if most of your income came late in the year. It can lower or wipe out the penalty for the early quarters.</li>
+  <li><strong>Ask for a waiver</strong> on Form 2210 if you missed payments because of a disaster, a serious illness or another unusual event, or if you retired after age 62 or became disabled.</li>
+</ul>
+<p>This calculator uses the regular method on Form 2210 with equal quarterly payments. It's an estimate, and the IRS will send you the exact amount if you don't figure it yourself.</p>
+
+<h2>Frequently asked questions</h2>
+<div class="faq">
+<details><summary>How much is the penalty for not paying quarterly taxes?</summary><p>It's interest at the IRS underpayment rate, 6% to 8% a year lately, on each missed amount for the days it was late. Missing a $2,000 payment for six months costs around $70.</p></details>
+<details><summary>Is it too late to pay my 2026 estimated taxes?</summary><p>No. The last 2026 payment is due January 15, 2027, and you can pay any missed amounts at any time. Each day earlier means a smaller penalty.</p></details>
+<details><summary>Does filing early help?</summary><p>If you file your 2026 return and pay everything by January 31, 2027, you don't need to make the January 15 payment, and there's no penalty for that quarter.</p></details>
+<details><summary>Is the penalty tax deductible?</summary><p>No. Penalties paid to the IRS can't be deducted.</p></details>
+</div>
+
+<p class="sources">Sources: <a href="https://www.irs.gov/payments/underpayment-of-estimated-tax-by-individuals-penalty" rel="nofollow">IRS, underpayment of estimated tax penalty</a>; <a href="https://www.irs.gov/payments/quarterly-interest-rates" rel="nofollow">IRS quarterly interest rates</a>; <a href="https://irs.gov/newsroom/interest-rates-increase-for-the-first-quarter-of-2027" rel="nofollow">IRS rates for the first quarter of 2027</a>; <a href="https://www.irs.gov/forms-pubs/about-form-2210" rel="nofollow">IRS Form 2210</a>. This is an estimate for planning, not tax advice.</p>
+
+<script src="{{SITE}}/assets/tax.js"></script>
+<script>
+(function(){
+  var G=GTK,f=G.fmt;
+  /* IRS underpayment rates by period start. April 2027 is not announced yet: assumed 8%. */
+  var RATES=[["2026-01-01",.07],["2026-04-01",.06],["2026-07-01",.07],["2026-10-01",.07],["2027-01-01",.08],["2027-04-01",.08]];
+  var DUE=[["2026-04-15","Apr 15, 2026"],["2026-06-15","Jun 15, 2026"],["2026-09-15","Sep 15, 2026"],["2027-01-15","Jan 15, 2027"]];
+  function d(s){return new Date(s+"T00:00:00Z");}
+  function interest(amt,from,to){
+    var t=0,day=86400000;
+    for(var x=from.getTime();x<to.getTime();x+=day){
+      var r=0; for(var i=0;i<RATES.length;i++) if(x>=d(RATES[i][0]).getTime()) r=RATES[i][1];
+      t+=amt*r/365;
+    }
+    return t;
+  }
+  function run(){
+    var tax=G.num("tax"),wh=G.num("wh"),priorRaw=document.getElementById("prior").value.trim(),prior=G.num("prior"),hi=document.getElementById("highagi").checked;
+    var req=0.9*tax; if(priorRaw!=="") req=Math.min(req,prior*(hi?1.1:1));
+    var payday=document.getElementById("payday").value||"2027-04-15"; if(payday>"2027-04-15") payday="2027-04-15"; if(payday<"2027-01-16") payday="2027-01-16";
+    var paid=[G.num("p1"),G.num("p2"),G.num("p3"),G.num("p4")], inst=req/4, open=[], pen=[0,0,0,0], credit=0, total=0;
+    for(var i=0;i<4;i++){
+      var avail=wh/4+paid[i]+credit; credit=0;
+      var due=d(DUE[i][0]);
+      while(open.length&&avail>0){var u=open[0],pay=Math.min(avail,u.amt);pen[u.q]+=interest(pay,u.from,due);u.amt-=pay;avail-=pay;if(u.amt<=0.005)open.shift();}
+      if(avail>=inst) credit=avail-inst; else open.push({amt:inst-avail,from:due,q:i});
+    }
+    var end=d(payday), short=0;
+    open.forEach(function(u){pen[u.q]+=interest(u.amt,u.from,end);short+=u.amt;});
+    pen.forEach(function(p){total+=p;});
+    var none=(tax-wh<1000)||(priorRaw!==""&&prior===0);
+    if(none){total=0;pen=[0,0,0,0];}
+    document.getElementById("o-pen").textContent=f(total);
+    document.getElementById("o-req").textContent=f(req);
+    document.getElementById("o-short").textContent=f(short);
+    document.getElementById("o-table").innerHTML=DUE.map(function(x,i){return "<tr><td>"+x[1]+"</td><td class='n'>"+f(inst)+"</td><td class='n'>"+f(paid[i]+wh/4)+"</td><td class='n'>"+f(pen[i])+"</td></tr>";}).join("");
+    var m;
+    if(tax-wh<1000) m="You owe less than $1,000 after withholding, so there's no penalty.";
+    else if(priorRaw!==""&&prior===0) m="You had no tax for 2025, so there's no penalty for 2026 if you were a US citizen or resident all of 2025.";
+    else if(total<1) m="Your payments met the safe-harbor amount on time, so there's no penalty.";
+    else{var early=0;open.forEach(function(u){early+=interest(u.amt,d("2027-01-15"),end);});
+      m="Paying the "+f(short)+" still owed on "+d(payday).toLocaleDateString("en-US",{month:"long",day:"numeric",year:"numeric",timeZone:"UTC"})+" leads to a penalty of about "+f(total)+". "+(payday>"2027-01-15"?"Paying it by January 15, 2027 instead would save about "+f(early)+".":"");}
+    document.getElementById("o-msg").textContent=m;
+  }
+  G.wire(["tax","prior","highagi","wh","p1","p2","p3","p4","payday"],run);
+})();
+</script>

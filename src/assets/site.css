@@ -93,6 +93,7 @@ table{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0}
 th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
 th{font-size:13px;color:var(--muted);font-weight:600}
 td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(max-width:600px){.results th,.results td{padding:8px 6px}.results th.n{white-space:normal}}
 tr.total td{font-weight:700;border-top:1.5px solid var(--ink)}
 .note{border-radius:16px;padding:13px 16px;font-size:15px;margin:16px 0;background:var(--warn-bg);border-color:rgba(245,158,11,.35);box-shadow:none}
 
@@ -129,6 +130,10 @@ tr.total td{font-weight:700;border-top:1.5px solid var(--ink)}
 .faq details{border-radius:16px;padding:12px 16px;margin:10px 0;box-shadow:none}
 .faq summary{font-weight:600;cursor:pointer}
 .sources{font-size:14px;color:var(--muted)}
+.sources-box{margin:36px 0 8px;padding:18px 20px;border-radius:18px;background:var(--glass-2);border:1px solid var(--glass-line);font-size:14.5px;color:var(--ink-2)}
+.sources-box h2{font-size:17px;margin:0 0 6px;color:var(--ink)}
+.sources-box p{margin:6px 0}
+.sources-box .checked{color:var(--muted)}
 .ad-slot{margin:22px 0}
 footer.site{border-radius:0;border-width:1px 0 0;padding:28px 0;font-size:14px;color:var(--muted);box-shadow:none}
 footer.site a{color:var(--ink-2);margin-right:16px}

@@ -1,4 +1,4 @@
-<!--{"path":"/1099-vs-w2-calculator/","kind":"tool","updated":"2026-12-10",
+<!--{"path":"/1099-vs-w2-calculator/","kind":"tool","updated":"2026-12-15",
 "title":"1099 vs W-2 Calculator: Compare a Contract Rate to a Salary",
 "description":"Compare a 1099 contractor rate with a W-2 salary offer after 2026 taxes, benefits and paid time off, and find the contract rate that breaks even."}-->
 <h1>1099 vs. W-2 Calculator</h1>
@@ -7,6 +7,7 @@
 
 <section class="tool" aria-label="Calculator">
   <div class="fields">
+    <div><label for="taxyear">Tax year</label><select id="taxyear"><option value="2026">2026 (the return you file in 2027)</option><option value="2027">2027 (plan ahead)</option></select></div>
     <div><label for="status">Filing status</label>
       <select id="status"><option value="single">Single</option><option value="mfj">Married filing jointly</option><option value="hoh">Head of household</option><option value="mfs">Married filing separately</option></select></div>
   </div>
@@ -58,7 +59,7 @@
 <details><summary>Does this include state tax?</summary><p>No. State income tax hits both options about equally, so it rarely changes which one wins. It does lower the take-home figure for both.</p></details>
 </div>
 
-<p class="sources">Sources: <a href="https://www.irs.gov/businesses/small-businesses-self-employed/independent-contractor-self-employed-or-employee" rel="nofollow">IRS, Independent contractor or employee?</a>; <a href="https://www.irs.gov/taxtopics/tc751" rel="nofollow">IRS Topic 751, Social Security and Medicare withholding rates</a>; 2026 brackets from IRS Rev. Proc. 2025-32. This is an estimate for planning, not tax advice.</p>
+<p class="sources">Sources: <a href="https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts" rel="nofollow">IRS 2027 inflation adjustments (Rev. Proc. 2026-35)</a>; <a href="https://www.irs.gov/businesses/small-businesses-self-employed/independent-contractor-self-employed-or-employee" rel="nofollow">IRS, Independent contractor or employee?</a>; <a href="https://www.irs.gov/taxtopics/tc751" rel="nofollow">IRS Topic 751, Social Security and Medicare withholding rates</a>; 2026 brackets from IRS Rev. Proc. 2025-32. This is an estimate for planning, not tax advice.</p>
 
 <script src="{{SITE}}/assets/tax.js"></script>
 <script>

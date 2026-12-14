@@ -1,0 +1,90 @@
+<!--{"path":"/home-office-deduction-calculator/","kind":"tool","updated":"2026-12-15",
+"title":"Home Office Deduction Calculator (Simplified vs. Regular, 2026)",
+"description":"Free home office deduction calculator for freelancers and 1099 workers. Compare the simplified $5 per square foot method with the regular method and see how much tax each one saves."}-->
+<h1>Home Office Deduction Calculator</h1>
+<p class="lede">If you work for yourself from home, part of your rent or mortgage, utilities and insurance can be a business deduction. Enter your space and costs to compare the two IRS methods and see the real tax each one saves.</p>
+{{UPDATED}}
+
+<section class="tool" aria-label="Calculator">
+  <div class="fields">
+    <div><label for="taxyear">Tax year</label><select id="taxyear"><option value="2026">2026 (the return you file in 2027)</option><option value="2027">2027 (plan ahead)</option></select></div>
+    <div><label for="office">Office size in square feet <span class="hint">Only the space used for work</span></label><input id="office" inputmode="decimal" value="150"></div>
+    <div><label for="home">Whole home in square feet</label><input id="home" inputmode="decimal" value="1200"></div>
+    <div><label for="rent">Yearly rent, or mortgage interest and property tax</label><div class="money"><input id="rent" inputmode="decimal" value="18000"></div></div>
+    <div><label for="utils">Yearly utilities and internet <span class="hint">Electric, gas, water, trash, internet</span></label><div class="money"><input id="utils" inputmode="decimal" value="3000"></div></div>
+    <div><label for="ins">Yearly renters or home insurance, and repairs</label><div class="money"><input id="ins" inputmode="decimal" value="400"></div></div>
+    <div><label for="bldg">If you own: home's cost, not counting land <span class="hint">Leave 0 if you rent</span></label><div class="money"><input id="bldg" inputmode="decimal" value="0"></div></div>
+    <div><label for="status">Filing status</label>
+      <select id="status"><option value="single">Single</option><option value="mfj">Married filing jointly</option><option value="hoh">Head of household</option><option value="mfs">Married filing separately</option></select></div>
+    <div><label for="profit">Business profit before home office <span class="hint">1099 income minus other expenses</span></label><div class="money"><input id="profit" inputmode="decimal" value="60000"></div></div>
+  </div>
+  <div class="results" aria-live="polite">
+    <div class="big">
+      <div class="stat"><b id="o-best">-</b><small>Tax saved with the better method</small></div>
+      <div class="stat alt"><b id="o-simple">-</b><small>Simplified method deduction</small></div>
+      <div class="stat alt"><b id="o-reg">-</b><small>Regular method deduction</small></div>
+    </div>
+    <table><tbody id="o-table"></tbody></table>
+    <p id="o-msg" class="note"></p>
+  </div>
+</section>
+
+<h2>Who qualifies</h2>
+<p>You can deduct a home office if you are self-employed and the space passes two tests:</p>
+<ul>
+  <li><strong>Regular and only business use.</strong> The space is used for your business and nothing else. A spare room that is only your office counts. The kitchen table doesn't. The space can be part of a room if it's clearly set apart.</li>
+  <li><strong>Principal place of business.</strong> It's where you do most of your work, or where you do your admin, such as billing and booking, and you have no other fixed place to do it.</li>
+</ul>
+<p>W-2 employees who work from home can't take this deduction on their federal return. If you have both a job and a side business, only the business can use the office.</p>
+
+<h2>The two methods</h2>
+<h3>Simplified method</h3>
+<p>Deduct <strong>$5 per square foot</strong> of office, up to 300 square feet, so the most you can deduct is $1,500. You don't track home costs, and there's no depreciation to pay back if you sell a home you own.</p>
+<h3>Regular method</h3>
+<p>Work out your office's share of the home, usually office square feet divided by total square feet. Then deduct that share of your real costs:</p>
+<ul>
+  <li>Rent, or mortgage interest and property tax</li>
+  <li>Utilities and internet</li>
+  <li>Insurance and general repairs</li>
+  <li>Depreciation, if you own the home. The building, without the land, is spread over 39 years.</li>
+</ul>
+<p>You file Form 8829 with your Schedule C. The regular method usually wins for renters in high-rent cities and for bigger offices. The simplified method usually wins for small spaces, or when you want less paperwork.</p>
+<p>Under both methods, the deduction can't be more than your business profit. With the regular method, the part you can't use carries over to next year.</p>
+
+<h2>Frequently asked questions</h2>
+<div class="faq">
+<details><summary>Can I switch methods from year to year?</summary><p>Yes. You can pick whichever method is better each year.</p></details>
+<details><summary>Will a home office deduction get me audited?</summary><p>It's a normal, legal deduction that millions of self-employed people take. Just make sure the space really is used only for work. Keep a photo and a simple floor plan with your records.</p></details>
+<details><summary>If I own my home, does depreciation cause a problem when I sell?</summary><p>Depreciation you took, or could have taken, under the regular method is taxed when you sell, at up to 25%. The simplified method avoids this, which is one reason homeowners often choose it.</p></details>
+<details><summary>Can I deduct my internet and phone without a home office?</summary><p>Yes. The business share of your phone and internet is a separate business expense, even if you don't have a home office. Just don't count it twice.</p></details>
+</div>
+
+<p class="sources">Sources: <a href="https://www.irs.gov/businesses/small-businesses-self-employed/home-office-deduction" rel="nofollow">IRS, home office deduction</a>; <a href="https://www.irs.gov/publications/p587" rel="nofollow">IRS Publication 587, Business Use of Your Home</a>; <a href="https://www.irs.gov/businesses/small-businesses-self-employed/simplified-option-for-home-office-deduction" rel="nofollow">IRS, simplified option</a>. This is an estimate for planning, not tax advice.</p>
+
+<script src="{{SITE}}/assets/tax.js"></script>
+<script>
+(function(){
+  var G=GTK,f=G.fmt;
+  function run(){
+    var off=G.num("office"),home=G.num("home"),st=G.val("status"),profit=Math.max(0,G.num("profit"));
+    var share=home>0?Math.min(1,off/home):0;
+    var simple=Math.min(profit,Math.min(300,off)*5);
+    var dep=G.num("bldg")*share/39;
+    var regRaw=share*(G.num("rent")+G.num("utils")+G.num("ins"))+dep, reg=Math.min(profit,regRaw);
+    var base=G.estimate({status:st,profit:profit}).total;
+    var sS=base-G.estimate({status:st,profit:profit-simple}).total, sR=base-G.estimate({status:st,profit:profit-reg}).total;
+    document.getElementById("o-best").textContent=f(Math.max(sS,sR));
+    document.getElementById("o-simple").textContent=f(simple);
+    document.getElementById("o-reg").textContent=f(reg);
+    var rows=[["Business share of your home",G.pct(share,1)],["Simplified: "+Math.min(300,Math.round(off))+" sq ft × $5",f(simple)],
+      ["Regular: share of rent, utilities and insurance",f(share*(G.num("rent")+G.num("utils")+G.num("ins")))],["Regular: depreciation",f(dep)],
+      ["Tax saved, simplified method",f(sS)],["Tax saved, regular method",f(sR)]];
+    document.getElementById("o-table").innerHTML=rows.map(function(x){return "<tr><td>"+x[0]+"</td><td class='n'>"+x[1]+"</td></tr>";}).join("");
+    var m=sR>sS?"The regular method saves about "+f(sR-sS)+" more. Keep your bills and file Form 8829.":"The simplified method is as good or better, and it needs far less paperwork.";
+    if(regRaw>profit) m+=" Part of your regular-method deduction is over your profit and carries over to next year.";
+    if(off>home) m="Your office can't be bigger than your home. Check the square feet.";
+    document.getElementById("o-msg").textContent=m;
+  }
+  G.wire(["office","home","rent","utils","ins","bldg","status","profit"],run);
+})();
+</script>

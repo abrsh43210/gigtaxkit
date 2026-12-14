@@ -1,4 +1,6 @@
-/* GigTaxKit federal tax engine. Tax year 2026 figures.
+/* GigTaxKit federal tax engine. Tax years 2026 and 2027.
+   2027: IRS Rev. Proc. 2026-35 (brackets, standard deduction, QBI thresholds), SSA (2027 wage base $192,300).
+   The 2027 mileage rate is not out yet (IRS usually announces it in December), so 2027 uses the 2026 rate until then.
    Sources: IRS Rev. Proc. 2025-32 via Tax Foundation (brackets, standard deduction, QBI thresholds),
    SSA (2026 wage base $184,500), IRS Topic 554 / Schedule SE (92.35%, 12.4% + 2.9%),
    IRS Topic 560 (Additional Medicare Tax thresholds, not indexed),
@@ -16,16 +18,36 @@
     stdDed: { single: 16100, mfj: 32200, hoh: 24150, mfs: 16100 },
     ssWageBase: 184500,
     addlMedicare: { single: 200000, hoh: 200000, mfj: 250000, mfs: 125000 },
-    qbi: { start: { single: 201750, hoh: 201750, mfs: 201750, mfj: 403500 },
+    qbi: { start: { single: 201750, hoh: 201750, mfs: 201775, mfj: 403500 },
            range: { single: 75000, hoh: 75000, mfs: 75000, mfj: 150000 } },
-    mileage: 0.725,
+    mileage: 0.725, mileageFinal: true,
     /* Qualified tips deduction: up to $25,000 per return, cut by $100 per $1,000 of MAGI over the limit.
        Not allowed for married filing separately. Lowers income tax only, not SE tax. */
-    tips: { cap: 25000, phaseStart: { single: 150000, hoh: 150000, mfs: 150000, mfj: 300000 } }
+    tips: { cap: 25000, phaseStart: { single: 150000, hoh: 150000, mfs: 150000, mfj: 300000 } },
+    nec1099: 2000
   };
+  var Y2027 = {
+    year: 2027,
+    brackets: {
+      single: [[0, .10], [12800, .12], [52025, .22], [109125, .24], [208325, .32], [264550, .35], [661375, .37]],
+      mfj:    [[0, .10], [25600, .12], [104050, .22], [218250, .24], [416650, .32], [529100, .35], [793650, .37]],
+      hoh:    [[0, .10], [18250, .12], [69650, .22], [109100, .24], [208300, .32], [264550, .35], [661350, .37]],
+      mfs:    [[0, .10], [12800, .12], [52025, .22], [109125, .24], [208325, .32], [264550, .35], [396825, .37]]
+    },
+    stdDed: { single: 16600, mfj: 33200, hoh: 24925, mfs: 16600 },
+    ssWageBase: 192300,
+    addlMedicare: { single: 200000, hoh: 200000, mfj: 250000, mfs: 125000 },
+    qbi: { start: { single: 208300, hoh: 208300, mfs: 208325, mfj: 416600 },
+           range: { single: 75000, hoh: 75000, mfs: 75000, mfj: 150000 } },
+    mileage: 0.725, mileageFinal: false,
+    tips: { cap: 25000, phaseStart: { single: 150000, hoh: 150000, mfs: 150000, mfj: 300000 } },
+    nec1099: 2100
+  };
+  var YEARS = { 2026: Y2026, 2027: Y2027 }, cur = Y2026;
+  function setYear(y) { cur = YEARS[y] || Y2026; w.GTK.Y = cur; return cur; }
 
   function bracketTax(taxable, status, Y) {
-    var b = (Y || Y2026).brackets[status], tax = 0;
+    var b = (Y || cur).brackets[status], tax = 0;
     for (var i = 0; i < b.length; i++) {
       var lo = b[i][0], hi = i + 1 < b.length ? b[i + 1][0] : Infinity;
       if (taxable > lo) tax += (Math.min(taxable, hi) - lo) * b[i][1];
@@ -33,15 +55,15 @@
     return tax;
   }
   function marginalRate(taxable, status, Y) {
-    var b = (Y || Y2026).brackets[status], r = b[0][1];
+    var b = (Y || cur).brackets[status], r = b[0][1];
     for (var i = 0; i < b.length; i++) if (taxable > b[i][0]) r = b[i][1];
     return r;
   }
 
   /* opts: {status, profit (Schedule C net), wages (W-2 box 1), withholding, otherDeductions (above the line), itemized,
-           tips (qualified tips included in profit, for the tips deduction)} */
+           tips (qualified tips included in profit, for the tips deduction), tipsW2 (qualified tips in W-2 wages)} */
   function estimate(o) {
-    var Y = Y2026, s = o.status || "single";
+    var Y = YEARS[o.year] || cur, s = o.status || "single";
     var profit = Math.max(0, +o.profit || 0), wages = Math.max(0, +o.wages || 0);
     var nese = profit * 0.9235;
     if (nese < 400) nese = 0;
@@ -58,7 +80,8 @@
     /* Tips deduction: capped at $25,000 and at the business's net profit, then phased out by MAGI (= AGI here). */
     var tipsDed = 0;
     if (s !== "mfs") {
-      tipsDed = Math.min(Math.max(0, +o.tips || 0), Y.tips.cap, profit);
+      /* tips: earned in the business (capped at its profit); tipsW2: tips reported on a W-2 */
+      tipsDed = Math.min(Math.min(Math.max(0, +o.tips || 0), profit) + Math.max(0, +o.tipsW2 || 0), Y.tips.cap);
       tipsDed = Math.max(0, tipsDed - Math.max(0, agi - Y.tips.phaseStart[s]) / 1000 * 100);
     }
     var preQbi = Math.max(0, agi - ded - tipsDed);
@@ -143,14 +166,29 @@
     bar.querySelector("b").textContent = st.querySelector("b").textContent;
     bar.querySelector("small").textContent = st.querySelector("small").textContent;
   }
+  /* Optional tax-year switch: <select id="taxyear" data-flip="YYYY-MM-DD">. Before the flip date the
+     default is 2026, after it 2027. The page can read GTK.Y for the chosen year's figures. */
+  function yearSwitch(ids) {
+    var ys = document.getElementById("taxyear"); if (!ys) return null;
+    var flip = ys.getAttribute("data-flip") || "2027-04-16";
+    ys.value = new Date() >= new Date(flip + "T00:00:00") ? "2027" : "2026";
+    if (ids.indexOf("taxyear") < 0) ids.unshift("taxyear");
+    return ys;
+  }
   function wire(ids, run) {
     toolbar();
     resultBar();
+    var ys = yearSwitch(ids);
     loadUrl(ids);
-    ids.forEach(function (id) { var el = document.getElementById(id); if (el) el.addEventListener("input", function () { run(); updateBar(); syncUrl(ids); }); });
-    run(); updateBar();
+    var go = function () {
+      if (ys) { setYear(ys.value); [].forEach.call(document.querySelectorAll("[data-yr]"), function (e) {
+        e.textContent = String(cur.year + (+e.getAttribute("data-yr") || 0)); }); }
+      run(); updateBar();
+    };
+    ids.forEach(function (id) { var el = document.getElementById(id); if (el) el.addEventListener("input", function () { go(); syncUrl(ids); }); });
+    go();
   }
 
-  w.GTK = { Y: Y2026, estimate: estimate, taxOnSideIncome: taxOnSideIncome, bracketTax: bracketTax,
+  w.GTK = { Y: Y2026, YEARS: YEARS, setYear: setYear, estimate: estimate, taxOnSideIncome: taxOnSideIncome, bracketTax: bracketTax,
             marginalRate: marginalRate, fmt: fmt, pct: pct, num: num, val: val, wire: wire };
 })(window);
