@@ -75,6 +75,8 @@ input,select{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1px
 input:focus,select:focus{outline:none;border-color:var(--a2);box-shadow:0 0 0 4px rgba(10,132,255,.18)}
 .money{position:relative}.money input{padding-left:27px}.money:before{content:"$";position:absolute;left:13px;top:12px;color:var(--muted)}
 .check{display:flex;gap:8px;align-items:center;font-weight:500;flex-wrap:wrap}.check input{width:auto;accent-color:var(--a2)}
+/* A list of yes/no rules: keep each box beside its text, even when the text wraps. */
+.checks .check{flex-wrap:nowrap;align-items:flex-start;margin-top:8px}.checks .check input{margin-top:4px;flex:none}
 button,.btn{font:inherit;font-weight:700;background:var(--grad);color:#fff;border:0;border-radius:999px;padding:11px 20px;cursor:pointer;text-decoration:none;display:inline-block;box-shadow:0 6px 20px rgba(10,132,255,.28)}
 button:hover,.btn:hover{filter:brightness(1.06);color:#fff}
 .btn-ghost{font:inherit;font-size:14px;font-weight:600;background:var(--glass-2);color:var(--brand);border:1px solid var(--glass-line);border-radius:999px;padding:8px 14px;cursor:pointer;box-shadow:none}
