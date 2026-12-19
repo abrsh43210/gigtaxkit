@@ -1,0 +1,116 @@
+<!--{"path":"/car-loan-interest-deduction/","kind":"tool","updated":"2026-12-19",
+"title":"Car Loan Interest Deduction Checker for Gig Drivers (2025-2028)",
+"description":"Check if your car loan qualifies for the new federal car loan interest deduction, up to $10,000, and see how a rideshare or delivery driver should split the interest between Schedule C and the new deduction."}-->
+<h1>Car Loan Interest Deduction Checker</h1>
+<p class="lede">From 2025 through 2028, you can deduct up to $10,000 a year of interest on a loan for a new car built in the US. If you also drive for Uber, Lyft, DoorDash or Instacart, part of that interest is a business cost too. Tick the rules below and enter your numbers to see if your loan qualifies and the best way to claim it.</p>
+{{UPDATED}}
+
+<section class="tool" aria-label="Calculator">
+  <div class="fields">
+    <div class="checks" style="grid-column:1/-1"><label>Does your loan qualify? <span class="hint">Tick each one that's true</span></label>
+      <label class="check"><input type="checkbox" id="q-new" checked> The vehicle was new when I bought it (not used)</label>
+      <label class="check"><input type="checkbox" id="q-us" checked> Its final assembly was in the United States</label>
+      <label class="check"><input type="checkbox" id="q-type" checked> It's a car, SUV, van, pickup or motorcycle under 14,000 lbs</label>
+      <label class="check"><input type="checkbox" id="q-date" checked> I took out the loan after December 31, 2024</label>
+      <label class="check"><input type="checkbox" id="q-lien" checked> It's a loan secured by the vehicle, not a lease</label>
+      <label class="check"><input type="checkbox" id="q-personal" checked> When I took out the loan, I expected over half of my driving to be personal</label>
+    </div>
+    <div><label for="taxyear">Tax year</label><select id="taxyear"><option value="2026">2026 (the return you file in 2027)</option><option value="2027">2027 (plan ahead)</option></select></div>
+    <div><label for="interest">Car loan interest paid this year <span class="hint">From your lender's year-end statement</span></label><div class="money"><input id="interest" inputmode="decimal" value="3000"></div></div>
+    <div><label for="bizpct">Business use this year, % <span class="hint">Business miles divided by all miles</span></label><input id="bizpct" inputmode="decimal" value="40"></div>
+    <div><label for="method">How you deduct driving costs</label>
+      <select id="method"><option value="std">Standard mileage rate</option><option value="actual">Actual expenses</option></select></div>
+    <div><label for="profit">Gig or 1099 profit <span class="hint">After other expenses, before car loan interest</span></label><div class="money"><input id="profit" inputmode="decimal" value="25000"></div></div>
+    <div><label for="wages">Other income <span class="hint">W-2 pay, a spouse's pay if filing jointly</span></label><div class="money"><input id="wages" inputmode="decimal" value="35000"></div></div>
+    <div><label for="status">Filing status</label>
+      <select id="status"><option value="single">Single</option><option value="mfj">Married filing jointly</option><option value="hoh">Head of household</option><option value="mfs">Married filing separately</option></select></div>
+  </div>
+  <div class="results" aria-live="polite">
+    <div class="big">
+      <div class="stat"><b id="c-save">-</b><small>Tax the interest saves (income + self-employment)</small></div>
+      <div class="stat alt"><b id="c-biz">-</b><small>Business share on Schedule C</small></div>
+      <div class="stat alt"><b id="c-pers">-</b><small>New car loan interest deduction</small></div>
+    </div>
+    <table><tbody id="c-table"></tbody></table>
+    <p id="c-msg" class="note"></p>
+  </div>
+</section>
+
+<h2>The rules</h2>
+<ul>
+  <li><strong>New vehicle only.</strong> The first use of the vehicle has to start with you. Used cars don't qualify.</li>
+  <li><strong>Final assembly in the United States.</strong> Check the label on the car window, or put the VIN into the free NHTSA VIN Decoder.</li>
+  <li><strong>Car, minivan, van, SUV, pickup or motorcycle</strong> with a gross vehicle weight rating under 14,000 pounds.</li>
+  <li><strong>A loan taken out after December 31, 2024</strong>, secured by the vehicle. Leases don't count. A refinanced loan can still count, up to the old balance.</li>
+  <li><strong>Up to $10,000 of interest a year.</strong> The limit shrinks by $200 for each $1,000 (or part of $1,000) of income over $100,000, or $200,000 on a joint return.</li>
+  <li><strong>You must put the VIN on your return</strong> each year you claim it.</li>
+  <li><strong>Tax years 2025 through 2028.</strong> You don't need to itemize.</li>
+</ul>
+
+<h2>What if you also drive for work?</h2>
+<p>The vehicle has to be for personal use. The IRS's final rules (September 2026) say this is checked once, when you take out the loan: you must have expected to use the car for personal driving more than half the time. If your business driving later goes over half, you still qualify. If you bought the car mainly to drive for the apps, the new deduction is not for you, but the business share of the interest still goes on Schedule C.</p>
+<p>If you qualify, you can split the interest. Put the business share on Schedule C and claim the rest under the new deduction. Or claim all of it under the new deduction. You can't deduct the same interest twice. For most drivers, splitting saves more, because the Schedule C part also lowers your 15.3% self-employment tax. The calculator works out both and shows the better one.</p>
+
+<h2>Standard mileage rate or actual expenses</h2>
+<ul>
+  <li><strong>Standard mileage rate</strong> (72.5 cents a mile for January to June 2026, 76 cents from July): the IRS lets self-employed people deduct the business share of car loan interest on Schedule C on top of the mileage rate. See our <a href="{{SITE}}/mileage-deduction-calculator/">mileage calculator</a>.</li>
+  <li><strong>Actual expenses</strong>: the business share of the interest is already one of your car costs. Don't add it again.</li>
+</ul>
+
+<h2>Example</h2>
+<p>Marcus is single. He paid $3,000 of interest in 2026 on a loan for a new US-built pickup. He bought it for family use, and this year 40% of his miles were for DoorDash. His delivery profit is $25,000 before the interest, and he earns $35,000 at a W-2 job.</p>
+<ul>
+  <li>The business share, $1,200, goes on Schedule C. It saves about $170 of self-employment tax and $107 of income tax.</li>
+  <li>The personal share, $1,800, goes under the new deduction and saves about $216 of income tax.</li>
+</ul>
+<p>Splitting saves Marcus about $493 in all. Claiming all $3,000 under the new deduction would save only about $360. The calculator above starts with Marcus's numbers.</p>
+
+<h2>Frequently asked questions</h2>
+<div class="faq">
+<details><summary>Does a used car qualify?</summary><p>No. The first use of the vehicle has to start with you. A car that sat on a dealer's lot unsold is still new, but a car someone else owned or leased first is not.</p></details>
+<details><summary>How do I know where my car was assembled?</summary><p>The window sticker shows the final assembly point. You can also put your VIN into the NHTSA VIN Decoder, which shows the plant.</p></details>
+<details><summary>Does the deduction lower my self-employment tax?</summary><p>No. The new deduction lowers income tax only. Only the business share on Schedule C lowers self-employment tax, which is why splitting usually saves more.</p></details>
+<details><summary>Where do I find how much interest I paid?</summary><p>Your lender should send a statement showing the interest you paid for the year. You can also add up the interest on your monthly statements.</p></details>
+<details><summary>Can I claim it on a car I lease?</summary><p>No. Lease payments don't count, even if part of them works like interest.</p></details>
+</div>
+
+<p class="sources">Sources: <a href="https://www.irs.gov/newsroom/purchasing-a-new-vehicle-car-loan-interest-could-be-eligible-for-a-tax-deduction" rel="nofollow">IRS Tax Tip 2026-79: car loan interest deduction</a>; <a href="https://www.irs.gov/newsroom/working-families-tax-cuts-tax-deductions-for-working-americans-and-seniors" rel="nofollow">IRS: tax deductions for working Americans and seniors</a>; <a href="https://www.irs.gov/pub/irs-pdf/f1040s1a.pdf" rel="nofollow">IRS 2026 Schedule 1-A (Part IV, $200 per $1,000 limit)</a>; <a href="https://www.irs.gov/irb/2026-39_irb" rel="nofollow">IRS final regulations T.D. 10054 (personal use, splitting with business interest)</a>; <a href="https://www.irs.gov/publications/p463" rel="nofollow">IRS Publication 463 (interest with the standard mileage rate)</a>. This is an estimate for planning, not tax advice.</p>
+
+<script src="{{SITE}}/assets/tax.js"></script>
+<script>
+(function(){
+  var G=GTK,f=G.fmt;
+  var RULES=[["q-new","the vehicle must be new"],["q-us","its final assembly must be in the US"],["q-type","it must be a car, SUV, van, pickup or motorcycle under 14,000 lbs"],["q-date","the loan must start after 2024"],["q-lien","it must be a loan, not a lease"],["q-personal","you must have expected mostly personal use when you took out the loan"]];
+  function tot(r){return r.incomeTax+r.seTax+r.addlMed;}
+  function run(){
+    var st=G.val("status"), I=G.num("interest"), pct=Math.min(100,Math.max(0,G.num("bizpct"))), profit=G.num("profit"), wages=G.num("wages");
+    var fails=RULES.filter(function(r){return !document.getElementById(r[0]).checked;}), ok=!fails.length;
+    var biz=I*pct/100, pers=I-biz, base={status:st,profit:profit,wages:wages};
+    var b0=G.estimate(base);
+    var split=G.estimate({status:st,profit:Math.max(0,profit-biz),wages:wages,carInt:ok?pers:0});
+    var all=ok?G.estimate({status:st,profit:profit,wages:wages,carInt:I}):null;
+    var useAll=all&&tot(all)<tot(split)-0.5, r=useAll?all:split, bizUsed=useAll?0:Math.min(biz,profit);
+    var save=tot(b0)-tot(r);
+    document.getElementById("c-save").textContent=f(save);
+    document.getElementById("c-biz").textContent=f(bizUsed);
+    document.getElementById("c-pers").textContent=f(r.carDed);
+    var rows=[["Interest paid",I],["Business share ("+pct+"%)",biz],["Personal share",pers],["On Schedule C",bizUsed],["New car loan interest deduction",r.carDed],
+      ["Self-employment tax saved",b0.seTax+b0.addlMed-r.seTax-r.addlMed],["Income tax saved",b0.incomeTax-r.incomeTax],["You save",save,1]];
+    if(all) rows.push(["If you split the interest",tot(b0)-tot(split)],["If you claim it all under the new deduction",tot(b0)-tot(all)]);
+    document.getElementById("c-table").innerHTML=rows.map(function(x){return "<tr"+(x[2]?" class='total'":"")+"><td>"+x[0]+"</td><td class='n'>"+f(x[1])+"</td></tr>";}).join("");
+    var m=[], Y=G.Y, claimed=useAll?I:pers, capped=Math.min(claimed,Y.carLoan.cap);
+    if(!ok) m.push("This loan doesn't qualify for the new deduction: "+fails.map(function(x){return x[1];}).join("; ")+". You can still deduct the business share on Schedule C.");
+    else {
+      if(useAll) m.push("Claiming all the interest under the new deduction saves more than splitting it here.");
+      else if(biz>0) m.push("Splitting saves the most: the business share also lowers your self-employment tax.");
+      if(claimed>Y.carLoan.cap) m.push("Only "+f(Y.carLoan.cap)+" a year can go under the new deduction.");
+      if(r.carDed<capped-0.5) m.push(r.carDed<0.5?"Your income is too high for the new deduction.":"Your income is over "+f(Y.carLoan.phaseStart[st])+", so the new deduction is cut by $200 for each $1,000 over.");
+    }
+    if(biz>profit+0.5) m.push("The business share is more than your gig profit, and this calculator doesn't show business losses.");
+    if(bizUsed>0) m.push(G.val("method")==="actual"?"With actual expenses, the business share is already part of your car costs, so don't count it twice.":"With the standard mileage rate, you still add the business share of interest on Schedule C.");
+    if(!m.length) m.push(ok?"All of the interest goes under the new deduction.":"Enter your interest to see what it saves.");
+    document.getElementById("c-msg").textContent=m.join(" ");
+  }
+  G.wire(["q-new","q-us","q-type","q-date","q-lien","q-personal","interest","bizpct","method","profit","wages","status"],run);
+})();
+</script>

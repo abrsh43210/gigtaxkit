@@ -1,0 +1,108 @@
+<!--{"path":"/senior-deduction-calculator/","kind":"tool","updated":"2026-12-19",
+"title":"Senior Deduction Calculator for Gig Workers 65+ (Extra $6,000, 2025-2028)",
+"description":"Free calculator for the new $6,000 federal deduction for people 65 and older. See how much you can deduct after the income limit and how much income tax it saves, with gig or 1099 income included."}-->
+<h1>Senior Deduction Calculator</h1>
+<p class="lede">From 2025 through 2028, everyone 65 or older gets an extra $6,000 deduction, or $12,000 for a married couple who both qualify. Enter your income to see how much you can deduct and what it saves in federal income tax. It works for retirees who drive, deliver or freelance on the side.</p>
+{{UPDATED}}
+
+<section class="tool" aria-label="Calculator">
+  <div class="fields">
+    <div><label for="taxyear">Tax year</label><select id="taxyear"><option value="2026">2026 (the return you file in 2027)</option><option value="2027">2027 (plan ahead)</option></select></div>
+    <div><label for="status">Filing status</label>
+      <select id="status"><option value="single">Single</option><option value="mfj">Married filing jointly</option><option value="hoh">Head of household</option><option value="mfs">Married filing separately</option></select></div>
+    <div><label class="check"><input type="checkbox" id="age1" checked> I'm 65 or older by December 31, <span data-yr>2026</span></label></div>
+    <div id="age2-wrap" hidden><label class="check"><input type="checkbox" id="age2"> My spouse is 65 or older by December 31, <span data-yr>2026</span></label></div>
+    <div><label for="profit">Gig or 1099 profit <span class="hint">After expenses. Leave 0 if none</span></label><div class="money"><input id="profit" inputmode="decimal" value="14000"></div></div>
+    <div><label for="wages">Other taxable income <span class="hint">Pension, IRA withdrawals, W-2 pay, the taxable part of Social Security</span></label><div class="money"><input id="wages" inputmode="decimal" value="30000"></div></div>
+  </div>
+  <div class="results" aria-live="polite">
+    <div class="big">
+      <div class="stat"><b id="s-save">-</b><small>Income tax the deduction saves</small></div>
+      <div class="stat alt"><b id="s-ded">-</b><small>Senior deduction you get</small></div>
+      <div class="stat alt"><b id="s-cut">-</b><small>Lost to the income limit</small></div>
+    </div>
+    <table><tbody id="s-table"></tbody></table>
+    <p id="s-msg" class="note"></p>
+  </div>
+</section>
+
+<h2>Who qualifies</h2>
+<ul>
+  <li><strong>You are 65 or older on December 31</strong> of the tax year. For 2026, that means you were born before January 2, 1962.</li>
+  <li><strong>You have a valid Social Security number.</strong></li>
+  <li><strong>Married couples must file jointly.</strong> Married filing separately gets no deduction.</li>
+  <li><strong>You don't need to itemize.</strong> It works with the standard deduction or with itemized deductions.</li>
+  <li><strong>It runs for tax years 2025 through 2028.</strong> The $6,000 is not adjusted for inflation.</li>
+</ul>
+<p>If you are married and both of you are 65 or older, you get up to $6,000 each, so up to $12,000 on a joint return. If only one of you is 65, the return gets up to $6,000.</p>
+
+<h2>The income limit</h2>
+<p>The deduction shrinks by 6% of your income (modified adjusted gross income) over <strong>$75,000</strong>, or over <strong>$150,000</strong> on a joint return. For a couple who both qualify, each $6,000 shrinks by the same amount.</p>
+<ul>
+  <li>Single with $85,000 of income: $85,000 is $10,000 over the limit. 6% of $10,000 is $600, so the deduction is $5,400.</li>
+  <li>It's gone at $175,000 single, or $250,000 joint.</li>
+</ul>
+
+<h2>It comes on top of the older extra deduction for 65+</h2>
+<p>People 65 and older already get a bigger standard deduction: an extra <span data-yr-amt="u">$2,050</span> if single or head of household, or <span data-yr-amt="m">$1,650</span> per person if married. The new $6,000 is added on top of that. The calculator uses the older extra amount in both lines of the table, so "you save" is only what the new deduction adds.</p>
+
+<h2>Example</h2>
+<p>Linda is 67 and single. She has a $30,000 pension and made $14,000 of profit driving for a delivery app in 2026.</p>
+<p>Without the new deduction, her federal income tax would be about $2,423. With $6,000 more deducted, it drops to about $1,703, a saving of $720. Her self-employment tax of about $1,978 stays the same. The calculator above starts with Linda's numbers.</p>
+
+<h2>What it doesn't change</h2>
+<ul>
+  <li><strong>Self-employment tax.</strong> If you drive or freelance, you still pay 15.3% on 92.35% of your profit. Age doesn't change that.</li>
+  <li><strong>How Social Security is taxed.</strong> The rules for how much of your benefits count as income are the same. The deduction can lower or wipe out the tax on them, but it doesn't make benefits tax free.</li>
+  <li><strong>Your state taxes.</strong> It's a federal deduction. Some states follow it and some don't.</li>
+</ul>
+
+<h2>How to claim it</h2>
+<ol>
+  <li>Figure your adjusted gross income as usual on Form 1040.</li>
+  <li>Fill in Part V of Schedule 1-A (the "enhanced deduction for seniors"). It does the 6% income limit for you.</li>
+  <li>Carry the total to Form 1040 along with any other new deductions, such as tips or overtime.</li>
+</ol>
+
+<h2>Frequently asked questions</h2>
+<div class="faq">
+<details><summary>Is this the "no tax on Social Security" law?</summary><p>Not exactly. Social Security is taxed the same way as before. The new $6,000 deduction lowers your taxable income, so many seniors end up owing little or no tax on their benefits, but the benefits themselves are not exempt.</p></details>
+<details><summary>Can I still take it if I work?</summary><p>Yes. There is no work test. Gig income, W-2 pay and self-employment income all count toward the income limit, but having a job doesn't stop you from taking it.</p></details>
+<details><summary>I turn 65 in December. Do I qualify for that year?</summary><p>Yes. You only need to be 65 by December 31 of the tax year.</p></details>
+<details><summary>Does it lower my quarterly estimated payments?</summary><p>It can. The deduction lowers your income tax for the year, so your estimated payments can be smaller. Use our <a href="{{SITE}}/quarterly-estimated-tax-calculator/">quarterly estimated tax calculator</a> to check.</p></details>
+<details><summary>Can I take it together with the tips or overtime deduction?</summary><p>Yes, if you qualify for each one. They all go on Schedule 1-A. See our <a href="{{SITE}}/guides/new-tax-rules-gig-workers-2026/">guide to the new 2026 rules</a>.</p></details>
+</div>
+
+<p class="sources">Sources: <a href="https://www.irs.gov/newsroom/working-families-tax-cuts-tax-deductions-for-working-americans-and-seniors" rel="nofollow">IRS: tax deductions for working Americans and seniors</a>; <a href="https://www.irs.gov/newsroom/schedule-1-a-additional-deductions-what-to-know-about-the-new-form" rel="nofollow">IRS: Schedule 1-A</a>; <a href="https://www.irs.gov/pub/irs-pdf/f1040s1a.pdf" rel="nofollow">IRS 2026 Schedule 1-A (Part V, 6% income limit)</a>; extra standard deduction from IRS Rev. Proc. 2025-32 (2026) and <a href="https://www.irs.gov/pub/irs-drop/rp-26-35.pdf" rel="nofollow">Rev. Proc. 2026-35</a> (2027). This is an estimate for planning, not tax advice.</p>
+
+<script src="{{SITE}}/assets/tax.js"></script>
+<script>
+(function(){
+  var G=GTK,f=G.fmt;
+  function run(){
+    var st=G.val("status"), mfj=st==="mfj", a1=document.getElementById("age1").checked, a2=mfj&&document.getElementById("age2").checked;
+    document.getElementById("age2-wrap").hidden=!mfj;
+    var n=(a1?1:0)+(a2?1:0), Y=G.Y;
+    [].forEach.call(document.querySelectorAll("[data-yr-amt]"),function(e){e.textContent=f(Y.addlStd[e.getAttribute("data-yr-amt")==="u"?"single":"mfj"]);});
+    var o={status:st,profit:G.num("profit"),wages:G.num("wages"),over65:n,seniors:n};
+    var withS=G.estimate(o), noS=G.estimate(Object.assign({},o,{seniors:0}));
+    var save=noS.incomeTax-withS.incomeTax, full=st==="mfs"?0:n*Y.senior.amt, cut=Math.max(0,full-withS.seniorDed);
+    document.getElementById("s-save").textContent=f(save);
+    document.getElementById("s-ded").textContent=f(withS.seniorDed);
+    document.getElementById("s-cut").textContent=f(cut);
+    var rows=[["Income before the deduction (AGI)",withS.agi],["Standard deduction, with the extra amount for 65+",-withS.deduction],["Senior deduction",-withS.seniorDed]];
+    if(withS.qbi>0) rows.push(["QBI deduction",-withS.qbi]);
+    rows=rows.concat([["Taxable income",withS.taxable],["Federal income tax with the deduction",withS.incomeTax,1],["Federal income tax without it",noS.incomeTax],["You save",save,1]]);
+    document.getElementById("s-table").innerHTML=rows.map(function(x){return "<tr"+(x[2]?" class='total'":"")+"><td>"+x[0]+"</td><td class='n'>"+f(x[1])+"</td></tr>";}).join("");
+    var m, lim=f(Y.senior.phaseStart[st]);
+    if(st==="mfs") m="Married couples have to file jointly to claim the senior deduction, so it is zero here.";
+    else if(!n) m="You need to be 65 or older by December 31, "+Y.year+", to get the senior deduction.";
+    else if(withS.seniorDed<0.5) m="Your income is too high for the senior deduction. It is gone once income is $100,000 over the "+lim+" limit.";
+    else if(cut>0.5) m="Your income is over "+lim+", so each $6,000 is cut by 6% of the amount over. You lose "+f(cut)+" of it.";
+    else if(save<1) m="Your income is already low enough that you owe little or no income tax, so the deduction doesn't change your bill.";
+    else m="You get the full "+f(full)+". Self-employment tax on any gig profit stays the same.";
+    document.getElementById("s-msg").textContent=m;
+  }
+  G.wire(["status","age1","age2","profit","wages"],run);
+})();
+</script>
