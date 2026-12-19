@@ -41,7 +41,9 @@ GUIDES = [
     ("/guides/how-much-to-save-for-taxes-1099/", "How Much Should You Save for Taxes on 1099 Income?", "Real percentages by income level, worked out line by line."),
     ("/guides/gig-driver-taxes/", "Taxes for Rideshare and Delivery Drivers", "Uber, Lyft, DoorDash and Instacart: what you owe and what you can deduct."),
     ("/guides/1099-tax-write-offs/", "1099 Tax Write-Offs for Freelancers and Gig Workers", "25 deductions for 2026, and the records to keep for each."),
-    ("/guides/2027-tax-brackets/", "2027 Tax Brackets and What Changes for the Self-Employed", "Official 2027 brackets and limits next to 2026."),    ("/guides/new-tax-rules-gig-workers-2026/", "New Tax Rules for Gig Workers in 2026", "Tips and overtime deductions, Schedule 1-A, new 1099 limits and more."),
+    ("/guides/2027-tax-brackets/", "2027 Tax Brackets and What Changes for the Self-Employed", "Official 2027 brackets and limits next to 2026."),
+    ("/guides/new-tax-rules-gig-workers-2026/", "New Tax Rules for Gig Workers in 2026", "Tips and overtime deductions, Schedule 1-A, new 1099 limits and more."),
+    ("/guides/sep-ira-vs-solo-401k/", "SEP IRA vs. Solo 401(k): Limits and Deadlines", "How much you can save for 2026 and 2027, with worked examples."),
 ]
 
 
