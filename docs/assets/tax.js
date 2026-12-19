@@ -5,7 +5,9 @@
    Sources: IRS Rev. Proc. 2025-32 via Tax Foundation (brackets, standard deduction, QBI thresholds),
    SSA (2026 wage base $184,500), IRS Topic 554 / Schedule SE (92.35%, 12.4% + 2.9%),
    IRS Topic 560 (Additional Medicare Tax thresholds, not indexed),
-   IRS "No tax on tips" guidance (qualified tips deduction, 2025-2028). */
+   IRS "No tax on tips" guidance (qualified tips deduction, 2025-2028).
+   Overtime deduction (2025-2028): IRS FS-2026-13 and "What to know about the No Tax on Overtime deduction";
+   $100 per $1,000 phase-out from IRC section 225(b)(2). */
 (function (w) {
   "use strict";
   var Y2026 = {
@@ -26,6 +28,10 @@
     /* Qualified tips deduction: up to $25,000 per return, cut by $100 per $1,000 of MAGI over the limit.
        Not allowed for married filing separately. Lowers income tax only, not SE tax. */
     tips: { cap: 25000, phaseStart: { single: 150000, hoh: 150000, mfs: 150000, mfj: 300000 } },
+    /* Qualified overtime deduction: only the FLSA overtime premium (the "half" of time-and-a-half).
+       Up to $12,500 ($25,000 joint), cut by $100 per $1,000 of MAGI over the start. Not for married filing separately.
+       Lowers income tax only, not Social Security or Medicare. Tax years 2025-2028; not adjusted for inflation. */
+    overtime: { cap: { single: 12500, hoh: 12500, mfs: 0, mfj: 25000 }, phaseStart: { single: 150000, hoh: 150000, mfs: 150000, mfj: 300000 } },
     nec1099: 2000
   };
   var Y2027 = {
@@ -43,6 +49,7 @@
            range: { single: 75000, hoh: 75000, mfs: 75000, mfj: 150000 } },
     mileage: 0.76, mileageFinal: false,
     tips: { cap: 25000, phaseStart: { single: 150000, hoh: 150000, mfs: 150000, mfj: 300000 } },
+    overtime: { cap: { single: 12500, hoh: 12500, mfs: 0, mfj: 25000 }, phaseStart: { single: 150000, hoh: 150000, mfs: 150000, mfj: 300000 } },
     nec1099: 2100
   };
   var YEARS = { 2026: Y2026, 2027: Y2027 }, cur = Y2026;
@@ -63,7 +70,8 @@
   }
 
   /* opts: {status, profit (Schedule C net), wages (W-2 box 1), withholding, otherDeductions (above the line), itemized,
-           tips (qualified tips included in profit, for the tips deduction), tipsW2 (qualified tips in W-2 wages)} */
+           tips (qualified tips included in profit, for the tips deduction), tipsW2 (qualified tips in W-2 wages),
+           otPrem (qualified overtime premium included in W-2 wages, for the overtime deduction)} */
   function estimate(o) {
     var Y = YEARS[o.year] || cur, s = o.status || "single";
     var profit = Math.max(0, +o.profit || 0), wages = Math.max(0, +o.wages || 0);
@@ -86,7 +94,13 @@
       tipsDed = Math.min(Math.min(Math.max(0, +o.tips || 0), profit) + Math.max(0, +o.tipsW2 || 0), Y.tips.cap);
       tipsDed = Math.max(0, tipsDed - Math.max(0, agi - Y.tips.phaseStart[s]) / 1000 * 100);
     }
-    var preQbi = Math.max(0, agi - ded - tipsDed);
+    /* Overtime deduction: the overtime premium, capped, then phased out by MAGI (= AGI here). */
+    var otDed = 0;
+    if (s !== "mfs" && Y.overtime) {
+      otDed = Math.min(Math.max(0, +o.otPrem || 0), wages, Y.overtime.cap[s]);
+      otDed = Math.max(0, otDed - Math.max(0, agi - Y.overtime.phaseStart[s]) / 1000 * 100);
+    }
+    var preQbi = Math.max(0, agi - ded - tipsDed - otDed);
     /* Deducted tips are left out of QBI (conservative reading of the new rules). */
     var qbiBase = Math.max(0, profit - halfSE - tipsDed);
     var qbi = Math.min(qbiBase * 0.2, preQbi * 0.2);
@@ -98,7 +112,7 @@
     var total = incomeTax + seTax + addlMed;
     return {
       nese: nese, seSS: seSS, seMed: seMed, seTax: seTax, addlMed: addlMed, halfSE: halfSE,
-      agi: agi, deduction: ded, tipsDed: tipsDed, qbi: qbi, qbiPhase: phase, taxable: taxable, incomeTax: incomeTax,
+      agi: agi, deduction: ded, tipsDed: tipsDed, otDed: otDed, qbi: qbi, qbiPhase: phase, taxable: taxable, incomeTax: incomeTax,
       total: total, withholding: Math.max(0, +o.withholding || 0),
       balance: total - Math.max(0, +o.withholding || 0),
       marginal: marginalRate(taxable, s, Y)

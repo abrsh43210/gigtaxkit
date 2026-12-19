@@ -1,0 +1,98 @@
+<!--{"path":"/overtime-deduction-calculator/","kind":"tool","updated":"2026-12-19",
+"title":"No Tax on Overtime Calculator (2026 and 2027 Overtime Deduction)",
+"description":"Free calculator for the new federal overtime deduction. See how much of your overtime pay you can deduct, up to $12,500 or $25,000 joint, and the income tax it saves, even with gig income on the side."}-->
+<h1>Overtime Deduction Calculator</h1>
+<p class="lede">Since 2025, hourly employees can deduct the extra "half" of their time-and-a-half overtime pay, up to $12,500 a year ($25,000 for married couples filing jointly). Enter your pay to see how much you can deduct and what it saves in federal income tax. It also works if you drive or freelance on the side.</p>
+{{UPDATED}}
+
+<section class="tool" aria-label="Calculator">
+  <div class="fields">
+    <div><label for="taxyear">Tax year</label><select id="taxyear"><option value="2026">2026 (the return you file in 2027)</option><option value="2027">2027 (plan ahead)</option></select></div>
+    <div><label for="wages">Your W-2 pay for the year <span class="hint">All of it, overtime included (box 1)</span></label><div class="money"><input id="wages" inputmode="decimal" value="55000"></div></div>
+    <div><label for="otpay">Overtime pay for the year <span class="hint">The full amount paid for overtime hours</span></label><div class="money"><input id="otpay" inputmode="decimal" value="9000"></div></div>
+    <div><label for="otrate">How overtime is paid</label>
+      <select id="otrate"><option value="1.5">Time-and-a-half (1.5x)</option><option value="2">Double time (2x)</option><option value="prem">I know my qualified overtime amount</option></select></div>
+    <div id="prem-wrap" hidden><label for="prem">Qualified overtime amount <span class="hint">From your W-2 or pay stubs</span></label><div class="money"><input id="prem" inputmode="decimal" value="3000"></div></div>
+    <div><label for="profit">Gig or 1099 profit <span class="hint">After expenses. Leave 0 if none</span></label><div class="money"><input id="profit" inputmode="decimal" value="12000"></div></div>
+    <div><label for="status">Filing status</label>
+      <select id="status"><option value="single">Single</option><option value="mfj">Married filing jointly</option><option value="hoh">Head of household</option><option value="mfs">Married filing separately</option></select></div>
+    <div><label for="other">Other income <span class="hint">A spouse's pay if filing jointly, interest</span></label><div class="money"><input id="other" inputmode="decimal" value="0"></div></div>
+  </div>
+  <div class="results" aria-live="polite">
+    <div class="big">
+      <div class="stat"><b id="o-save">-</b><small>Income tax the deduction saves</small></div>
+      <div class="stat alt"><b id="o-ded">-</b><small>Overtime you can deduct</small></div>
+      <div class="stat alt"><b id="o-left">-</b><small>Overtime pay still taxed</small></div>
+    </div>
+    <table><tbody id="o-table"></tbody></table>
+    <p id="o-msg" class="note"></p>
+  </div>
+</section>
+
+<h2>What part of overtime you can deduct</h2>
+<p>The deduction does not cover all of your overtime pay. It covers only the <strong>premium</strong>: the extra pay above your normal hourly rate that federal law (the Fair Labor Standards Act) requires for hours over 40 in a week.</p>
+<ul>
+  <li><strong>Time-and-a-half:</strong> you can deduct one third of your overtime pay. At $20 an hour, an overtime hour pays $30. The extra $10 is deductible.</li>
+  <li><strong>Double time:</strong> only the half-time part that federal law requires counts, so one quarter of the pay. At $20 an hour, a double-time hour pays $40, and $10 is deductible.</li>
+  <li><strong>Overtime only required by a state law or a union contract</strong>, such as daily overtime after 8 hours in California, does not count.</li>
+</ul>
+<p>From 2026, employers report qualified overtime on your W-2. If yours shows an amount, choose "I know my qualified overtime amount" and enter it.</p>
+
+<h2>The limits</h2>
+<ul>
+  <li><strong>$12,500 a year</strong>, or <strong>$25,000</strong> on a joint return.</li>
+  <li><strong>Income limit.</strong> The cap shrinks by $100 for every $1,000 of income over $150,000, or over $300,000 for joint filers.</li>
+  <li><strong>Married couples must file jointly.</strong> Married filing separately gets no deduction.</li>
+  <li><strong>You need a valid Social Security number</strong> that allows work.</li>
+  <li><strong>Income tax only.</strong> Social Security and Medicare are still taken from all your overtime pay.</li>
+  <li><strong>Tax years 2025 through 2028.</strong> The limits are not adjusted for inflation.</li>
+</ul>
+<p>You don't need to itemize. You claim it on Schedule 1-A, on top of the standard deduction.</p>
+
+<h2>Does it help gig workers?</h2>
+<p>Only for overtime from a job as an employee. Self-employed people don't earn overtime, so 1099 income from driving, delivery or freelancing doesn't qualify. But many people do both: a warehouse or hospital job with overtime, plus gig work on weekends. In that case you can take the overtime deduction for the job and the <a href="{{SITE}}/tips-deduction-calculator/">tips deduction</a> for tips from the gig work.</p>
+
+<h2>Example</h2>
+<p>Jordan is single and works in a warehouse. The W-2 shows $55,000 for 2026, and $9,000 of that was time-and-a-half overtime. Jordan also made $12,000 of profit delivering food on weekends.</p>
+<p>One third of $9,000 is $3,000. That's Jordan's deduction. In the 12% bracket, it saves about $360 of federal income tax. The calculator above starts with Jordan's numbers.</p>
+
+<h2>Frequently asked questions</h2>
+<div class="faq">
+<details><summary>Is overtime now tax free?</summary><p>No. Only the premium part can be deducted, and only from income tax. You still report all your overtime as income, and Social Security and Medicare are still withheld from it.</p></details>
+<details><summary>I'm salaried. Do I qualify?</summary><p>Only if you are a non-exempt employee who is owed overtime under federal law. Most salaried managers and professionals are exempt and don't get FLSA overtime, so they can't take this deduction.</p></details>
+<details><summary>Can 1099 contractors claim it?</summary><p>No, not for their 1099 work. The IRS says it's for overtime the Fair Labor Standards Act requires, and that law covers employees. If you are really an employee but were paid on a 1099, talk to a tax professional.</p></details>
+<details><summary>Should I change my W-4?</summary><p>You can. If you work a lot of overtime, the deduction lowers your income tax for the year, so you could have a little less withheld. The IRS withholding estimator can help.</p></details>
+<details><summary>Does my state also exempt overtime?</summary><p>Not always. This is a federal deduction. Check your state's rules.</p></details>
+</div>
+
+<p class="sources">Sources: <a href="https://www.irs.gov/newsroom/what-to-know-about-the-no-tax-on-overtime-deduction" rel="nofollow">IRS: what to know about the No Tax on Overtime deduction</a>; <a href="https://www.irs.gov/pub/taxpros/fs-2026-13.pdf" rel="nofollow">IRS FS-2026-13: questions and answers on qualified overtime</a>; <a href="https://www.irs.gov/newsroom/working-families-tax-cuts-tax-deductions-for-working-americans-and-seniors" rel="nofollow">IRS: tax deductions for working Americans and seniors</a>; phase-out rate from Internal Revenue Code section 225. This is an estimate for planning, not tax advice.</p>
+
+<script src="{{SITE}}/assets/tax.js"></script>
+<script>
+(function(){
+  var G=GTK,f=G.fmt;
+  function run(){
+    var st=G.val("status"), rate=G.val("otrate"), wages=G.num("wages"), otpay=Math.min(G.num("otpay"),wages);
+    document.getElementById("prem-wrap").hidden=rate!=="prem";
+    var prem=rate==="prem"?Math.min(G.num("prem"),wages):(rate==="2"?otpay/4:otpay/3);
+    var o={status:st,profit:G.num("profit"),wages:wages+G.num("other"),otPrem:prem};
+    var withO=G.estimate(o), noO=G.estimate(Object.assign({},o,{otPrem:0}));
+    var save=noO.incomeTax-withO.incomeTax, paid=rate==="prem"?Math.max(otpay,prem):otpay;
+    document.getElementById("o-save").textContent=f(save);
+    document.getElementById("o-ded").textContent=f(withO.otDed);
+    document.getElementById("o-left").textContent=f(Math.max(0,paid-withO.otDed));
+    var rows=[["Qualified overtime (the premium part)",prem],["Income before the deduction (AGI)",withO.agi],["Standard deduction",-withO.deduction],["Overtime deduction",-withO.otDed]];
+    if(withO.qbi>0) rows.push(["QBI deduction",-withO.qbi]);
+    rows=rows.concat([["Taxable income",withO.taxable],["Federal income tax with the deduction",withO.incomeTax,1],["Federal income tax without it",noO.incomeTax],["You save",save,1]]);
+    document.getElementById("o-table").innerHTML=rows.map(function(x){return "<tr"+(x[2]?" class='total'":"")+"><td>"+x[0]+"</td><td class='n'>"+f(x[1])+"</td></tr>";}).join("");
+    var m;
+    if(st==="mfs") m="Married couples have to file jointly to claim the overtime deduction, so it is zero here.";
+    else if(withO.otDed<Math.min(prem,G.Y.overtime.cap[st])-0.5) m="Part of your overtime premium can't be deducted because of the income limit.";
+    else if(prem>G.Y.overtime.cap[st]) m="Your overtime premium is over the "+f(G.Y.overtime.cap[st])+" cap, so only the cap is deducted.";
+    else if(save<1&&prem>0) m="Your income is already low enough that you owe little or no income tax, so the deduction doesn't change your bill.";
+    else m="Your qualified overtime is fully deductible for income tax. Social Security and Medicare still apply to all your overtime pay.";
+    document.getElementById("o-msg").textContent=m;
+  }
+  G.wire(["otrate","wages","otpay","prem","profit","status","other"],run);
+})();
+</script>
