@@ -77,7 +77,8 @@
 
 <script>/* GigTaxKit federal tax engine. Tax years 2026 and 2027.
    2027: IRS Rev. Proc. 2026-35 (brackets, standard deduction, QBI thresholds), SSA (2027 wage base $192,300).
-   The 2027 mileage rate is not out yet (IRS usually announces it in December), so 2027 uses the 2026 rate until then.
+   2026 mileage: 72.5c for miles driven Jan 1 - Jun 30 (IR-2025-128) and 76c from Jul 1 - Dec 31 (IR-2026-29).
+   The 2027 mileage rate is not out yet (IRS usually announces it in December), so 2027 uses the latest rate (76c) until then.
    Sources: IRS Rev. Proc. 2025-32 via Tax Foundation (brackets, standard deduction, QBI thresholds),
    SSA (2026 wage base $184,500), IRS Topic 554 / Schedule SE (92.35%, 12.4% + 2.9%),
    IRS Topic 560 (Additional Medicare Tax thresholds, not indexed),
@@ -97,7 +98,8 @@
     addlMedicare: { single: 200000, hoh: 200000, mfj: 250000, mfs: 125000 },
     qbi: { start: { single: 201750, hoh: 201750, mfs: 201775, mfj: 403500 },
            range: { single: 75000, hoh: 75000, mfs: 75000, mfj: 150000 } },
-    mileage: 0.725, mileageFinal: true,
+    /* Two rates in 2026: mileage for Jan-Jun, mileageLate for Jul-Dec. */
+    mileage: 0.725, mileageLate: 0.76, mileageFinal: true,
     /* Qualified tips deduction: up to $25,000 per return, cut by $100 per $1,000 of MAGI over the limit.
        Not allowed for married filing separately. Lowers income tax only, not SE tax. */
     tips: { cap: 25000, phaseStart: { single: 150000, hoh: 150000, mfs: 150000, mfj: 300000 } },
@@ -116,7 +118,7 @@
     addlMedicare: { single: 200000, hoh: 200000, mfj: 250000, mfs: 125000 },
     qbi: { start: { single: 208300, hoh: 208300, mfs: 208325, mfj: 416600 },
            range: { single: 75000, hoh: 75000, mfs: 75000, mfj: 150000 } },
-    mileage: 0.725, mileageFinal: false,
+    mileage: 0.76, mileageFinal: false,
     tips: { cap: 25000, phaseStart: { single: 150000, hoh: 150000, mfs: 150000, mfj: 300000 } },
     nec1099: 2100
   };
@@ -178,6 +180,16 @@
       balance: total - Math.max(0, +o.withholding || 0),
       marginal: marginalRate(taxable, s, Y)
     };
+  }
+
+  /* Standard mileage deduction. late = business miles driven in the second half of the year (only used
+     when the year has a mid-year rate). Leave it null/NaN to assume half the miles fall in each half. */
+  function mileageDed(miles, late, Y) {
+    Y = Y || cur; miles = Math.max(0, +miles || 0);
+    if (!Y.mileageLate) return { ded: miles * Y.mileage, early: miles, late: 0, split: false, guessed: false };
+    var guessed = late == null || !isFinite(late);
+    late = guessed ? miles / 2 : Math.min(miles, Math.max(0, late));
+    return { ded: (miles - late) * Y.mileage + late * Y.mileageLate, early: miles - late, late: late, split: true, guessed: guessed };
   }
 
   /* Extra federal tax caused by the 1099 profit (vs. same return with zero profit). */
@@ -266,7 +278,7 @@
     go();
   }
 
-  w.GTK = { Y: Y2026, YEARS: YEARS, setYear: setYear, estimate: estimate, taxOnSideIncome: taxOnSideIncome, bracketTax: bracketTax,
+  w.GTK = { Y: Y2026, YEARS: YEARS, setYear: setYear, estimate: estimate, mileageDed: mileageDed, taxOnSideIncome: taxOnSideIncome, bracketTax: bracketTax,
             marginalRate: marginalRate, fmt: fmt, pct: pct, num: num, val: val, wire: wire };
 })(window);
 </script>
