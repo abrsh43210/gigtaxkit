@@ -19,18 +19,18 @@ body:before{content:"";position:fixed;inset:-20vmax;z-index:-1;pointer-events:no
     radial-gradient(38vmax 38vmax at 12% 8%,rgba(16,185,129,.5),transparent 60%),
     radial-gradient(42vmax 42vmax at 92% 12%,rgba(10,132,255,.45),transparent 62%),
     radial-gradient(40vmax 40vmax at 78% 88%,rgba(175,82,222,.34),transparent 60%),
-    radial-gradient(34vmax 34vmax at 8% 92%,rgba(255,159,10,.24),transparent 60%);
-  filter:blur(10px)}
+    radial-gradient(34vmax 34vmax at 8% 92%,rgba(255,159,10,.24),transparent 60%)}
 a{color:var(--brand);text-decoration-thickness:1px;text-underline-offset:2px}
 a:hover{color:var(--a2)}
 img{max-width:100%}
 .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
 .skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:#fff;padding:6px;z-index:99}
 
-/* glass primitive */
+/* glass primitive. The live blur is only on the sticky header and menu, which float over content.
+   Panels sit on the soft colour mesh, where a blur looks the same but costs phones a lot of drawing time. */
 .card,.tool,.quick,header.site,footer.site,.faq details,.menu nav,.note{
-  background:var(--glass);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);
-  border:1px solid var(--glass-line);box-shadow:var(--shadow)}
+  background:var(--glass);border:1px solid var(--glass-line);box-shadow:var(--shadow)}
+header.site,.menu nav{-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur)}
 
 /* header */
 header.site{position:sticky;top:0;z-index:30;border-width:0 0 1px;border-radius:0;box-shadow:0 1px 0 var(--line)}
@@ -77,7 +77,7 @@ input:focus,select:focus{outline:none;border-color:var(--a2);box-shadow:0 0 0 4p
 .check{display:flex;gap:8px;align-items:center;font-weight:500;flex-wrap:wrap}.check input{width:auto;accent-color:var(--a2)}
 button,.btn{font:inherit;font-weight:700;background:var(--grad);color:#fff;border:0;border-radius:999px;padding:11px 20px;cursor:pointer;text-decoration:none;display:inline-block;box-shadow:0 6px 20px rgba(10,132,255,.28)}
 button:hover,.btn:hover{filter:brightness(1.06);color:#fff}
-.btn-ghost{font:inherit;font-size:14px;font-weight:600;background:var(--glass-2);color:var(--brand);border:1px solid var(--glass-line);border-radius:999px;padding:8px 14px;cursor:pointer;box-shadow:none;-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur)}
+.btn-ghost{font:inherit;font-size:14px;font-weight:600;background:var(--glass-2);color:var(--brand);border:1px solid var(--glass-line);border-radius:999px;padding:8px 14px;cursor:pointer;box-shadow:none}
 .btn-ghost:hover{background:rgba(10,132,255,.12);filter:none;color:var(--brand)}
 .toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
 
@@ -124,7 +124,7 @@ tr.total td{font-weight:700;border-top:1.5px solid var(--ink)}
 .quick .out{display:flex;gap:12px;margin-top:14px}.quick .out .stat{flex:1}
 .quick a.more{display:block;margin-top:14px;font-weight:600;font-size:15px;text-decoration:none}
 .trust{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
-.trust li{font-size:13.5px;font-weight:600;color:var(--ink-2);padding:6px 12px;border-radius:999px;background:var(--glass-2);border:1px solid var(--glass-line);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur)}
+.trust li{font-size:13.5px;font-weight:600;color:var(--ink-2);padding:6px 12px;border-radius:999px;background:var(--glass-2);border:1px solid var(--glass-line)}
 
 .prose{max-width:760px}.prose li{margin:4px 0}
 .faq details{border-radius:16px;padding:12px 16px;margin:10px 0;box-shadow:none}
