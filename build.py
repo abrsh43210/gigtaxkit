@@ -43,6 +43,18 @@ GUIDES = [
 ]
 
 
+def minify_css(css):
+    css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+    css = re.sub(r"\s+", " ", css)
+    css = re.sub(r"\s*([{};,>])\s*", r"\1", css)
+    return css.replace(";}", "}").strip()
+
+
+# CSS and the calculator script go inside each page: one download instead of three, so pages show sooner on slow links.
+CSS = minify_css(open(os.path.join(SRC, "assets", "site.css"), encoding="utf-8").read())
+TAX_JS = open(os.path.join(SRC, "assets", "tax.js"), encoding="utf-8").read()
+
+
 def url(path):
     return SITE_URL + path
 
@@ -70,8 +82,10 @@ def layout(meta, body, path):
     if GA_ID:
         src = "gtm.js" if GA_ID.startswith("GTM-") else "gtag/js"
         cfg = "" if GA_ID.startswith("GTM-") else f"gtag('config','{GA_ID}');"
-        head_extra += (f'<script async src="https://www.googletagmanager.com/{src}?id={GA_ID}"></script>'
-                       f"<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag('js',new Date());{cfg}</script>\n")
+        # Analytics loads after the page has shown, so it never slows the first view on a slow phone link.
+        head_extra += (f"<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag('js',new Date());{cfg}"
+                       f"addEventListener('load',function(){{setTimeout(function(){{var s=document.createElement('script');s.async=1;"
+                       f"s.src='https://www.googletagmanager.com/{src}?id={GA_ID}';document.head.appendChild(s)}},1)}})</script>\n")
 
     ld = []
     kind = meta.get("kind")
@@ -98,6 +112,7 @@ def layout(meta, body, path):
     updated = meta.get("updated")
     updated_html = f'<p class="updated">Updated {datetime.date.fromisoformat(updated).strftime("%B %-d, %Y")}</p>' if updated else ""
 
+    body = body.replace('<script src="{{SITE}}/assets/tax.js"></script>', "<script>" + TAX_JS + "</script>")
     body = body.replace("{{SITE}}", SITE_URL).replace("{{EMAIL}}", CONTACT_EMAIL).replace("{{NAME}}", SITE_NAME)
     body = body.replace("{{UPDATED}}", updated_html)
     # Every "Sources:" line becomes a sources and fact-check box (helps readers and Google trust tax pages).
@@ -141,7 +156,7 @@ def layout(meta, body, path):
 <meta name="msvalidate.01" content="C99909A7F5CE118C5712D96F6952C9E7">
 <meta name="theme-color" content="#0a84ff">
 <link rel="icon" href="{SITE_URL}/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="{SITE_URL}/assets/site.css">
+<style>{CSS}</style>
 {head_extra}{ld_html}
 </head>
 <body>
