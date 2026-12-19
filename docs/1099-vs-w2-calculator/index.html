@@ -23,7 +23,7 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="site"><div class="wrap"><a class="logo" href="https://abrsh43210.github.io/gigtaxkit/">Gig<span>Tax</span>Kit</a><nav class="main"><a href="https://abrsh43210.github.io/gigtaxkit/">Tools</a><a href="https://abrsh43210.github.io/gigtaxkit/self-employment-tax-calculator/">Self-employment tax</a><a href="https://abrsh43210.github.io/gigtaxkit/quarterly-estimated-tax-calculator/">Quarterly taxes</a><a href="https://abrsh43210.github.io/gigtaxkit/mileage-deduction-calculator/">Mileage</a><a href="https://abrsh43210.github.io/gigtaxkit/guides/">Guides</a></nav><details class="menu"><summary>Menu</summary><nav><a href="https://abrsh43210.github.io/gigtaxkit/self-employment-tax-calculator/">Self-Employment Tax Calculator</a><a href="https://abrsh43210.github.io/gigtaxkit/quarterly-estimated-tax-calculator/">Quarterly Estimated Tax Calculator</a><a href="https://abrsh43210.github.io/gigtaxkit/driver-tax-calculator/">Rideshare &amp; Delivery Driver Tax Calculator</a><a href="https://abrsh43210.github.io/gigtaxkit/mileage-deduction-calculator/">Mileage Deduction Calculator</a><a href="https://abrsh43210.github.io/gigtaxkit/freelance-hourly-rate-calculator/">Freelance Hourly Rate Calculator</a><a href="https://abrsh43210.github.io/gigtaxkit/1099-vs-w2-calculator/">1099 vs. W-2 Job Calculator</a><a href="https://abrsh43210.github.io/gigtaxkit/tips-deduction-calculator/">Tips Deduction Calculator</a><a href="https://abrsh43210.github.io/gigtaxkit/llc-vs-s-corp-calculator/">LLC vs. S Corp Calculator</a><a href="https://abrsh43210.github.io/gigtaxkit/home-office-deduction-calculator/">Home Office Deduction Calculator</a><a href="https://abrsh43210.github.io/gigtaxkit/estimated-tax-penalty-calculator/">Estimated Tax Penalty Calculator</a><a href="https://abrsh43210.github.io/gigtaxkit/guides/">All guides</a></nav></details></div></header>
+<header class="site"><div class="wrap"><a class="logo" href="https://abrsh43210.github.io/gigtaxkit/">Gig<span>Tax</span>Kit</a><nav class="main"><a href="https://abrsh43210.github.io/gigtaxkit/">Tools</a><a href="https://abrsh43210.github.io/gigtaxkit/self-employment-tax-calculator/">Self-employment tax</a><a href="https://abrsh43210.github.io/gigtaxkit/quarterly-estimated-tax-calculator/">Quarterly taxes</a><a href="https://abrsh43210.github.io/gigtaxkit/mileage-deduction-calculator/">Mileage</a><a href="https://abrsh43210.github.io/gigtaxkit/guides/">Guides</a></nav><details class="menu"><summary>Menu</summary><nav><a href="https://abrsh43210.github.io/gigtaxkit/self-employment-tax-calculator/">Self-Employment Tax Calculator</a><a href="https://abrsh43210.github.io/gigtaxkit/quarterly-estimated-tax-calculator/">Quarterly Estimated Tax Calculator</a><a href="https://abrsh43210.github.io/gigtaxkit/driver-tax-calculator/">Rideshare &amp; Delivery Driver Tax Calculator</a><a href="https://abrsh43210.github.io/gigtaxkit/mileage-deduction-calculator/">Mileage Deduction Calculator</a><a href="https://abrsh43210.github.io/gigtaxkit/freelance-hourly-rate-calculator/">Freelance Hourly Rate Calculator</a><a href="https://abrsh43210.github.io/gigtaxkit/1099-vs-w2-calculator/">1099 vs. W-2 Job Calculator</a><a href="https://abrsh43210.github.io/gigtaxkit/tips-deduction-calculator/">Tips Deduction Calculator</a><a href="https://abrsh43210.github.io/gigtaxkit/llc-vs-s-corp-calculator/">LLC vs. S Corp Calculator</a><a href="https://abrsh43210.github.io/gigtaxkit/home-office-deduction-calculator/">Home Office Deduction Calculator</a><a href="https://abrsh43210.github.io/gigtaxkit/estimated-tax-penalty-calculator/">Estimated Tax Penalty Calculator</a><a href="https://abrsh43210.github.io/gigtaxkit/overtime-deduction-calculator/">Overtime Deduction Calculator</a><a href="https://abrsh43210.github.io/gigtaxkit/guides/">All guides</a></nav></details></div></header>
 <main id="main"><div class="wrap"><div class="grid"><article><div class="crumbs"><a href="https://abrsh43210.github.io/gigtaxkit/">Home</a></div>
 <h1>1099 vs. W-2 Calculator</h1>
 <p class="lede">You have a salaried job offer and a contract offer. Which one actually pays more? Enter both. The calculator compares what you keep after federal tax, and counts the benefits and paid days off a contractor doesn't get.</p>
@@ -92,7 +92,9 @@
    Sources: IRS Rev. Proc. 2025-32 via Tax Foundation (brackets, standard deduction, QBI thresholds),
    SSA (2026 wage base $184,500), IRS Topic 554 / Schedule SE (92.35%, 12.4% + 2.9%),
    IRS Topic 560 (Additional Medicare Tax thresholds, not indexed),
-   IRS "No tax on tips" guidance (qualified tips deduction, 2025-2028). */
+   IRS "No tax on tips" guidance (qualified tips deduction, 2025-2028).
+   Overtime deduction (2025-2028): IRS FS-2026-13 and "What to know about the No Tax on Overtime deduction";
+   $100 per $1,000 phase-out from IRC section 225(b)(2). */
 (function (w) {
   "use strict";
   var Y2026 = {
@@ -113,6 +115,10 @@
     /* Qualified tips deduction: up to $25,000 per return, cut by $100 per $1,000 of MAGI over the limit.
        Not allowed for married filing separately. Lowers income tax only, not SE tax. */
     tips: { cap: 25000, phaseStart: { single: 150000, hoh: 150000, mfs: 150000, mfj: 300000 } },
+    /* Qualified overtime deduction: only the FLSA overtime premium (the "half" of time-and-a-half).
+       Up to $12,500 ($25,000 joint), cut by $100 per $1,000 of MAGI over the start. Not for married filing separately.
+       Lowers income tax only, not Social Security or Medicare. Tax years 2025-2028; not adjusted for inflation. */
+    overtime: { cap: { single: 12500, hoh: 12500, mfs: 0, mfj: 25000 }, phaseStart: { single: 150000, hoh: 150000, mfs: 150000, mfj: 300000 } },
     nec1099: 2000
   };
   var Y2027 = {
@@ -130,6 +136,7 @@
            range: { single: 75000, hoh: 75000, mfs: 75000, mfj: 150000 } },
     mileage: 0.76, mileageFinal: false,
     tips: { cap: 25000, phaseStart: { single: 150000, hoh: 150000, mfs: 150000, mfj: 300000 } },
+    overtime: { cap: { single: 12500, hoh: 12500, mfs: 0, mfj: 25000 }, phaseStart: { single: 150000, hoh: 150000, mfs: 150000, mfj: 300000 } },
     nec1099: 2100
   };
   var YEARS = { 2026: Y2026, 2027: Y2027 }, cur = Y2026;
@@ -150,7 +157,8 @@
   }
 
   /* opts: {status, profit (Schedule C net), wages (W-2 box 1), withholding, otherDeductions (above the line), itemized,
-           tips (qualified tips included in profit, for the tips deduction), tipsW2 (qualified tips in W-2 wages)} */
+           tips (qualified tips included in profit, for the tips deduction), tipsW2 (qualified tips in W-2 wages),
+           otPrem (qualified overtime premium included in W-2 wages, for the overtime deduction)} */
   function estimate(o) {
     var Y = YEARS[o.year] || cur, s = o.status || "single";
     var profit = Math.max(0, +o.profit || 0), wages = Math.max(0, +o.wages || 0);
@@ -173,7 +181,13 @@
       tipsDed = Math.min(Math.min(Math.max(0, +o.tips || 0), profit) + Math.max(0, +o.tipsW2 || 0), Y.tips.cap);
       tipsDed = Math.max(0, tipsDed - Math.max(0, agi - Y.tips.phaseStart[s]) / 1000 * 100);
     }
-    var preQbi = Math.max(0, agi - ded - tipsDed);
+    /* Overtime deduction: the overtime premium, capped, then phased out by MAGI (= AGI here). */
+    var otDed = 0;
+    if (s !== "mfs" && Y.overtime) {
+      otDed = Math.min(Math.max(0, +o.otPrem || 0), wages, Y.overtime.cap[s]);
+      otDed = Math.max(0, otDed - Math.max(0, agi - Y.overtime.phaseStart[s]) / 1000 * 100);
+    }
+    var preQbi = Math.max(0, agi - ded - tipsDed - otDed);
     /* Deducted tips are left out of QBI (conservative reading of the new rules). */
     var qbiBase = Math.max(0, profit - halfSE - tipsDed);
     var qbi = Math.min(qbiBase * 0.2, preQbi * 0.2);
@@ -185,7 +199,7 @@
     var total = incomeTax + seTax + addlMed;
     return {
       nese: nese, seSS: seSS, seMed: seMed, seTax: seTax, addlMed: addlMed, halfSE: halfSE,
-      agi: agi, deduction: ded, tipsDed: tipsDed, qbi: qbi, qbiPhase: phase, taxable: taxable, incomeTax: incomeTax,
+      agi: agi, deduction: ded, tipsDed: tipsDed, otDed: otDed, qbi: qbi, qbiPhase: phase, taxable: taxable, incomeTax: incomeTax,
       total: total, withholding: Math.max(0, +o.withholding || 0),
       balance: total - Math.max(0, +o.withholding || 0),
       marginal: marginalRate(taxable, s, Y)
@@ -321,8 +335,8 @@
   G.wire(["status","salary","benefits","pto","rate","hours","weeks","costs"],run);
 })();
 </script>
-</article><aside class="side"><div class="card"><h3>Free calculators</h3><ul><li><a href="https://abrsh43210.github.io/gigtaxkit/self-employment-tax-calculator/">Self-Employment Tax Calculator</a></li><li><a href="https://abrsh43210.github.io/gigtaxkit/quarterly-estimated-tax-calculator/">Quarterly Estimated Tax Calculator</a></li><li><a href="https://abrsh43210.github.io/gigtaxkit/driver-tax-calculator/">Rideshare &amp; Delivery Driver Tax Calculator</a></li><li><a href="https://abrsh43210.github.io/gigtaxkit/mileage-deduction-calculator/">Mileage Deduction Calculator</a></li><li><a href="https://abrsh43210.github.io/gigtaxkit/freelance-hourly-rate-calculator/">Freelance Hourly Rate Calculator</a></li><li><a href="https://abrsh43210.github.io/gigtaxkit/tips-deduction-calculator/">Tips Deduction Calculator</a></li><li><a href="https://abrsh43210.github.io/gigtaxkit/llc-vs-s-corp-calculator/">LLC vs. S Corp Calculator</a></li><li><a href="https://abrsh43210.github.io/gigtaxkit/home-office-deduction-calculator/">Home Office Deduction Calculator</a></li><li><a href="https://abrsh43210.github.io/gigtaxkit/estimated-tax-penalty-calculator/">Estimated Tax Penalty Calculator</a></li></ul>
-<h3 style="margin-top:18px">Guides</h3><ul><li><a href="https://abrsh43210.github.io/gigtaxkit/guides/quarterly-estimated-tax-due-dates/">Quarterly Estimated Tax Due Dates for 2026 and 2027</a></li><li><a href="https://abrsh43210.github.io/gigtaxkit/guides/how-much-to-save-for-taxes-1099/">How Much Should You Save for Taxes on 1099 Income?</a></li><li><a href="https://abrsh43210.github.io/gigtaxkit/guides/gig-driver-taxes/">Taxes for Rideshare and Delivery Drivers</a></li><li><a href="https://abrsh43210.github.io/gigtaxkit/guides/1099-tax-write-offs/">1099 Tax Write-Offs for Freelancers and Gig Workers</a></li><li><a href="https://abrsh43210.github.io/gigtaxkit/guides/2027-tax-brackets/">2027 Tax Brackets and What Changes for the Self-Employed</a></li><li><a href="https://abrsh43210.github.io/gigtaxkit/guides/sep-ira-vs-solo-401k/">SEP IRA vs. Solo 401(k): Limits and Deadlines</a></li></ul></div></aside></div></div></main>
+</article><aside class="side"><div class="card"><h3>Free calculators</h3><ul><li><a href="https://abrsh43210.github.io/gigtaxkit/self-employment-tax-calculator/">Self-Employment Tax Calculator</a></li><li><a href="https://abrsh43210.github.io/gigtaxkit/quarterly-estimated-tax-calculator/">Quarterly Estimated Tax Calculator</a></li><li><a href="https://abrsh43210.github.io/gigtaxkit/driver-tax-calculator/">Rideshare &amp; Delivery Driver Tax Calculator</a></li><li><a href="https://abrsh43210.github.io/gigtaxkit/mileage-deduction-calculator/">Mileage Deduction Calculator</a></li><li><a href="https://abrsh43210.github.io/gigtaxkit/freelance-hourly-rate-calculator/">Freelance Hourly Rate Calculator</a></li><li><a href="https://abrsh43210.github.io/gigtaxkit/tips-deduction-calculator/">Tips Deduction Calculator</a></li><li><a href="https://abrsh43210.github.io/gigtaxkit/llc-vs-s-corp-calculator/">LLC vs. S Corp Calculator</a></li><li><a href="https://abrsh43210.github.io/gigtaxkit/home-office-deduction-calculator/">Home Office Deduction Calculator</a></li><li><a href="https://abrsh43210.github.io/gigtaxkit/estimated-tax-penalty-calculator/">Estimated Tax Penalty Calculator</a></li><li><a href="https://abrsh43210.github.io/gigtaxkit/overtime-deduction-calculator/">Overtime Deduction Calculator</a></li></ul>
+<h3 style="margin-top:18px">Guides</h3><ul><li><a href="https://abrsh43210.github.io/gigtaxkit/guides/quarterly-estimated-tax-due-dates/">Quarterly Estimated Tax Due Dates for 2026 and 2027</a></li><li><a href="https://abrsh43210.github.io/gigtaxkit/guides/how-much-to-save-for-taxes-1099/">How Much Should You Save for Taxes on 1099 Income?</a></li><li><a href="https://abrsh43210.github.io/gigtaxkit/guides/gig-driver-taxes/">Taxes for Rideshare and Delivery Drivers</a></li><li><a href="https://abrsh43210.github.io/gigtaxkit/guides/1099-tax-write-offs/">1099 Tax Write-Offs for Freelancers and Gig Workers</a></li><li><a href="https://abrsh43210.github.io/gigtaxkit/guides/2027-tax-brackets/">2027 Tax Brackets and What Changes for the Self-Employed</a></li><li><a href="https://abrsh43210.github.io/gigtaxkit/guides/new-tax-rules-gig-workers-2026/">New Tax Rules for Gig Workers in 2026</a></li><li><a href="https://abrsh43210.github.io/gigtaxkit/guides/sep-ira-vs-solo-401k/">SEP IRA vs. Solo 401(k): Limits and Deadlines</a></li></ul></div></aside></div></div></main>
 <footer class="site"><div class="wrap">
 <p><a href="https://abrsh43210.github.io/gigtaxkit/about/">About</a><a href="https://abrsh43210.github.io/gigtaxkit/contact/">Contact</a><a href="https://abrsh43210.github.io/gigtaxkit/privacy-policy/">Privacy Policy</a><a href="https://abrsh43210.github.io/gigtaxkit/terms/">Terms &amp; Disclaimer</a><a href="https://abrsh43210.github.io/gigtaxkit/guides/">Guides</a></p>
 <p>&copy; 2026 GigTaxKit. Free estimates for US freelancers, contractors and gig workers. Not tax, legal or financial advice. Figures are for federal tax year 2026 and come from IRS and SSA publications.</p>
