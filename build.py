@@ -32,14 +32,14 @@ TOOLS = [
     ("/tips-deduction-calculator/", "Tips Deduction Calculator", "How much of your tips you can deduct, up to $25,000, and the tax it saves."),
     ("/llc-vs-s-corp-calculator/", "LLC vs. S Corp Calculator", "Whether an S corp saves you tax after payroll and extra costs."),
     ("/home-office-deduction-calculator/", "Home Office Deduction Calculator", "Simplified vs. regular method, and the tax each one saves."),
-    ("/estimated-tax-penalty-calculator/", "Estimated Tax Penalty Calculator", "What missed or late 2026 quarterly payments will cost you."),
+    ("/estimated-tax-penalty-calculator/", "Estimated Tax Penalty Calculator", "What missed or late 2026 quarterly payments will cost you."),    ("/overtime-deduction-calculator/", "Overtime Deduction Calculator", "How much of your overtime pay you can deduct, up to $12,500, and the tax it saves."),
 ]
 GUIDES = [
     ("/guides/quarterly-estimated-tax-due-dates/", "Quarterly Estimated Tax Due Dates for 2026 and 2027", "Every deadline, what happens if you miss one, and how to pay."),
     ("/guides/how-much-to-save-for-taxes-1099/", "How Much Should You Save for Taxes on 1099 Income?", "Real percentages by income level, worked out line by line."),
     ("/guides/gig-driver-taxes/", "Taxes for Rideshare and Delivery Drivers", "Uber, Lyft, DoorDash and Instacart: what you owe and what you can deduct."),
     ("/guides/1099-tax-write-offs/", "1099 Tax Write-Offs for Freelancers and Gig Workers", "25 deductions for 2026, and the records to keep for each."),
-    ("/guides/2027-tax-brackets/", "2027 Tax Brackets and What Changes for the Self-Employed", "Official 2027 brackets and limits next to 2026."),
+    ("/guides/2027-tax-brackets/", "2027 Tax Brackets and What Changes for the Self-Employed", "Official 2027 brackets and limits next to 2026."),    ("/guides/new-tax-rules-gig-workers-2026/", "New Tax Rules for Gig Workers in 2026", "Tips and overtime deductions, Schedule 1-A, new 1099 limits and more."),
 ]
 
 
