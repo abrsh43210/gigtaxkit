@@ -6,8 +6,12 @@
    SSA (2026 wage base $184,500), IRS Topic 554 / Schedule SE (92.35%, 12.4% + 2.9%),
    IRS Topic 560 (Additional Medicare Tax thresholds, not indexed),
    IRS "No tax on tips" guidance (qualified tips deduction, 2025-2028).
-   Overtime deduction (2025-2028): IRS FS-2026-13 and "What to know about the No Tax on Overtime deduction";
-   $100 per $1,000 phase-out from IRC section 225(b)(2). */
+   Overtime deduction (2025-2028): IRS FS-2026-13 and "What to know about the No Tax on Overtime deduction".
+   Senior and car loan interest deductions (2025-2028): IRS "Tax deductions for working Americans and seniors",
+   IRS Tax Tip 2026-79, final regulations T.D. 10054 (Sept. 2026).
+   Phase-out steps follow the 2026 Schedule 1-A: tips and overtime lose $100 per full $1,000 of MAGI over the start
+   (rounded down), car loan interest loses $200 per $1,000 or part of $1,000 (rounded up), seniors lose 6% of the excess.
+   Additional standard deduction for age 65+: Rev. Proc. 2025-32 (2026) and Rev. Proc. 2026-35 (2027). */
 (function (w) {
   "use strict";
   var Y2026 = {
@@ -32,6 +36,12 @@
        Up to $12,500 ($25,000 joint), cut by $100 per $1,000 of MAGI over the start. Not for married filing separately.
        Lowers income tax only, not Social Security or Medicare. Tax years 2025-2028; not adjusted for inflation. */
     overtime: { cap: { single: 12500, hoh: 12500, mfs: 0, mfj: 25000 }, phaseStart: { single: 150000, hoh: 150000, mfs: 150000, mfj: 300000 } },
+    /* Extra deduction for each person 65 or older: $6,000, cut by 6% of MAGI over the start. Not for married filing separately. */
+    senior: { amt: 6000, rate: 0.06, phaseStart: { single: 75000, hoh: 75000, mfs: 75000, mfj: 150000 } },
+    /* Car loan interest (new US-assembled vehicle, loan after 2024): up to $10,000, cut by $200 per $1,000 (or part) of MAGI over the start. */
+    carLoan: { cap: 10000, phaseStart: { single: 100000, hoh: 100000, mfs: 100000, mfj: 200000 } },
+    /* The older additional standard deduction for age 65+ (per person; the higher amount if unmarried). */
+    addlStd: { single: 2050, hoh: 2050, mfj: 1650, mfs: 1650 },
     nec1099: 2000
   };
   var Y2027 = {
@@ -50,6 +60,9 @@
     mileage: 0.76, mileageFinal: false,
     tips: { cap: 25000, phaseStart: { single: 150000, hoh: 150000, mfs: 150000, mfj: 300000 } },
     overtime: { cap: { single: 12500, hoh: 12500, mfs: 0, mfj: 25000 }, phaseStart: { single: 150000, hoh: 150000, mfs: 150000, mfj: 300000 } },
+    senior: { amt: 6000, rate: 0.06, phaseStart: { single: 75000, hoh: 75000, mfs: 75000, mfj: 150000 } },
+    carLoan: { cap: 10000, phaseStart: { single: 100000, hoh: 100000, mfs: 100000, mfj: 200000 } },
+    addlStd: { single: 2100, hoh: 2100, mfj: 1700, mfs: 1700 },
     nec1099: 2100
   };
   var YEARS = { 2026: Y2026, 2027: Y2027 }, cur = Y2026;
@@ -71,7 +84,10 @@
 
   /* opts: {status, profit (Schedule C net), wages (W-2 box 1), withholding, otherDeductions (above the line), itemized,
            tips (qualified tips included in profit, for the tips deduction), tipsW2 (qualified tips in W-2 wages),
-           otPrem (qualified overtime premium included in W-2 wages, for the overtime deduction)} */
+           otPrem (qualified overtime premium included in W-2 wages, for the overtime deduction),
+           over65 (number of people on the return who are 65+, for the older extra standard deduction),
+           seniors (number of people who qualify for the new $6,000 senior deduction),
+           carInt (car loan interest claimed under the new car loan interest deduction)} */
   function estimate(o) {
     var Y = YEARS[o.year] || cur, s = o.status || "single";
     var profit = Math.max(0, +o.profit || 0), wages = Math.max(0, +o.wages || 0);
@@ -86,21 +102,33 @@
     var halfSE = seTax / 2;
     var adj = Math.max(0, +o.otherDeductions || 0);
     var agi = Math.max(0, wages + profit - halfSE - adj);
-    var ded = Math.max(Y.stdDed[s], +o.itemized || 0);
+    var ded = Math.max(Y.stdDed[s] + Math.max(0, +o.over65 || 0) * Y.addlStd[s], +o.itemized || 0);
     /* Tips deduction: capped at $25,000 and at the business's net profit, then phased out by MAGI (= AGI here). */
     var tipsDed = 0;
     if (s !== "mfs") {
       /* tips: earned in the business (capped at its profit); tipsW2: tips reported on a W-2 */
       tipsDed = Math.min(Math.min(Math.max(0, +o.tips || 0), profit) + Math.max(0, +o.tipsW2 || 0), Y.tips.cap);
-      tipsDed = Math.max(0, tipsDed - Math.max(0, agi - Y.tips.phaseStart[s]) / 1000 * 100);
+      tipsDed = Math.max(0, tipsDed - Math.floor(Math.max(0, agi - Y.tips.phaseStart[s]) / 1000) * 100);
     }
     /* Overtime deduction: the overtime premium, capped, then phased out by MAGI (= AGI here). */
     var otDed = 0;
     if (s !== "mfs" && Y.overtime) {
       otDed = Math.min(Math.max(0, +o.otPrem || 0), wages, Y.overtime.cap[s]);
-      otDed = Math.max(0, otDed - Math.max(0, agi - Y.overtime.phaseStart[s]) / 1000 * 100);
+      otDed = Math.max(0, otDed - Math.floor(Math.max(0, agi - Y.overtime.phaseStart[s]) / 1000) * 100);
     }
-    var preQbi = Math.max(0, agi - ded - tipsDed - otDed);
+    /* Senior deduction: $6,000 per qualifying person, each cut by 6% of MAGI over the start. */
+    var seniorDed = 0;
+    if (s !== "mfs" && Y.senior) {
+      var nSr = Math.min(s === "mfj" ? 2 : 1, Math.max(0, +o.seniors || 0));
+      seniorDed = nSr * Math.max(0, Y.senior.amt - Y.senior.rate * Math.max(0, agi - Y.senior.phaseStart[s]));
+    }
+    /* Car loan interest deduction: capped first, then $200 off per $1,000 (or part) of MAGI over the start. */
+    var carDed = 0;
+    if (Y.carLoan) {
+      carDed = Math.min(Math.max(0, +o.carInt || 0), Y.carLoan.cap);
+      carDed = Math.max(0, carDed - Math.ceil(Math.max(0, agi - Y.carLoan.phaseStart[s]) / 1000) * 200);
+    }
+    var preQbi = Math.max(0, agi - ded - tipsDed - otDed - seniorDed - carDed);
     /* Deducted tips are left out of QBI (conservative reading of the new rules). */
     var qbiBase = Math.max(0, profit - halfSE - tipsDed);
     var qbi = Math.min(qbiBase * 0.2, preQbi * 0.2);
@@ -112,7 +140,7 @@
     var total = incomeTax + seTax + addlMed;
     return {
       nese: nese, seSS: seSS, seMed: seMed, seTax: seTax, addlMed: addlMed, halfSE: halfSE,
-      agi: agi, deduction: ded, tipsDed: tipsDed, otDed: otDed, qbi: qbi, qbiPhase: phase, taxable: taxable, incomeTax: incomeTax,
+      agi: agi, deduction: ded, tipsDed: tipsDed, otDed: otDed, seniorDed: seniorDed, carDed: carDed, qbi: qbi, qbiPhase: phase, taxable: taxable, incomeTax: incomeTax,
       total: total, withholding: Math.max(0, +o.withholding || 0),
       balance: total - Math.max(0, +o.withholding || 0),
       marginal: marginalRate(taxable, s, Y)
@@ -153,7 +181,7 @@
   function syncUrl(ids) {
     var p = new URLSearchParams();
     ids.forEach(function (id) { var el = document.getElementById(id); if (!el) return;
-      var v = el.type === "checkbox" ? (el.checked ? "1" : "") : el.value; if (v !== "") p.set(id, v); });
+      var v = el.type === "checkbox" ? (el.checked ? "1" : "0") : el.value; if (v !== "") p.set(id, v); });
     try { history.replaceState(null, "", location.pathname + (p.toString() ? "?" + p : "")); } catch (e) {}
   }
   function loadUrl(ids) {
