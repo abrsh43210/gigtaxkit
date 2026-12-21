@@ -1,0 +1,132 @@
+<!--{"path":"/etsy-ebay-seller-tax-calculator/","kind":"tool","updated":"2026-12-21",
+"title":"Etsy and eBay Seller Tax Calculator (2026): Fees, 1099-K and What to Save",
+"description":"Free tax calculator for Etsy and eBay sellers. Take out platform fees, the cost of what you sold and shipping, then see your profit, self-employment tax, federal income tax, and whether you will get a 1099-K for 2026."}-->
+<h1>Etsy and eBay Seller Tax Calculator</h1>
+<p class="lede">You pay tax on your shop's profit, not on your sales. Enter what buyers paid you, and the calculator takes out the platform's fees, the cost of the items you sold and your shipping labels. It then shows your profit, the federal tax it adds, how much of each sale to set aside, and whether the platform has to send you a Form 1099-K.</p>
+{{UPDATED}}
+
+<section class="tool" aria-label="Calculator">
+  <div class="fields">
+    <div><label for="taxyear">Tax year</label><select id="taxyear"><option value="2026">2026 (the return you file in 2027)</option><option value="2027">2027 (plan ahead)</option></select></div>
+    <div><label for="platform">Where you sell</label>
+      <select id="platform"><option value="etsy">Etsy</option><option value="ebay">eBay (no Store, most categories)</option><option value="other">Other: I'll enter a fee rate</option></select></div>
+    <div><label for="status">Filing status</label>
+      <select id="status"><option value="single">Single</option><option value="mfj">Married filing jointly</option><option value="hoh">Head of household</option><option value="mfs">Married filing separately</option></select></div>
+    <div><label for="sales">Gross sales for the year <span class="hint">What buyers paid for items and shipping. Leave out sales tax the platform collected for the state</span></label><div class="money"><input id="sales" inputmode="decimal" value="30000"></div></div>
+    <div><label for="orders">Number of orders</label><input id="orders" inputmode="numeric" value="1000"></div>
+    <div id="rate-row"><label for="rate">Fee rate <span class="hint">Percent of each sale the platform keeps</span></label><input id="rate" inputmode="decimal" value="10"></div>
+    <div><label for="feesActual">Actual fees from your tax summary <span class="hint">Optional. Leave 0 to use the estimate. Include ads and subscriptions</span></label><div class="money"><input id="feesActual" inputmode="decimal" value="0"></div></div>
+    <div><label for="cogs">Cost of the items you sold <span class="hint">Materials, or what you paid for items you resold. Only for items sold this year</span></label><div class="money"><input id="cogs" inputmode="decimal" value="6000"></div></div>
+    <div><label for="ship">Shipping labels you paid for</label><div class="money"><input id="ship" inputmode="decimal" value="4500"></div></div>
+    <div><label for="exp">Other business costs <span class="hint">Packaging, supplies, photo gear, software, mileage to the post office</span></label><div class="money"><input id="exp" inputmode="decimal" value="1500"></div></div>
+    <div><label for="other">Other income <span class="hint">A W-2 job, a spouse's pay if filing jointly</span></label><div class="money"><input id="other" inputmode="decimal" value="0"></div></div>
+  </div>
+  <div class="results" aria-live="polite">
+    <div class="big">
+      <div class="stat"><b id="o-tax">-</b><small>Federal tax your shop adds</small></div>
+      <div class="stat alt"><b id="o-profit">-</b><small>Shop profit (Schedule C)</small></div>
+      <div class="stat alt"><b id="o-save">-</b><small>Set aside from each $100 of sales</small></div>
+    </div>
+    <table><tbody id="o-table"></tbody></table>
+    <p id="o-k" class="note"></p>
+    <p id="o-msg" class="note"></p>
+  </div>
+</section>
+
+<h2>How the fees are estimated</h2>
+<p>If you don't have your yearly numbers yet, the calculator estimates fees from the standard US rates. Your real fees will differ if you used ads, an eBay Store, promoted listings or sold in other currencies, so use the total from your platform's yearly report when you file.</p>
+<table>
+  <thead><tr><th>Platform</th><th>Fees the estimate uses</th></tr></thead>
+  <tbody>
+    <tr><td>Etsy</td><td>6.5% transaction fee on the item price plus shipping, payment processing of 3% + $0.25 per order, and one $0.20 listing fee per order. Offsite Ads (15%, or 12% for shops over $10,000 a year) are not in the estimate.</td></tr>
+    <tr><td>eBay</td><td>Final value fee of 13.6% of the total sale for most categories (on the part of an item up to $7,500), plus $0.40 per order ($0.30 on orders of $10 or less). Some categories, like books, are higher; some shoes and handbags are lower.</td></tr>
+    <tr><td>Other</td><td>The percent you enter. Find it on your platform's seller fee page, or divide last year's total fees by your sales.</td></tr>
+  </tbody>
+</table>
+
+<h2>Will I get a 1099-K?</h2>
+<p>For 2025 and later, a platform like Etsy, eBay or PayPal has to send you a Form 1099-K only if it paid you <strong>more than $20,000 in more than 200 transactions</strong> in the year. Both have to be true. The planned drop to $600 was cancelled by the One Big Beautiful Bill Act. A few states still require a form at a lower amount, so you may get a state copy even below $20,000.</p>
+<p>The form doesn't decide whether you owe tax. Profit from selling is taxable with or without one. And the 1099-K shows your <strong>gross</strong> sales, before fees, refunds and shipping. You subtract those yourself on Schedule C, which is what the calculator does.</p>
+
+<h2>What you can subtract</h2>
+<ul>
+  <li><strong>Platform fees:</strong> transaction, listing, payment processing, ads, and an eBay Store or Etsy Plus subscription.</li>
+  <li><strong>Cost of goods sold:</strong> what the items you <em>sold</em> cost you. For a maker that is materials. For a reseller it is what you paid for each item. Items still on your shelf at year end are inventory, and their cost waits until they sell. This goes in Part III of Schedule C.</li>
+  <li><strong>Shipping:</strong> labels, boxes, mailers, tape and packing material.</li>
+  <li><strong>Other costs:</strong> craft tools, a camera or lightbox for photos, shop software, a part of your phone bill, and driving for the business at the IRS mileage rate. Our <a href="{{SITE}}/guides/1099-tax-write-offs/">list of 1099 write-offs</a> covers more, and a room used only for your shop may qualify for the <a href="{{SITE}}/home-office-deduction-calculator/">home office deduction</a>.</li>
+</ul>
+
+<h2>Example 1: an Etsy maker</h2>
+<p>Lily is single and sells handmade candles on Etsy. In 2026 buyers pay her $30,000 for 1,000 orders, including shipping. Her estimated Etsy fees are $3,300: $1,950 in transaction fees, $1,150 for payment processing and $200 in listing fees. Wax, jars and wicks for the candles she sold cost $6,000, labels $4,500, and packaging and supplies $1,500.</p>
+<p>Her profit is $14,700. That is below the $16,100 standard deduction, so she owes no federal income tax. She still owes about <strong>$2,077 in self-employment tax</strong>, about 7% of her sales, because that tax starts once profit reaches $400. Etsy paid her more than $20,000 in more than 200 orders, so she will get a 1099-K showing $30,000. The calculator above starts with Lily's numbers.</p>
+
+<h2>Example 2: an eBay reseller with a day job</h2>
+<p>Marcus is single, earns $55,000 at a W-2 job and flips thrift-store finds on eBay. He sells $18,000 in 600 orders. eBay's fees come to about $2,688. The items cost him $7,200, labels $2,400 and supplies $600, so his profit is $5,112.</p>
+<p>His side business adds about <strong>$1,178</strong> to his federal tax: $722 of self-employment tax and $456 of income tax. That is about 6.5% of his sales. He made more than 200 sales but was paid less than $20,000, so eBay doesn't have to send him a 1099-K. He still reports the profit. Since his job withholds tax, he could raise his W-4 withholding instead of making <a href="{{SITE}}/quarterly-estimated-tax-calculator/">quarterly payments</a>.</p>
+
+<h2>Selling your own used things</h2>
+<p>Selling clothes, gadgets or furniture you bought for yourself is not a business. If you sell an item for less than you paid, there is no tax, and you can't deduct the loss. If you get a 1099-K for those sales, the IRS says to report the amount on Schedule 1 with a matching entry that cancels it out, or on Form 8949. If an item sells for more than you paid, such as a collectible, the gain is taxable on Form 8949 and Schedule D. Keep old receipts or order emails to show what you paid.</p>
+
+<h2>Business or hobby?</h2>
+<p>If you sell to make money, keep records and try to turn a profit, it is a business, and you report it on Schedule C as shown here. If it is truly a hobby, the income still goes on your return, but you can't deduct any costs. You also don't pay self-employment tax on it. Most people who sell regularly, list new stock and track their numbers are running a business.</p>
+
+<h2>Frequently asked questions</h2>
+<div class="faq">
+<details><summary>Do I pay taxes on Etsy or eBay sales if I don't get a 1099-K?</summary><p>Yes, if you made a profit. The 1099-K is only a report the platform sends. You owe self-employment tax once your profit reaches $400, and income tax depends on your whole return.</p></details>
+<details><summary>Is the amount on my 1099-K what I pay tax on?</summary><p>No. Box 1a is gross sales, before fees, refunds and shipping costs. You report the gross on Schedule C, then subtract your fees, cost of goods sold and other expenses. Tax is on what is left.</p></details>
+<details><summary>Does Etsy or eBay take out taxes for me?</summary><p>They collect sales tax from buyers and send it to the states for you, but they don't withhold income tax or self-employment tax. You pay those yourself, through quarterly estimated payments or more withholding at a job. Our <a href="{{SITE}}/guides/how-much-to-save-for-taxes-1099/">guide to how much to save</a> has percentages by income.</p></details>
+<details><summary>Do I include sales tax in my income?</summary><p>Not when the platform collected it and paid it to the state as a marketplace facilitator, which Etsy and eBay do in every state with a sales tax. Leave it out of gross sales, or subtract it if your 1099-K includes it.</p></details>
+<details><summary>When do I need to pay quarterly estimated tax?</summary><p>Generally when you expect to owe $1,000 or more for the year after withholding. The next deadline for 2026 income is January 15, 2027. See all <a href="{{SITE}}/guides/quarterly-estimated-tax-due-dates/">2026 and 2027 due dates</a>.</p></details>
+<details><summary>Can I deduct inventory I bought but haven't sold yet?</summary><p>Not yet, under the usual rules. Its cost counts when the item sells. Small sellers can sometimes treat inventory as supplies instead, which can change the timing, so ask a tax pro if you buy a lot of stock in December.</p></details>
+</div>
+
+<p class="sources">Sources: <a href="https://www.irs.gov/payments/form-1099-k-frequently-asked-questions" rel="nofollow">IRS: Form 1099-K FAQs</a> ($20,000 and 200 transaction threshold restored by the One Big Beautiful Bill Act); <a href="https://www.irs.gov/businesses/what-to-do-with-form-1099-k" rel="nofollow">IRS: What to do with Form 1099-K</a> (business sales, personal items sold at a loss or gain); <a href="https://www.irs.gov/forms-pubs/about-schedule-c-form-1040" rel="nofollow">IRS: About Schedule C</a> (cost of goods sold, Part III); <a href="https://www.irs.gov/businesses/small-businesses-self-employed/self-employment-tax-social-security-and-medicare-taxes" rel="nofollow">IRS: Self-employment tax</a>; <a href="https://www.etsy.com/legal/fees/" rel="nofollow">Etsy Fees and Payments Policy</a>; <a href="https://www.ebay.com/help/selling-fees/selling/selling-fees?id=4822" rel="nofollow">eBay: Selling fees</a>. Fee rates checked December 2026; platforms change them, so use your yearly report when you file. This is an estimate for planning, not tax advice.</p>
+
+<script src="{{SITE}}/assets/tax.js"></script>
+<script>
+(function(){
+  var G=GTK,f=G.fmt;
+  function feeEst(p,sales,orders){
+    if(p==="etsy") return {total:sales*0.065+sales*0.03+orders*0.25+orders*0.20,
+      parts:[["Etsy transaction fees (6.5%)",sales*0.065],["Payment processing (3% + $0.25 per order)",sales*0.03+orders*0.25],["Listing fees ($0.20 per order)",orders*0.20]]};
+    if(p==="ebay"){var per=orders>0&&sales/orders<=10?0.30:0.40;
+      return {total:sales*0.136+orders*per,parts:[["eBay final value fees (13.6%)",sales*0.136],["Per-order fees ($"+per.toFixed(2)+" each)",orders*per]]};}
+    var r=Math.max(0,G.num("rate"))/100; return {total:sales*r,parts:[["Platform fees ("+(r*100).toFixed(1)+"%)",sales*r]]};
+  }
+  function run(){
+    var p=G.val("platform"), st=G.val("status");
+    document.getElementById("rate-row").style.display=p==="other"?"":"none";
+    var sales=Math.max(0,G.num("sales")), orders=Math.max(0,Math.round(G.num("orders"))), actual=Math.max(0,G.num("feesActual"));
+    var est=feeEst(p,sales,orders), fees=actual>0?actual:est.total;
+    var cogs=Math.max(0,G.num("cogs")), ship=Math.max(0,G.num("ship")), exp=Math.max(0,G.num("exp")), other=Math.max(0,G.num("other"));
+    var profit=sales-fees-cogs-ship-exp;
+    var r=G.taxOnSideIncome({status:st,profit:Math.max(0,profit),wages:other}), e=r.withP;
+    var extra=r.extra, incAdd=extra-e.seTax-e.addlMed;
+    document.getElementById("o-tax").textContent=f(extra);
+    document.getElementById("o-profit").textContent=f(profit);
+    document.getElementById("o-save").textContent=sales>0?f(extra/sales*100,2):"-";
+    var rows=[["Gross sales",sales]];
+    if(actual>0) rows.push(["Platform fees (from your summary)",-fees]);
+    else est.parts.forEach(function(x){rows.push([x[0],-x[1]]);});
+    rows=rows.concat([["Cost of items sold",-cogs],["Shipping labels",-ship],["Other business costs",-exp],["Shop profit",profit,1],
+      ["Self-employment tax (15.3%)",e.seTax]]);
+    if(e.addlMed>0) rows.push(["Additional Medicare tax",e.addlMed]);
+    rows=rows.concat([["Federal income tax added",incAdd],["Total federal tax from the shop",extra,1]]);
+    if(sales>0&&extra>0) rows.push(["Share of each sale to set aside",G.pct(extra/sales)]);
+    document.getElementById("o-table").innerHTML=rows.map(function(x){return "<tr"+(x[2]?" class='total'":"")+"><td>"+x[0]+"</td><td class='n'>"+(typeof x[1]==="string"?x[1]:f(x[1]))+"</td></tr>";}).join("");
+    var k;
+    if(sales>20000&&orders>200) k="1099-K: yes. You were paid more than $20,000 in more than 200 orders, so expect a 1099-K showing about "+f(sales)+" in gross sales. Report that gross on Schedule C and subtract the costs above.";
+    else if(sales>20000) k="1099-K: not required. You passed $20,000 but had 200 orders or fewer, and both limits must be passed. Some states use lower limits. You still report the profit.";
+    else if(orders>200) k="1099-K: not required. You had more than 200 orders but were paid $20,000 or less. Some states use lower limits. You still report the profit.";
+    else k="1099-K: not required at the federal level ($20,000 and 200 orders). Some states use lower limits. You still report any profit.";
+    document.getElementById("o-k").textContent=k;
+    var m;
+    if(profit<=0) m="Your shop shows a loss of "+f(-profit)+", so it adds no tax. A business loss can lower tax on other income, but repeated losses can make the IRS treat the shop as a hobby.";
+    else if(e.seTax===0) m="Your profit is under $400, so there is no self-employment tax. Any income tax depends on your other income.";
+    else if(incAdd<1) m="Your income is under the standard deduction, so the shop adds no income tax, only self-employment tax.";
+    else m="Your shop pushes your income tax up at a "+G.pct(G.estimate({status:st,profit:profit,wages:other}).marginal,0)+" bracket, plus self-employment tax. If you expect to owe $1,000 or more, pay quarterly or raise your job withholding.";
+    document.getElementById("o-msg").textContent=m;
+  }
+  G.wire(["platform","status","sales","orders","rate","feesActual","cogs","ship","exp","other"],run);
+})();
+</script>
