@@ -11,7 +11,8 @@
    IRS Tax Tip 2026-79, final regulations T.D. 10054 (Sept. 2026).
    Phase-out steps follow the 2026 Schedule 1-A: tips and overtime lose $100 per full $1,000 of MAGI over the start
    (rounded down), car loan interest loses $200 per $1,000 or part of $1,000 (rounded up), seniors lose 6% of the excess.
-   Additional standard deduction for age 65+: Rev. Proc. 2025-32 (2026) and Rev. Proc. 2026-35 (2027). */
+   Additional standard deduction for age 65+: Rev. Proc. 2025-32 (2026) and Rev. Proc. 2026-35 (2027).
+   Long-term care premium limits (section 213(d)(10)): Rev. Proc. 2025-32 sec. 4.27 (2026), Rev. Proc. 2026-35 sec. 3.29 (2027). */
 (function (w) {
   "use strict";
   var Y2026 = {
@@ -42,6 +43,8 @@
     carLoan: { cap: 10000, phaseStart: { single: 100000, hoh: 100000, mfs: 100000, mfj: 200000 } },
     /* The older additional standard deduction for age 65+ (per person; the higher amount if unmarried). */
     addlStd: { single: 2050, hoh: 2050, mfj: 1650, mfs: 1650 },
+    /* Most long-term care premium that counts as medical care, per person, by age at the end of the year: [max age, limit]. */
+    ltc: [[40, 500], [50, 930], [60, 1860], [70, 4960], [999, 6200]],
     nec1099: 2000
   };
   var Y2027 = {
@@ -63,6 +66,7 @@
     senior: { amt: 6000, rate: 0.06, phaseStart: { single: 75000, hoh: 75000, mfs: 75000, mfj: 150000 } },
     carLoan: { cap: 10000, phaseStart: { single: 100000, hoh: 100000, mfs: 100000, mfj: 200000 } },
     addlStd: { single: 2100, hoh: 2100, mfj: 1700, mfs: 1700 },
+    ltc: [[40, 500], [50, 945], [60, 1890], [70, 5030], [999, 6290]],
     nec1099: 2100
   };
   var YEARS = { 2026: Y2026, 2027: Y2027 }, cur = Y2026;
@@ -87,7 +91,9 @@
            otPrem (qualified overtime premium included in W-2 wages, for the overtime deduction),
            over65 (number of people on the return who are 65+, for the older extra standard deduction),
            seniors (number of people who qualify for the new $6,000 senior deduction),
-           carInt (car loan interest claimed under the new car loan interest deduction)} */
+           carInt (car loan interest claimed under the new car loan interest deduction),
+           qbiAdj (above-the-line deductions that come from the business, such as SE health insurance and SEP/solo 401(k)
+                   contributions; they also lower qualified business income)} */
   function estimate(o) {
     var Y = YEARS[o.year] || cur, s = o.status || "single";
     var profit = Math.max(0, +o.profit || 0), wages = Math.max(0, +o.wages || 0);
@@ -130,7 +136,7 @@
     }
     var preQbi = Math.max(0, agi - ded - tipsDed - otDed - seniorDed - carDed);
     /* Deducted tips are left out of QBI (conservative reading of the new rules). */
-    var qbiBase = Math.max(0, profit - halfSE - tipsDed);
+    var qbiBase = Math.max(0, profit - halfSE - tipsDed - Math.max(0, +o.qbiAdj || 0));
     var qbi = Math.min(qbiBase * 0.2, preQbi * 0.2);
     var phase = 0, st = Y.qbi.start[s], rg = Y.qbi.range[s];
     if (preQbi > st) phase = Math.min(1, (preQbi - st) / rg);
