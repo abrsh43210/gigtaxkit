@@ -1,0 +1,128 @@
+<!--{"path":"/self-employed-health-insurance-deduction-calculator/","kind":"tool","updated":"2026-12-21",
+"title":"Self-Employed Health Insurance Deduction Calculator (2026 and 2027)",
+"description":"Free calculator for the self-employed health insurance deduction (Form 7206). See how much of your health, dental, vision and long-term care premiums you can deduct as a 1099 worker, and how much income tax it saves."}-->
+<h1>Self-Employed Health Insurance Deduction Calculator</h1>
+<p class="lede">If you work for yourself and pay for your own health insurance, you can usually take the premiums off your income. You don't need to itemize. Enter your profit and what you pay for coverage to see how much you can deduct on Form 7206 and how much federal income tax it saves.</p>
+{{UPDATED}}
+
+<section class="tool" aria-label="Calculator">
+  <div class="fields">
+    <div><label for="taxyear">Tax year</label><select id="taxyear"><option value="2026">2026 (the return you file in 2027)</option><option value="2027">2027 (plan ahead)</option></select></div>
+    <div><label for="status">Filing status</label>
+      <select id="status"><option value="single">Single</option><option value="mfj">Married filing jointly</option><option value="hoh">Head of household</option><option value="mfs">Married filing separately</option></select></div>
+    <div><label for="profit">Net profit from your business <span class="hint">Schedule C line 31: income minus expenses</span></label><div class="money"><input id="profit" inputmode="decimal" value="60000"></div></div>
+    <div><label for="prem">Monthly health insurance premium <span class="hint">Medical, dental and vision for you, your spouse and kids. What you pay after any subsidy</span></label><div class="money"><input id="prem" inputmode="decimal" value="450"></div></div>
+    <div><label for="months">Months you can count <span class="hint">Months you had the plan and could not join an employer plan (yours or your spouse's)</span></label><input id="months" inputmode="numeric" value="12"></div>
+    <div><label for="ltc">Long-term care insurance, yearly <span class="hint">Leave 0 if you don't have it</span></label><div class="money"><input id="ltc" inputmode="decimal" value="0"></div></div>
+    <div><label for="age">Age of the person with long-term care cover <span class="hint">Age on Dec 31 of the tax year</span></label><input id="age" inputmode="numeric" value="45"></div>
+    <div><label for="retire">SEP IRA or solo 401(k) contributions <span class="hint">From this business. Leave 0 if none</span></label><div class="money"><input id="retire" inputmode="decimal" value="0"></div></div>
+    <div><label for="other">Other income <span class="hint">A W-2 job, a spouse's pay if filing jointly</span></label><div class="money"><input id="other" inputmode="decimal" value="0"></div></div>
+  </div>
+  <div class="results" aria-live="polite">
+    <div class="big">
+      <div class="stat"><b id="o-save">-</b><small>Income tax the deduction saves</small></div>
+      <div class="stat alt"><b id="o-ded">-</b><small>Premiums you can deduct</small></div>
+      <div class="stat alt"><b id="o-net">-</b><small>Real cost of your cover after the saving</small></div>
+    </div>
+    <table><tbody id="o-table"></tbody></table>
+    <p id="o-msg" class="note"></p>
+  </div>
+</section>
+
+<h2>Who can take the deduction</h2>
+<p>You can take it if you had a <strong>net profit</strong> from self-employment. That covers freelancers, 1099 contractors, delivery and rideshare drivers, partners, and owners of more than 2% of an S corporation who are paid wages. The insurance plan has to be set up under your business. For a sole proprietor, a plan in your own name counts, including a plan from the Health Insurance Marketplace.</p>
+<p>You can count premiums for:</p>
+<ul>
+  <li>Medical, dental and vision insurance</li>
+  <li>Qualified long-term care insurance, up to a limit set by age (see below)</li>
+  <li>Medicare premiums you pay yourself, such as Part B and Part D</li>
+  <li>Your spouse, your dependents, and any child who was under 27 at the end of the year, even if the child isn't your dependent</li>
+</ul>
+
+<h2>The two big rules</h2>
+<ul>
+  <li><strong>No employer plan you could join.</strong> You can't count any month when you, or your spouse, could have joined a health plan that an employer helps pay for. It doesn't matter if you didn't sign up. That's why the calculator asks for months. If your spouse's job offers family cover all year, your deduction is zero.</li>
+  <li><strong>It can't be more than your business profit.</strong> The limit is your net profit, minus the deductible half of your self-employment tax, minus any SEP, SIMPLE or solo 401(k) contributions from the same business. A business with a loss gets no deduction.</li>
+</ul>
+<p>Two more things to know. The deduction lowers <strong>income tax only</strong>. It does not lower your 15.3% self-employment tax. And premiums you deduct here can't also go on Schedule A as medical expenses. Any part you can't deduct here can go on Schedule A if you itemize.</p>
+
+<h2>Long-term care limits</h2>
+<p>For long-term care insurance, you count the smaller of what you paid or this limit for each person, based on their age at the end of the year:</p>
+<table>
+  <thead><tr><th>Age at year end</th><th class="n">2026 limit</th><th class="n">2027 limit</th></tr></thead>
+  <tbody>
+    <tr><td>40 or younger</td><td class="n">$500</td><td class="n">$500</td></tr>
+    <tr><td>41 to 50</td><td class="n">$930</td><td class="n">$945</td></tr>
+    <tr><td>51 to 60</td><td class="n">$1,860</td><td class="n">$1,890</td></tr>
+    <tr><td>61 to 70</td><td class="n">$4,960</td><td class="n">$5,030</td></tr>
+    <tr><td>71 or older</td><td class="n">$6,200</td><td class="n">$6,290</td></tr>
+  </tbody>
+</table>
+<p>The calculator handles one person with long-term care cover. If you and your spouse both have it, add up each person's limit yourself.</p>
+
+<h2>Example</h2>
+<p>Maria is single and works as a freelance designer. Her profit for 2026 is $60,000. She pays $450 a month for a Marketplace plan and can't get cover through any job, so she counts all 12 months: $5,400.</p>
+<p>Her limit is her $60,000 profit minus about $4,239, the deductible half of her self-employment tax. That leaves about $55,761, far above $5,400, so all of her premiums are deductible. The deduction cuts her federal income tax by about $518, so her cover really costs her about $4,882. The saving is smaller than her 12% tax bracket might suggest, because a lower income also shrinks her 20% QBI deduction. Her self-employment tax of about $8,478 stays the same. The calculator above starts with Maria's numbers.</p>
+
+<h2>If you get the premium tax credit</h2>
+<p>Many people with a Marketplace plan get the premium tax credit, which pays part of the premium. Only the part <strong>you</strong> pay counts for this deduction. Enter your monthly share after the subsidy. The exact math is tricky, because the deduction changes your income and your income changes the credit. Tax software or the steps in IRS Publication 974 work it out. Use the calculator for a close estimate.</p>
+
+<h2>How to claim it</h2>
+<ol>
+  <li>Keep your Form 1095-A (Marketplace) or your insurer's yearly statement, and your Medicare statements if you pay Medicare premiums.</li>
+  <li>Fill out Form 7206. It's required if you have more than one business, deduct long-term care premiums, or file Form 2555. Otherwise a short worksheet in the Form 1040 instructions may be enough.</li>
+  <li>The deduction goes on Schedule 1 (Form 1040), line 17.</li>
+  <li>Don't put the premiums on Schedule C as a business expense. That would wrongly lower your self-employment tax.</li>
+</ol>
+
+<h2>Frequently asked questions</h2>
+<div class="faq">
+<details><summary>Do I need to itemize to deduct health insurance?</summary><p>No. The self-employed health insurance deduction is an adjustment to income. You get it even if you take the standard deduction.</p></details>
+<details><summary>Can gig drivers for Uber, Lyft or DoorDash take it?</summary><p>Yes, if you have a profit after your mileage and other costs, and you couldn't join an employer plan that month. Use our <a href="{{SITE}}/driver-tax-calculator/">driver tax calculator</a> to find your profit first.</p></details>
+<details><summary>I have a W-2 job and a side gig. Can I deduct my insurance?</summary><p>Only for months when your job, or your spouse's job, did not offer a health plan you could join with the employer paying part. If your job offers a plan, you usually can't take this deduction, even if you buy your own policy instead.</p></details>
+<details><summary>Does it lower my self-employment tax?</summary><p>No. It lowers federal income tax only. Your self-employment tax is figured on your profit before this deduction. See our <a href="{{SITE}}/self-employment-tax-calculator/">self-employment tax calculator</a>.</p></details>
+<details><summary>What about HSA contributions?</summary><p>HSA contributions are a separate deduction with their own limits. They are not part of this deduction, but you can take both.</p></details>
+<details><summary>Should I lower my quarterly payments because of it?</summary><p>You can. The deduction lowers your income tax, so your estimated payments can be a little smaller. Our <a href="{{SITE}}/quarterly-estimated-tax-calculator/">quarterly estimated tax calculator</a> can help.</p></details>
+</div>
+
+<p class="sources">Sources: <a href="https://www.irs.gov/forms-pubs/about-form-7206" rel="nofollow">IRS: About Form 7206</a> and the <a href="https://www.irs.gov/pub/irs-pdf/f7206.pdf" rel="nofollow">2026 Form 7206</a>; <a href="https://www.irs.gov/pub/irs-drop/rp-25-32.pdf" rel="nofollow">IRS Rev. Proc. 2025-32, section 4.27</a> (2026 long-term care limits); <a href="https://www.irs.gov/pub/irs-drop/rp-26-35.pdf" rel="nofollow">IRS Rev. Proc. 2026-35, section 3.29</a> (2027 limits); <a href="https://www.irs.gov/publications/p974" rel="nofollow">IRS Publication 974</a> (premium tax credit). This is an estimate for planning, not tax advice.</p>
+
+<script src="{{SITE}}/assets/tax.js"></script>
+<script>
+(function(){
+  var G=GTK,f=G.fmt;
+  function ltcCap(age){var t=G.Y.ltc;for(var i=0;i<t.length;i++)if(age<=t[i][0])return t[i][1];return t[t.length-1][1];}
+  function run(){
+    var st=G.val("status"), profit=Math.max(0,G.num("profit")), other=G.num("other"), retire=G.num("retire");
+    var months=Math.max(0,Math.min(12,Math.round(G.num("months"))));
+    var health=Math.max(0,G.num("prem"))*months, ltcPaid=Math.max(0,G.num("ltc")), cap=ltcCap(G.num("age"));
+    var ltc=Math.min(ltcPaid,cap), premiums=health+ltc;
+    var base={status:st,profit:profit,wages:other,otherDeductions:retire,qbiAdj:retire};
+    var noD=G.estimate(base);
+    var limit=Math.max(0,profit-noD.halfSE-retire);
+    var ded=Math.min(premiums,limit);
+    var withD=G.estimate(Object.assign({},base,{otherDeductions:retire+ded,qbiAdj:retire+ded}));
+    var save=noD.incomeTax-withD.incomeTax, paid=health+ltcPaid;
+    document.getElementById("o-save").textContent=f(save);
+    document.getElementById("o-ded").textContent=f(ded);
+    document.getElementById("o-net").textContent=f(paid-save);
+    var rows=[["Health, dental and vision premiums ("+months+" month"+(months===1?"":"s")+")",health],
+      ["Long-term care premiums that count"+(ltcPaid>cap?" (age limit "+f(cap)+")":""),ltc],
+      ["Total premiums",premiums,1],
+      ["Business profit",profit],["Deductible half of self-employment tax",-noD.halfSE]];
+    if(retire>0) rows.push(["SEP / solo 401(k) contributions",-retire]);
+    rows=rows.concat([["Profit limit",limit,1],["Your deduction (smaller of the two)",ded,1],
+      ["Federal income tax without the deduction",noD.incomeTax],["Federal income tax with it",withD.incomeTax],["You save",save,1],
+      ["Self-employment tax (not changed)",withD.seTax]]);
+    document.getElementById("o-table").innerHTML=rows.map(function(x){return "<tr"+(x[2]?" class='total'":"")+"><td>"+x[0]+"</td><td class='n'>"+f(x[1])+"</td></tr>";}).join("");
+    var m;
+    if(premiums<=0) m=months===0?"No months count, so there is no deduction. Months when you or your spouse could join an employer plan don't count.":"Enter what you pay for health insurance to see your deduction.";
+    else if(limit<=0) m="Your business has no profit left after half of your self-employment tax"+(retire>0?" and your retirement contributions":"")+", so you can't take this deduction. If you itemize, the premiums may count as medical expenses on Schedule A.";
+    else if(ded<premiums-0.5) m="Your deduction is capped by your business profit. The other "+f(premiums-ded)+" may count as medical expenses on Schedule A if you itemize.";
+    else if(save<1) m="All of your premiums are deductible, but your income is already low enough that you owe little or no income tax, so the deduction doesn't change your bill.";
+    else m="All of your premiums"+(ltcPaid>cap?" up to the long-term care age limit":"")+" are deductible. Your self-employment tax stays the same.";
+    document.getElementById("o-msg").textContent=m;
+  }
+  G.wire(["status","profit","prem","months","ltc","age","retire","other"],run);
+})();
+</script>
