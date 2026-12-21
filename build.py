@@ -35,6 +35,7 @@ TOOLS = [
     ("/estimated-tax-penalty-calculator/", "Estimated Tax Penalty Calculator", "What missed or late 2026 quarterly payments will cost you."),    ("/overtime-deduction-calculator/", "Overtime Deduction Calculator", "How much of your overtime pay you can deduct, up to $12,500, and the tax it saves."),
     ("/senior-deduction-calculator/", "Senior Deduction Calculator (65+)", "The new extra $6,000 deduction for people 65 and older, after the income limit."),
     ("/car-loan-interest-deduction/", "Car Loan Interest Deduction Checker", "Whether your new-car loan qualifies, and how drivers should split the interest."),
+    ("/etsy-ebay-seller-tax-calculator/", "Etsy & eBay Seller Tax Calculator", "Profit after fees, cost of goods and shipping, the tax it adds, and whether you get a 1099-K."),
     ("/self-employed-health-insurance-deduction-calculator/", "Self-Employed Health Insurance Deduction Calculator", "How much of your health, dental and long-term care premiums you can deduct, and the tax it saves."),
 ]
 GUIDES = [
