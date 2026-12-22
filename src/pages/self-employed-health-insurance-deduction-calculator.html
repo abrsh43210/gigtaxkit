@@ -1,4 +1,4 @@
-<!--{"path":"/self-employed-health-insurance-deduction-calculator/","kind":"tool","updated":"2026-12-21",
+<!--{"path":"/self-employed-health-insurance-deduction-calculator/","kind":"tool","updated":"2026-12-22",
 "title":"Self-Employed Health Insurance Deduction Calculator (2026 and 2027)",
 "description":"Free calculator for the self-employed health insurance deduction (Form 7206). See how much of your health, dental, vision and long-term care premiums you can deduct as a 1099 worker, and how much income tax it saves."}-->
 <h1>Self-Employed Health Insurance Deduction Calculator</h1>
@@ -16,10 +16,11 @@
     <div><label for="ltc">Long-term care insurance, yearly <span class="hint">Leave 0 if you don't have it</span></label><div class="money"><input id="ltc" inputmode="decimal" value="0"></div></div>
     <div><label for="age">Age of the person with long-term care cover <span class="hint">Age on Dec 31 of the tax year</span></label><input id="age" inputmode="numeric" value="45"></div>
     <div><label for="retire">SEP IRA or solo 401(k) contributions <span class="hint">From this business. Leave 0 if none</span></label><div class="money"><input id="retire" inputmode="decimal" value="0"></div></div>
-    <div><label for="other">Other income <span class="hint">A W-2 job, a spouse's pay if filing jointly</span></label><div class="money"><input id="other" inputmode="decimal" value="0"></div></div>
+    <div><label for="other">Your W-2 job wages <span class="hint">0 if none</span></label><div class="money"><input id="other" inputmode="decimal" value="0"></div></div>
+    {{SPOUSE}}
   </div>
-  <div class="results" aria-live="polite">
-    <div class="big">
+  <div class="results">
+    <div class="big" aria-live="polite">
       <div class="stat"><b id="o-save">-</b><small>Income tax the deduction saves</small></div>
       <div class="stat alt"><b id="o-ded">-</b><small>Premiums you can deduct</small></div>
       <div class="stat alt"><b id="o-net">-</b><small>Real cost of your cover after the saving</small></div>
@@ -82,7 +83,7 @@
 <details><summary>I have a W-2 job and a side gig. Can I deduct my insurance?</summary><p>Only for months when your job, or your spouse's job, did not offer a health plan you could join with the employer paying part. If your job offers a plan, you usually can't take this deduction, even if you buy your own policy instead.</p></details>
 <details><summary>Does it lower my self-employment tax?</summary><p>No. It lowers federal income tax only. Your self-employment tax is figured on your profit before this deduction. See our <a href="{{SITE}}/self-employment-tax-calculator/">self-employment tax calculator</a>.</p></details>
 <details><summary>What about HSA contributions?</summary><p>HSA contributions are a separate deduction with their own limits. They are not part of this deduction, but you can take both.</p></details>
-<details><summary>Should I lower my quarterly payments because of it?</summary><p>You can. The deduction lowers your income tax, so your estimated payments can be a little smaller. Our <a href="{{SITE}}/quarterly-estimated-tax-calculator/">quarterly estimated tax calculator</a> can help.</p></details>
+<details><summary>Should I lower my quarterly payments because of it?</summary><p>You can. The deduction lowers your income tax, so your estimated payments can be a little smaller. Our <a href="{{SITE}}/quarterly-estimated-tax-calculator/">quarterly estimated tax calculator</a> has a place for it under "More deductions".</p></details>
 </div>
 
 <p class="sources">Sources: <a href="https://www.irs.gov/forms-pubs/about-form-7206" rel="nofollow">IRS: About Form 7206</a> and the <a href="https://www.irs.gov/pub/irs-pdf/f7206.pdf" rel="nofollow">2026 Form 7206</a>; <a href="https://www.irs.gov/pub/irs-drop/rp-25-32.pdf" rel="nofollow">IRS Rev. Proc. 2025-32, section 4.27</a> (2026 long-term care limits); <a href="https://www.irs.gov/pub/irs-drop/rp-26-35.pdf" rel="nofollow">IRS Rev. Proc. 2026-35, section 3.29</a> (2027 limits); <a href="https://www.irs.gov/publications/p974" rel="nofollow">IRS Publication 974</a> (premium tax credit). This is an estimate for planning, not tax advice.</p>
@@ -97,7 +98,7 @@
     var months=Math.max(0,Math.min(12,Math.round(G.num("months"))));
     var health=Math.max(0,G.num("prem"))*months, ltcPaid=Math.max(0,G.num("ltc")), cap=ltcCap(G.num("age"));
     var ltc=Math.min(ltcPaid,cap), premiums=health+ltc;
-    var base={status:st,profit:profit,wages:other,otherDeductions:retire,qbiAdj:retire};
+    var base={status:st,profit:profit,wages:other,wagesSpouse:G.spouse(),otherDeductions:retire,qbiAdj:retire};
     var noD=G.estimate(base);
     var limit=Math.max(0,profit-noD.halfSE-retire);
     var ded=Math.min(premiums,limit);

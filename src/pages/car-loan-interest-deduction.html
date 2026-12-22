@@ -1,4 +1,4 @@
-<!--{"path":"/car-loan-interest-deduction/","kind":"tool","updated":"2026-12-19",
+<!--{"path":"/car-loan-interest-deduction/","kind":"tool","updated":"2026-12-22",
 "title":"Car Loan Interest Deduction Checker for Gig Drivers (2025-2028)",
 "description":"Check if your car loan qualifies for the new federal car loan interest deduction, up to $10,000, and see how a rideshare or delivery driver should split the interest between Schedule C and the new deduction."}-->
 <h1>Car Loan Interest Deduction Checker</h1>
@@ -21,12 +21,13 @@
     <div><label for="method">How you deduct driving costs</label>
       <select id="method"><option value="std">Standard mileage rate</option><option value="actual">Actual expenses</option></select></div>
     <div><label for="profit">Gig or 1099 profit <span class="hint">After other expenses, before car loan interest</span></label><div class="money"><input id="profit" inputmode="decimal" value="25000"></div></div>
-    <div><label for="wages">Other income <span class="hint">W-2 pay, a spouse's pay if filing jointly</span></label><div class="money"><input id="wages" inputmode="decimal" value="35000"></div></div>
+    <div><label for="wages">Your W-2 job wages <span class="hint">0 if none</span></label><div class="money"><input id="wages" inputmode="decimal" value="35000"></div></div>
+    {{SPOUSE}}
     <div><label for="status">Filing status</label>
       <select id="status"><option value="single">Single</option><option value="mfj">Married filing jointly</option><option value="hoh">Head of household</option><option value="mfs">Married filing separately</option></select></div>
   </div>
-  <div class="results" aria-live="polite">
-    <div class="big">
+  <div class="results">
+    <div class="big" aria-live="polite">
       <div class="stat"><b id="c-save">-</b><small>Tax the interest saves (income + self-employment)</small></div>
       <div class="stat alt"><b id="c-biz">-</b><small>Business share on Schedule C</small></div>
       <div class="stat alt"><b id="c-pers">-</b><small>New car loan interest deduction</small></div>
@@ -83,12 +84,12 @@
   var RULES=[["q-new","the vehicle must be new"],["q-us","its final assembly must be in the US"],["q-type","it must be a car, SUV, van, pickup or motorcycle under 14,000 lbs"],["q-date","the loan must start after 2024"],["q-lien","it must be a loan, not a lease"],["q-personal","you must have expected mostly personal use when you took out the loan"]];
   function tot(r){return r.incomeTax+r.seTax+r.addlMed;}
   function run(){
-    var st=G.val("status"), I=G.num("interest"), pct=Math.min(100,Math.max(0,G.num("bizpct"))), profit=G.num("profit"), wages=G.num("wages");
+    var st=G.val("status"), I=G.num("interest"), pct=Math.min(100,Math.max(0,G.num("bizpct"))), profit=G.num("profit"), wages=G.num("wages"), sp=G.spouse();
     var fails=RULES.filter(function(r){return !document.getElementById(r[0]).checked;}), ok=!fails.length;
-    var biz=I*pct/100, pers=I-biz, base={status:st,profit:profit,wages:wages};
+    var biz=I*pct/100, pers=I-biz, base={status:st,profit:profit,wages:wages,wagesSpouse:sp};
     var b0=G.estimate(base);
-    var split=G.estimate({status:st,profit:Math.max(0,profit-biz),wages:wages,carInt:ok?pers:0});
-    var all=ok?G.estimate({status:st,profit:profit,wages:wages,carInt:I}):null;
+    var split=G.estimate({status:st,profit:Math.max(0,profit-biz),wages:wages,wagesSpouse:sp,carInt:ok?pers:0});
+    var all=ok?G.estimate({status:st,profit:profit,wages:wages,wagesSpouse:sp,carInt:I}):null;
     var useAll=all&&tot(all)<tot(split)-0.5, r=useAll?all:split, bizUsed=useAll?0:Math.min(biz,profit);
     var save=tot(b0)-tot(r);
     document.getElementById("c-save").textContent=f(save);

@@ -1,4 +1,4 @@
-<!--{"path":"/overtime-deduction-calculator/","kind":"tool","updated":"2026-12-19",
+<!--{"path":"/overtime-deduction-calculator/","kind":"tool","updated":"2026-12-22",
 "title":"No Tax on Overtime Calculator (2026 and 2027 Overtime Deduction)",
 "description":"Free calculator for the new federal overtime deduction. See how much of your overtime pay you can deduct, up to $12,500 or $25,000 joint, and the income tax it saves, even with gig income on the side."}-->
 <h1>Overtime Deduction Calculator</h1>
@@ -16,10 +16,11 @@
     <div><label for="profit">Gig or 1099 profit <span class="hint">After expenses. Leave 0 if none</span></label><div class="money"><input id="profit" inputmode="decimal" value="12000"></div></div>
     <div><label for="status">Filing status</label>
       <select id="status"><option value="single">Single</option><option value="mfj">Married filing jointly</option><option value="hoh">Head of household</option><option value="mfs">Married filing separately</option></select></div>
-    <div><label for="other">Other income <span class="hint">A spouse's pay if filing jointly, interest</span></label><div class="money"><input id="other" inputmode="decimal" value="0"></div></div>
+    <div><label for="other">Other income <span class="hint">Interest, a pension. Not your wages</span></label><div class="money"><input id="other" inputmode="decimal" value="0"></div></div>
+    {{SPOUSE}}
   </div>
-  <div class="results" aria-live="polite">
-    <div class="big">
+  <div class="results">
+    <div class="big" aria-live="polite">
       <div class="stat"><b id="o-save">-</b><small>Income tax the deduction saves</small></div>
       <div class="stat alt"><b id="o-ded">-</b><small>Overtime you can deduct</small></div>
       <div class="stat alt"><b id="o-left">-</b><small>Overtime pay still taxed</small></div>
@@ -75,7 +76,7 @@
     var st=G.val("status"), rate=G.val("otrate"), wages=G.num("wages"), otpay=Math.min(G.num("otpay"),wages);
     document.getElementById("prem-wrap").hidden=rate!=="prem";
     var prem=rate==="prem"?Math.min(G.num("prem"),wages):(rate==="2"?otpay/4:otpay/3);
-    var o={status:st,profit:G.num("profit"),wages:wages+G.num("other"),otPrem:prem};
+    var o={status:st,profit:G.num("profit"),wages:wages,wagesSpouse:G.spouse(),otherIncome:G.num("other"),otPrem:prem};
     var withO=G.estimate(o), noO=G.estimate(Object.assign({},o,{otPrem:0}));
     var save=noO.incomeTax-withO.incomeTax, paid=rate==="prem"?Math.max(otpay,prem):otpay;
     document.getElementById("o-save").textContent=f(save);

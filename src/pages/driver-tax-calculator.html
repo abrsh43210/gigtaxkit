@@ -1,4 +1,4 @@
-<!--{"path":"/driver-tax-calculator/","kind":"tool","updated":"2026-12-19",
+<!--{"path":"/driver-tax-calculator/","kind":"tool","updated":"2026-12-22",
 "title":"Uber, Lyft & DoorDash Driver Tax Calculator (2026)",
 "description":"Free 2026 tax calculator for rideshare and delivery drivers. Enter your app earnings, tips and miles to see your mileage and tips deductions, self-employment tax, income tax and how much to save from each weekly payout."}-->
 <h1>Rideshare and Delivery Driver Tax Calculator</h1>
@@ -16,11 +16,12 @@
     <div><label for="other">Other costs <span class="hint">Phone share, bags, mounts, tolls, parking</span></label><div class="money"><input id="other" inputmode="decimal" value="900"></div></div>
     <div><label for="status">Filing status</label>
       <select id="status"><option value="single">Single</option><option value="mfj">Married filing jointly</option><option value="hoh">Head of household</option><option value="mfs">Married filing separately</option></select></div>
-    <div><label for="wages">W-2 job wages, if any</label><div class="money"><input id="wages" inputmode="decimal" value="0"></div></div>
+    <div><label for="wages">Your W-2 job wages, if any</label><div class="money"><input id="wages" inputmode="decimal" value="0"></div></div>
+    {{SPOUSE}}
     <div><label for="weeks">Weeks you drive per year</label><input id="weeks" inputmode="decimal" value="50"></div>
   </div>
-  <div class="results" aria-live="polite">
-    <div class="big">
+  <div class="results">
+    <div class="big" aria-live="polite">
       <div class="stat"><b id="o-tax">-</b><small>Federal tax on your driving</small></div>
       <div class="stat"><b id="o-week">-</b><small>Set aside each week</small></div>
       <div class="stat alt"><b id="o-pct">-</b><small>Of every dollar the apps pay</small></div>
@@ -36,7 +37,7 @@
 <p>The catch is that the deduction has to be backed by records. The trip miles the apps track miss the miles you drive between orders and to pickups. Keep your own log, and note your odometer on January 1 and December 31.</p>
 
 <h2>The new deduction for tips</h2>
-<p>From 2025 through 2028, workers in jobs where tips are customary can deduct up to <strong>$25,000</strong> of qualified tips a year. Rideshare drivers and delivery drivers are on the IRS's proposed list of these jobs. Qualified tips are the ones customers chose to give you, in the app or in cash. Pay set by the app, bonuses and surge pay don't count.</p>
+<p>From 2025 through 2028, workers in jobs where tips are customary can deduct up to <strong>$25,000</strong> of qualified tips a year. Rideshare drivers and delivery drivers, including app-based ones, are on the IRS's final list of these jobs (April 2026). Qualified tips are the ones customers chose to give you, in the app or in cash. Pay set by the app, bonuses and surge pay don't count.</p>
 <p>The deduction has limits:</p>
 <ul>
   <li>It lowers <strong>income tax only</strong>. You still pay self-employment tax on your tips.</li>
@@ -50,7 +51,7 @@
 <ol>
   <li><strong>Profit</strong> = earnings − mileage − app fees − other costs. For 2026, mileage is miles driven January to June × $0.725 plus miles driven July to December × $0.76. For 2027 we use 76 cents until the IRS sets the 2027 rate.</li>
   <li><strong>Self-employment tax</strong> = 15.3% of 92.35% of profit. If you also have a W-2 job, Social Security stops at the $184,500 wage base.</li>
-  <li><strong>Income tax</strong> comes after half of SE tax, the standard deduction, the tips deduction (up to $25,000) and the 20% QBI deduction, using the 2026 brackets. We leave deducted tips out of the QBI figure, which is the careful reading of the new rules.</li>
+  <li><strong>Income tax</strong> comes after half of SE tax, the standard deduction, the tips deduction (up to $25,000) and the 20% QBI deduction, using the 2026 brackets. Tips you deduct are left out of the QBI figure, as the law requires.</li>
   <li><strong>Tax on your driving</strong> is your full federal tax minus what you'd owe with no driving income. If you have a day job, this shows only the extra the driving adds.</li>
   <li><strong>Weekly set-aside</strong> divides that tax over the weeks you drive.</li>
 </ol>
@@ -59,25 +60,25 @@
 <h2>Frequently asked questions</h2>
 <div class="faq">
 <details><summary>How much should a DoorDash driver save for taxes?</summary><p>With a good mileage log, most full-time delivery drivers owe 10% to 15% of what the app pays them in federal tax, plus any state tax. Without a mileage log it can be twice that. Enter your own numbers above for your figure.</p></details>
-<details><summary>Do Uber and Lyft take taxes out of my pay?</summary><p>No. Drivers are independent contractors, so nothing is withheld. You pay through quarterly estimated payments. The next deadline is January 15, 2027.</p></details>
+<details><summary>Do Uber and Lyft take taxes out of my pay?</summary><p>No. Drivers are independent contractors, so nothing is withheld. You pay through quarterly estimated payments. The next deadline is {{NEXT_DUE}}.</p></details>
 <details><summary>Are tips included in my earnings?</summary><p>Yes. Tips are income and are usually part of the totals on your 1099 and yearly tax summary, so include them in your earnings. You can then deduct up to $25,000 of qualified tips from your income for income tax, though not for self-employment tax. Enter your tips in the calculator above to see what this saves you.</p></details>
 <details><summary>I drive for two apps at once. How do I count miles?</summary><p>Count each mile once, even with both apps on. Add the earnings and expenses from all apps together on one Schedule C.</p></details>
 </div>
 
-<p class="sources">Sources: <a href="https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts" rel="nofollow">IRS 2027 inflation adjustments (Rev. Proc. 2026-35)</a>; <a href="https://www.irs.gov/businesses/gig-economy-tax-center" rel="nofollow">IRS Gig Economy Tax Center</a>; <a href="https://www.irs.gov/newsroom/the-working-families-tax-cuts-what-gig-economy-workers-should-know" rel="nofollow">IRS: what gig workers should know about the new law</a>; <a href="https://www.irs.gov/tax-professionals/standard-mileage-rates" rel="nofollow">IRS standard mileage rates (72.5¢ Jan-Jun 2026, 76¢ Jul-Dec 2026)</a>; 2026 brackets from IRS Rev. Proc. 2025-32. This is an estimate for planning, not tax advice.</p>
+<p class="sources">Sources: <a href="https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts" rel="nofollow">IRS 2027 inflation adjustments (Rev. Proc. 2026-35)</a>; <a href="https://www.irs.gov/businesses/gig-economy-tax-center" rel="nofollow">IRS Gig Economy Tax Center</a>; <a href="https://www.irs.gov/newsroom/the-working-families-tax-cuts-what-gig-economy-workers-should-know" rel="nofollow">IRS: what gig workers should know about the new law</a>; <a href="https://www.irs.gov/tax-professionals/standard-mileage-rates" rel="nofollow">IRS standard mileage rates (72.5¢ Jan-Jun 2026, 76¢ Jul-Dec 2026)</a>; <a href="https://www.irs.gov/newsroom/treasury-irs-issue-final-regulations-listing-occupations-where-workers-customarily-and-regularly-receive-tips-under-the-one-big-beautiful-bill" rel="nofollow">IRS final list of tipped jobs (T.D. 10044)</a>; 2026 brackets from IRS Rev. Proc. 2025-32. This is an estimate for planning, not tax advice.</p>
 
 <script src="{{SITE}}/assets/tax.js"></script>
 <script>
 (function(){
   var G=GTK,f=G.fmt;
   function run(){
-    var earn=G.num("earn"),tips=Math.min(G.num("tips"),G.num("earn")),miles=G.num("miles"),fees=G.num("fees"),other=G.num("other"),st=G.val("status"),wages=G.num("wages"),wk=Math.max(1,G.num("weeks"));
+    var earn=G.num("earn"),tips=Math.min(G.num("tips"),G.num("earn")),miles=G.num("miles"),fees=G.num("fees"),other=G.num("other"),st=G.val("status"),wages=G.num("wages"),sp=G.spouse(),wk=Math.max(1,G.num("weeks"));
     var lateRaw=G.val("late").replace(/[$,\s]/g,""), md=G.mileageDed(miles,lateRaw===""?null:parseFloat(lateRaw));
     document.getElementById("late-wrap").hidden=!md.split;
     var mile=md.ded, profit=Math.max(0,earn-mile-fees-other);
-    var side=G.taxOnSideIncome({status:st,profit:profit,wages:wages,tips:tips}), r=side.withP;
-    var noLog=G.taxOnSideIncome({status:st,profit:Math.max(0,earn-fees-other),wages:wages,tips:tips}).extra;
-    var noTips=G.taxOnSideIncome({status:st,profit:profit,wages:wages}).extra;
+    var side=G.taxOnSideIncome({status:st,profit:profit,wages:wages,wagesSpouse:sp,tips:tips}), r=side.withP;
+    var noLog=G.taxOnSideIncome({status:st,profit:Math.max(0,earn-fees-other),wages:wages,wagesSpouse:sp,tips:tips}).extra;
+    var noTips=G.taxOnSideIncome({status:st,profit:profit,wages:wages,wagesSpouse:sp}).extra;
     document.getElementById("o-tax").textContent=f(side.extra);
     document.getElementById("o-week").textContent=f(side.extra/wk);
     document.getElementById("o-pct").textContent=earn>0?G.pct(side.extra/earn,0):"-";

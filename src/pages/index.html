@@ -1,11 +1,11 @@
-<!--{"path":"/","sidebar":false,
+<!--{"path":"/","updated":"2026-12-22","sidebar":false,
 "title":"GigTaxKit: Free Tax Calculators for Freelancers and Gig Workers",
 "description":"Free 2026 tax calculators for US freelancers, 1099 contractors and gig drivers: self-employment tax, quarterly estimated payments, mileage deduction, hourly rate and 1099 vs W-2."}-->
 <div class="hero2">
 <div>
 <h1>Know what you owe before the IRS tells you</h1>
 <p class="lede">Free tax calculators for freelancers, 1099 contractors and gig drivers. Nobody takes tax out of your pay, so these tools show what you'll owe, what to set aside and when to pay, using 2026 federal figures.</p>
-<ul class="trust"><li>2026 IRS figures</li><li>Every step shown</li><li>Runs in your browser, nothing saved</li><li>No sign-up</li></ul>
+<ul class="trust"><li>2026 IRS figures</li><li>Every step shown</li><li>Your numbers stay on your device</li><li>No sign-up</li></ul>
 </div>
 <div class="quick" aria-label="Quick estimate">
 <h2>Quick estimate</h2>
@@ -21,36 +21,17 @@
 </div>
 </div>
 <!--BAND-->
-<div class="note"><strong>Next deadline: January 15, 2027.</strong> This is your fourth estimated tax payment for 2026 income. <a href="{{SITE}}/quarterly-estimated-tax-calculator/">Work out how much to pay</a>.</div>
-<h2>Calculators</h2>
-<div class="cards tools">
-  <a class="card" href="{{SITE}}/self-employment-tax-calculator/"><h3>Self-employment tax</h3><p>Social Security, Medicare and income tax on your 1099 profit, with the QBI deduction, line by line.</p></a>
-  <a class="card" href="{{SITE}}/quarterly-estimated-tax-calculator/"><h3>Quarterly estimated tax</h3><p>The least you can pay each quarter and still avoid the IRS underpayment penalty.</p></a>
-  <a class="card" href="{{SITE}}/driver-tax-calculator/"><h3>Driver tax calculator</h3><p>Uber, Lyft, DoorDash and Instacart: your tax and what to save from each weekly payout.</p></a>
-  <a class="card" href="{{SITE}}/mileage-deduction-calculator/"><h3>Mileage deduction</h3><p>72.5¢ then 76¢ a mile in 2026 vs. actual car costs, and the real tax each mile saves a driver.</p></a>
-  <a class="card" href="{{SITE}}/freelance-hourly-rate-calculator/"><h3>Freelance hourly rate</h3><p>Work back from the take-home pay you want to the rate you need to charge.</p></a>
-  <a class="card" href="{{SITE}}/1099-vs-w2-calculator/"><h3>1099 vs. W-2</h3><p>Compare a contract rate with a salary offer, including benefits, and find the break-even rate.</p></a>
-  <a class="card" href="{{SITE}}/tips-deduction-calculator/"><h3>Tips deduction</h3><p>Deduct up to $25,000 of tips. See what it saves drivers and other tipped workers.</p></a>
-  <a class="card" href="{{SITE}}/llc-vs-s-corp-calculator/"><h3>LLC vs. S corp</h3><p>Does an S corp save you tax after payroll and the extra costs?</p></a>
-  <a class="card" href="{{SITE}}/home-office-deduction-calculator/"><h3>Home office</h3><p>$5 per square foot or the regular method: which saves more.</p></a>
-  <a class="card" href="{{SITE}}/estimated-tax-penalty-calculator/"><h3>Estimated tax penalty</h3><p>What missed quarterly payments cost, and what paying now saves.</p></a>
-  <a class="card" href="{{SITE}}/self-employed-health-insurance-deduction-calculator/"><h3>Health insurance deduction</h3><p>Deduct what you pay for your own health cover. See your limit and the tax it saves.</p></a>
-  <a class="card" href="{{SITE}}/etsy-ebay-seller-tax-calculator/"><h3>Etsy &amp; eBay sellers</h3><p>Profit after fees and shipping, the tax it adds, and the 1099-K rule.</p></a>
-</div>
+<div class="note"><strong>Next deadline: {{NEXT_DUE}}.</strong> This is the {{NEXT_NTH}} estimated tax payment for your {{NEXT_YEAR}} income. <a href="{{SITE}}/quarterly-estimated-tax-calculator/">Work out how much to pay</a>.</div>
+<h2 id="calculators">Calculators</h2>
+{{TOOL_CARDS}}
 <h2>Guides</h2>
-<div class="cards">
-  <a class="card" href="{{SITE}}/guides/how-much-to-save-for-taxes-1099/"><h3>How much to save for taxes</h3><p>Real percentages for 2026, by income level and filing status.</p></a>
-  <a class="card" href="{{SITE}}/guides/quarterly-estimated-tax-due-dates/"><h3>Estimated tax due dates</h3><p>Every 2026 and 2027 deadline, the penalty, and how to pay online.</p></a>
-  <a class="card" href="{{SITE}}/guides/gig-driver-taxes/"><h3>Taxes for drivers</h3><p>Uber, Lyft, DoorDash and Instacart: forms, deductions and a full worked example.</p></a>
-  <a class="card" href="{{SITE}}/guides/1099-tax-write-offs/"><h3>1099 tax write-offs</h3><p>25 deductions for freelancers and gig workers in 2026.</p></a>
-  <a class="card" href="{{SITE}}/guides/2027-tax-brackets/"><h3>2027 tax brackets</h3><p>The official 2027 numbers next to 2026, and what changes for you.</p></a>
-</div>
+{{GUIDE_CARDS}}
 <h2>Why use these calculators</h2>
 <div class="prose">
 <p><strong>They show their work.</strong> Every result comes with the steps behind it: net earnings, the Social Security cap, half-SE-tax deduction, standard deduction, QBI deduction and brackets. You can check each step against your own return.</p>
 <p><strong>They're built for self-employed people.</strong> Most paycheck calculators assume an employer. These start from 1099 income and handle side income on top of a W-2 job correctly.</p>
-<p><strong>They're private.</strong> All the math runs in your browser. Nothing you type is sent to us or saved anywhere. Your inputs stay in the page address, so you can bookmark a result.</p>
-<p><strong>They're current.</strong> Figures are for tax year 2026, from IRS and Social Security Administration publications that each page lists.</p>
+<p><strong>They're private.</strong> All the math runs in your browser. Nothing you type is sent to us. To save or share a result, use the "Copy link" button under it.</p>
+<p><strong>They're current.</strong> Figures are for tax years 2026 and 2027, from IRS and Social Security Administration publications that each page lists.</p>
 </div>
 
 <script src="{{SITE}}/assets/tax.js"></script>
@@ -61,7 +42,7 @@
     var p=G.num("q-profit"),st=G.val("q-status"),r=G.estimate({status:st,profit:p});
     document.getElementById("q-total").textContent=G.fmt(r.total);
     document.getElementById("q-pct").textContent=p>0?G.pct(r.total/p,0):"-";
-    document.getElementById("q-more").href="{{SITE}}/self-employment-tax-calculator/?status="+st+"&income="+Math.round(p);
+    document.getElementById("q-more").href="{{SITE}}/self-employment-tax-calculator/#status="+st+"&income="+Math.round(p);
   }
   ["q-profit","q-status"].forEach(function(id){document.getElementById(id).addEventListener("input",run);});
   run();
