@@ -50,6 +50,7 @@ GUIDES = [
     ("/guides/2027-tax-brackets/", "2027 Tax Brackets and What Changes for the Self-Employed", "Official 2027 brackets and limits next to 2026."),
     ("/guides/new-tax-rules-gig-workers-2026/", "New Tax Rules for Gig Workers in 2026", "Tips and overtime deductions, Schedule 1-A, new 1099 limits and more."),
     ("/guides/january-15-estimated-tax-payment/", "January 15, 2027: Your Last Estimated Tax Payment for 2026", "Who has to pay, how much, when you can skip it and how to pay."),
+    ("/guides/1099-forms-explained/", "1099 Forms Explained: NEC, K and MISC for 2026 Income", "Which forms you get, when they arrive, and what to do if one is wrong or missing."),
     ("/guides/sep-ira-vs-solo-401k/", "SEP IRA vs. Solo 401(k): Limits and Deadlines", "How much you can save for 2026 and 2027, with worked examples."),
 ]
 
