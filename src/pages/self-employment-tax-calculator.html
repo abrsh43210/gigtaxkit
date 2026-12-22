@@ -1,4 +1,4 @@
-<!--{"path":"/self-employment-tax-calculator/","kind":"tool","updated":"2026-12-15",
+<!--{"path":"/self-employment-tax-calculator/","kind":"tool","updated":"2026-12-22",
 "title":"Self-Employment Tax Calculator 2026 and 2027 (1099 + Income Tax)",
 "description":"Free 2026 and 2027 self-employment tax calculator. Enter your 1099 or Schedule C profit to see Social Security, Medicare, federal income tax and the QBI deduction, line by line."}-->
 <h1>Self-Employment Tax Calculator for 2026 and 2027</h1>
@@ -12,11 +12,13 @@
       <select id="status"><option value="single">Single</option><option value="mfj">Married filing jointly</option><option value="hoh">Head of household</option><option value="mfs">Married filing separately</option></select></div>
     <div><label for="income">1099 / business income <span class="hint">Gross, before expenses</span></label><div class="money"><input id="income" inputmode="decimal" value="60000"></div></div>
     <div><label for="expenses">Business expenses <span class="hint">Mileage, phone, supplies, fees...</span></label><div class="money"><input id="expenses" inputmode="decimal" value="0"></div></div>
-    <div><label for="wages">W-2 wages, if any <span class="hint">Your job's box 1 (spouse's too if joint)</span></label><div class="money"><input id="wages" inputmode="decimal" value="0"></div></div>
+    <div><label for="wages">W-2 wages, if any <span class="hint">Your own job's box 1</span></label><div class="money"><input id="wages" inputmode="decimal" value="0"></div></div>
+    {{SPOUSE}}
     <div><label for="withholding">Tax already withheld or paid <span class="hint">W-2 withholding + estimated payments</span></label><div class="money"><input id="withholding" inputmode="decimal" value="0"></div></div>
   </div>
-  <div class="results" aria-live="polite">
-    <div class="big">
+  {{MORE}}
+  <div class="results">
+    <div class="big" aria-live="polite">
       <div class="stat"><b id="o-total">-</b><small>Total federal tax</small></div>
       <div class="stat alt"><b id="o-se">-</b><small>Self-employment tax</small></div>
       <div class="stat alt"><b id="o-it">-</b><small>Federal income tax</small></div>
@@ -34,7 +36,7 @@
 <ol>
   <li><strong>Net profit</strong> is your income minus your business expenses. This is the bottom line of Schedule C.</li>
   <li><strong>Net earnings from self-employment</strong> is 92.35% of that profit. The 7.65% cut stands in for the employer half of payroll tax, which employees never see on their pay.</li>
-  <li><strong>Social Security</strong> is 12.4% of net earnings, but only up to the 2026 wage base of $184,500. Any W-2 wages you earned use up part of that $184,500 first.</li>
+  <li><strong>Social Security</strong> is 12.4% of net earnings, but only up to the 2026 wage base of $184,500. Any W-2 wages you earned yourself use up part of that $184,500 first. A spouse's wages don't.</li>
   <li><strong>Medicare</strong> is 2.9% of all net earnings, with no cap. If your earnings pass $200,000 (single) or $250,000 (joint), an extra 0.9% Additional Medicare Tax applies above that line.</li>
   <li><strong>Half of your SE tax</strong> is subtracted from your income before income tax is figured. You don't have to itemize to get this.</li>
   <li>The <strong>standard deduction</strong> ($16,100 single, $32,200 joint, $24,150 head of household for 2026) and the <strong>qualified business income (QBI) deduction</strong> come off next. QBI is generally 20% of your business profit. It is capped at 20% of your taxable income, and it shrinks once taxable income passes $201,750 (single) or $403,500 (joint).</li>
@@ -65,7 +67,7 @@
 <ul>
   <li><strong>State and local income tax.</strong> Most states add 3% to 7%. Nine states, including Texas, Florida, Nevada, Washington and Tennessee, have no tax on wage and business income.</li>
   <li><strong>Itemized deductions and credits.</strong> The child tax credit, the earned income credit and education credits can lower your bill a lot. The estimate assumes the standard deduction and no credits.</li>
-  <li><strong>Other adjustments.</strong> These include SEP-IRA or solo 401(k) contributions, the <a href="{{SITE}}/self-employed-health-insurance-deduction-calculator/">self-employed health insurance deduction</a> and HSA contributions. Each one lowers income tax, so the estimate is on the high side if you use them.</li>
+  <li><strong>Smaller adjustments.</strong> Open "More deductions" to add tips, retirement contributions, the age 65+ deductions and the <a href="{{SITE}}/self-employed-health-insurance-deduction-calculator/">self-employed health insurance deduction</a>. HSA contributions, student loan interest, and the <a href="{{SITE}}/overtime-deduction-calculator/">overtime</a> and <a href="{{SITE}}/car-loan-interest-deduction/">car loan interest</a> deductions are not included, so the estimate is on the high side if you have them.</li>
   <li><strong>Specified service businesses above the QBI threshold.</strong> Once your taxable income is in the phase-in range, the calculator assumes you pay no W-2 wages to employees. For most solo freelancers that is true, and the QBI deduction shrinks toward zero.</li>
 </ul>
 
@@ -86,7 +88,7 @@
   var G=GTK, f=G.fmt;
   function run(){
     var profit=Math.max(0,G.num("income")-G.num("expenses"));
-    var o={status:G.val("status"),profit:profit,wages:G.num("wages"),withholding:G.num("withholding")};
+    var x=G.extras(), o=Object.assign({status:G.val("status"),profit:profit,wages:G.num("wages"),wagesSpouse:G.spouse(),withholding:G.num("withholding")},x);
     var r=G.estimate(o), side=G.taxOnSideIncome(o);
     document.getElementById("o-total").textContent=f(r.total);
     document.getElementById("o-se").textContent=f(r.seTax+r.addlMed);
@@ -100,9 +102,14 @@
       ["Medicare part of SE tax",r.seMed]];
     if(r.addlMed>0) rows.push(["Additional Medicare Tax (0.9%)",r.addlMed]);
     rows=rows.concat([
-      ["Deduction for half of SE tax",-r.halfSE],
+      ["Deduction for half of SE tax",-r.halfSE]]);
+    if(x.otherDeductions>0) rows.push(["Health insurance and retirement",-x.otherDeductions]);
+    rows=rows.concat([
       ["Adjusted gross income",r.agi],
-      ["Standard deduction",-r.deduction],
+      ["Standard deduction"+(x.over65?", with the extra for 65+":""),-r.deduction]]);
+    if(r.tipsDed>0) rows.push(["Tips deduction",-r.tipsDed]);
+    if(r.seniorDed>0) rows.push(["Senior deduction",-r.seniorDed]);
+    rows=rows.concat([
       ["QBI deduction"+(r.qbiPhase>0?" (reduced: income above threshold)":""),-r.qbi],
       ["Taxable income",r.taxable],
       ["Federal income tax (top bracket "+Math.round(r.marginal*100)+"%)",r.incomeTax],
@@ -113,7 +120,7 @@
       return '<tr'+(x[2]?' class="total"':'')+'><td>'+x[0]+'</td><td class="n">'+f(x[1])+'</td></tr>';}).join("");
     var m=document.getElementById("o-msg");
     if(r.nese===0&&profit>0){m.hidden=false;m.textContent="Your net earnings are under $400, so no self-employment tax is due. Income tax may still apply.";}
-    else if(r.balance>=1000&&r.withholding<r.total){m.hidden=false;m.innerHTML="You may owe $1,000 or more for the year. The IRS expects quarterly payments when that happens. <a href='{{SITE}}/quarterly-estimated-tax-calculator/?status="+o.status+"&profit="+Math.round(profit)+"&wages="+Math.round(o.wages)+"'>Plan your quarterly payments</a>.";}
+    else if(r.balance>=1000&&r.withholding<r.total){m.hidden=false;m.innerHTML="You may owe $1,000 or more for the year. The IRS expects quarterly payments when that happens. <a href='{{SITE}}/quarterly-estimated-tax-calculator/#taxyear="+G.Y.year+"&status="+o.status+"&profit="+Math.round(profit)+"&wages="+Math.round(o.wages)+"&spouse="+Math.round(o.wagesSpouse)+"&xtips="+Math.round(x.tips)+"&xadj="+Math.round(x.otherDeductions)+"&x65="+x.over65+"'>Plan your quarterly payments</a>.";}
     else m.hidden=true;
   }
   G.wire(["status","income","expenses","wages","withholding"],run);

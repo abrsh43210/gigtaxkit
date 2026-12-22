@@ -1,4 +1,4 @@
-<!--{"path":"/senior-deduction-calculator/","kind":"tool","updated":"2026-12-19",
+<!--{"path":"/senior-deduction-calculator/","kind":"tool","updated":"2026-12-22",
 "title":"Senior Deduction Calculator for Gig Workers 65+ (Extra $6,000, 2025-2028)",
 "description":"Free calculator for the new $6,000 federal deduction for people 65 and older. See how much you can deduct after the income limit and how much income tax it saves, with gig or 1099 income included."}-->
 <h1>Senior Deduction Calculator</h1>
@@ -15,8 +15,8 @@
     <div><label for="profit">Gig or 1099 profit <span class="hint">After expenses. Leave 0 if none</span></label><div class="money"><input id="profit" inputmode="decimal" value="14000"></div></div>
     <div><label for="wages">Other taxable income <span class="hint">Pension, IRA withdrawals, W-2 pay, the taxable part of Social Security</span></label><div class="money"><input id="wages" inputmode="decimal" value="30000"></div></div>
   </div>
-  <div class="results" aria-live="polite">
-    <div class="big">
+  <div class="results">
+    <div class="big" aria-live="polite">
       <div class="stat"><b id="s-save">-</b><small>Income tax the deduction saves</small></div>
       <div class="stat alt"><b id="s-ded">-</b><small>Senior deduction you get</small></div>
       <div class="stat alt"><b id="s-cut">-</b><small>Lost to the income limit</small></div>
@@ -69,7 +69,7 @@
 <details><summary>Is this the "no tax on Social Security" law?</summary><p>Not exactly. Social Security is taxed the same way as before. The new $6,000 deduction lowers your taxable income, so many seniors end up owing little or no tax on their benefits, but the benefits themselves are not exempt.</p></details>
 <details><summary>Can I still take it if I work?</summary><p>Yes. There is no work test. Gig income, W-2 pay and self-employment income all count toward the income limit, but having a job doesn't stop you from taking it.</p></details>
 <details><summary>I turn 65 in December. Do I qualify for that year?</summary><p>Yes. You only need to be 65 by December 31 of the tax year.</p></details>
-<details><summary>Does it lower my quarterly estimated payments?</summary><p>It can. The deduction lowers your income tax for the year, so your estimated payments can be smaller. Use our <a href="{{SITE}}/quarterly-estimated-tax-calculator/">quarterly estimated tax calculator</a> to check.</p></details>
+<details><summary>Does it lower my quarterly estimated payments?</summary><p>It can. The deduction lowers your income tax for the year, so your estimated payments can be smaller. Use our <a href="{{SITE}}/quarterly-estimated-tax-calculator/">quarterly estimated tax calculator</a> and set the 65+ box under "More deductions".</p></details>
 <details><summary>Can I take it together with the tips or overtime deduction?</summary><p>Yes, if you qualify for each one. They all go on Schedule 1-A. See our <a href="{{SITE}}/guides/new-tax-rules-gig-workers-2026/">guide to the new 2026 rules</a>.</p></details>
 </div>
 
@@ -84,7 +84,7 @@
     document.getElementById("age2-wrap").hidden=!mfj;
     var n=(a1?1:0)+(a2?1:0), Y=G.Y;
     [].forEach.call(document.querySelectorAll("[data-yr-amt]"),function(e){e.textContent=f(Y.addlStd[e.getAttribute("data-yr-amt")==="u"?"single":"mfj"]);});
-    var o={status:st,profit:G.num("profit"),wages:G.num("wages"),over65:n,seniors:n};
+    var o={status:st,profit:G.num("profit"),otherIncome:G.num("wages"),over65:n,seniors:n};
     var withS=G.estimate(o), noS=G.estimate(Object.assign({},o,{seniors:0}));
     var save=noS.incomeTax-withS.incomeTax, full=st==="mfs"?0:n*Y.senior.amt, cut=Math.max(0,full-withS.seniorDed);
     document.getElementById("s-save").textContent=f(save);

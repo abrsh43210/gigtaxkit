@@ -1,0 +1,43 @@
+/* Checks the tax engine against figures printed on the pages and against rules worked out by hand.
+   Run: node tests/check.js */
+const fs = require("fs"), path = require("path");
+global.window = {}; global.location = { pathname: "/" };
+new Function("window", "location", fs.readFileSync(path.join(__dirname, "../src/assets/tax.js"), "utf8"))(window, location);
+const G = window.GTK; let bad = 0, n = 0;
+function is(name, got, want, tol) { n++; if (Math.abs(got - want) > (tol || 0.5)) { bad++; console.log("FAIL " + name + ": got " + got + ", want " + want); } }
+const e = G.estimate, side = o => G.taxOnSideIncome(o).extra;
+
+// Worked examples on the pages
+is("SE page: Maria SE tax", e({ profit: 60000 }).seTax, 8478);
+is("SE page: Maria total", e({ profit: 60000 }).total, 12037);
+[[20, 3025, 2826], [40, 7427, 6050], [60, 12037, 10363], [80, 16647, 14854], [100, 22365, 19464], [150, 37608, 30990]].forEach(r => {
+  is("Savings guide single " + r[0], e({ profit: r[0] * 1e3 }).total, r[1]);
+  is("Savings guide joint " + r[0], e({ profit: r[0] * 1e3, status: "mfj" }).total, r[2]);
+});
+[[40, 2305], [75, 3049], [120, 3161]].forEach(r => is("Side income at " + r[0], side({ profit: 1e4, wages: r[0] * 1e3 }), r[1]));
+is("Driver guide total", e({ profit: 29250 }).total, 5020);
+is("Driver guide with tips", e({ profit: 29250, tips: 6000 }).total, 4540);
+is("Tips page saving", e({ profit: 31000 }).incomeTax - e({ profit: 31000, tips: 8000 }).incomeTax, 640);
+is("Senior page saving", e({ profit: 14000, otherIncome: 30000, over65: 1 }).incomeTax - e({ profit: 14000, otherIncome: 30000, over65: 1, seniors: 1 }).incomeTax, 720);
+is("Overtime page saving", e({ profit: 12000, wages: 55000 }).incomeTax - e({ profit: 12000, wages: 55000, otPrem: 3000 }).incomeTax, 360);
+is("Health page saving", e({ profit: 60000 }).incomeTax - e({ profit: 60000, otherDeductions: 5400, qbiAdj: 5400 }).incomeTax, 518);
+is("Etsy page Lily", e({ profit: 14700 }).total, 2077);
+is("Etsy page Marcus", side({ profit: 5112, wages: 55000 }), 1178);
+is("2027 guide: tax drop at $60,000", e({ profit: 60000 }).total - e({ profit: 60000, year: 2027 }).total, 56);
+
+// Rules
+is("Own wages use up the Social Security cap", e({ wages: 184500, profit: 50000 }).seSS, 0);
+is("Spouse's wages don't", e({ status: "mfj", wagesSpouse: 184500, profit: 50000 }).seSS, 50000 * .9235 * .124);
+is("Spouse's wages count only on a joint return", e({ wagesSpouse: 90000, profit: 50000 }).agi, e({ profit: 50000 }).agi);
+is("Pension doesn't use up the cap", e({ otherIncome: 200000, profit: 50000 }).seSS, 50000 * .9235 * .124);
+is("Net earnings under $400: no SE tax", e({ profit: 430 }).seTax, 0);
+is("QBI minimum 2026", G.qbiDeduction(1400, 40000, "single", 0, G.YEARS[2026]).ded, 400);
+is("QBI minimum needs $1,000", G.qbiDeduction(900, 40000, "single", 0, G.YEARS[2026]).ded, 180);
+is("QBI minimum 2027", G.qbiDeduction(1400, 40000, "single", 0, G.YEARS[2027]).ded, 415);
+is("QBI minimum can't pass taxable income", G.qbiDeduction(1400, 100, "single", 0, G.YEARS[2026]).ded, 100);
+is("QBI half phased in", G.qbiDeduction(200000, 201750 + 37500, "single", 0, G.YEARS[2026]).ded, 20000);
+is("QBI above the range, wage limit", G.qbiDeduction(200000, 400000, "single", 60000, G.YEARS[2026]).ded, 30000);
+is("Senior deduction at $85,000", e({ otherIncome: 85000, seniors: 1 }).seniorDed, 5400);
+is("Mileage split", G.mileageDed(15000, null, G.YEARS[2026]).ded, 11137.5);
+console.log(bad ? bad + " of " + n + " checks failed" : "All " + n + " checks passed");
+process.exit(bad ? 1 : 0);

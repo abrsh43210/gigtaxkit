@@ -12,7 +12,10 @@
    Phase-out steps follow the 2026 Schedule 1-A: tips and overtime lose $100 per full $1,000 of MAGI over the start
    (rounded down), car loan interest loses $200 per $1,000 or part of $1,000 (rounded up), seniors lose 6% of the excess.
    Additional standard deduction for age 65+: Rev. Proc. 2025-32 (2026) and Rev. Proc. 2026-35 (2027).
-   Long-term care premium limits (section 213(d)(10)): Rev. Proc. 2025-32 sec. 4.27 (2026), Rev. Proc. 2026-35 sec. 3.29 (2027). */
+   Long-term care premium limits (section 213(d)(10)): Rev. Proc. 2025-32 sec. 4.27 (2026), Rev. Proc. 2026-35 sec. 3.29 (2027).
+   QBI (section 199A): the phase-in cut applies to the 20% of QBI first, then the 20%-of-taxable-income cap.
+   Minimum deduction for active QBI (199A(i)): $400 on $1,000+ (2026), $415 on $1,030+ (2027, Rev. Proc. 2026-35).
+   Deducted tips are not QBI (199A(c)(4)(D)). */
 (function (w) {
   "use strict";
   var Y2026 = {
@@ -27,7 +30,7 @@
     ssWageBase: 184500,
     addlMedicare: { single: 200000, hoh: 200000, mfj: 250000, mfs: 125000 },
     qbi: { start: { single: 201750, hoh: 201750, mfs: 201775, mfj: 403500 },
-           range: { single: 75000, hoh: 75000, mfs: 75000, mfj: 150000 } },
+           range: { single: 75000, hoh: 75000, mfs: 75000, mfj: 150000 }, min: 400, minIncome: 1000 },
     /* Two rates in 2026: mileage for Jan-Jun, mileageLate for Jul-Dec. */
     mileage: 0.725, mileageLate: 0.76, mileageFinal: true,
     /* Qualified tips deduction: up to $25,000 per return, cut by $100 per $1,000 of MAGI over the limit.
@@ -59,7 +62,7 @@
     ssWageBase: 192300,
     addlMedicare: { single: 200000, hoh: 200000, mfj: 250000, mfs: 125000 },
     qbi: { start: { single: 208300, hoh: 208300, mfs: 208325, mfj: 416600 },
-           range: { single: 75000, hoh: 75000, mfs: 75000, mfj: 150000 } },
+           range: { single: 75000, hoh: 75000, mfs: 75000, mfj: 150000 }, min: 415, minIncome: 1030 },
     mileage: 0.76, mileageFinal: false,
     tips: { cap: 25000, phaseStart: { single: 150000, hoh: 150000, mfs: 150000, mfj: 300000 } },
     overtime: { cap: { single: 12500, hoh: 12500, mfs: 0, mfj: 25000 }, phaseStart: { single: 150000, hoh: 150000, mfs: 150000, mfj: 300000 } },
@@ -86,7 +89,20 @@
     return r;
   }
 
-  /* opts: {status, profit (Schedule C net), wages (W-2 box 1), withholding, otherDeductions (above the line), itemized,
+  /* Section 199A deduction. qbi = qualified business income, pre = taxable income before this deduction,
+     w2 = W-2 wages the business itself pays (0 for a sole proprietor with no staff). */
+  function qbiDeduction(qbi, pre, status, w2, Y) {
+    Y = Y || cur; qbi = Math.max(0, qbi); pre = Math.max(0, pre);
+    var part = qbi * 0.2, phase = Math.min(1, Math.max(0, pre - Y.qbi.start[status]) / Y.qbi.range[status]);
+    part -= Math.max(0, part - (+w2 || 0) * 0.5) * phase;
+    var ded = Math.min(part, pre * 0.2);
+    if (qbi >= Y.qbi.minIncome) ded = Math.max(ded, Math.min(Y.qbi.min, pre));
+    return { ded: ded, phase: phase };
+  }
+
+  /* opts: {status, profit (Schedule C net), wages (the business owner's own W-2 box 1), withholding,
+           wagesSpouse (spouse's W-2 pay on a joint return: it does not use up the owner's Social Security cap),
+           otherIncome (taxable income that is not wages, such as a pension or interest), otherDeductions (above the line), itemized,
            tips (qualified tips included in profit, for the tips deduction), tipsW2 (qualified tips in W-2 wages),
            otPrem (qualified overtime premium included in W-2 wages, for the overtime deduction),
            over65 (number of people on the return who are 65+, for the older extra standard deduction),
@@ -96,10 +112,11 @@
                    contributions; they also lower qualified business income)} */
   function estimate(o) {
     var Y = YEARS[o.year] || cur, s = o.status || "single";
-    var profit = Math.max(0, +o.profit || 0), wages = Math.max(0, +o.wages || 0);
+    var profit = Math.max(0, +o.profit || 0), own = Math.max(0, +o.wages || 0);
+    var wages = own + (s === "mfj" ? Math.max(0, +o.wagesSpouse || 0) : 0), otherInc = Math.max(0, +o.otherIncome || 0);
     var nese = profit * 0.9235;
     if (nese < 400) nese = 0;
-    var ssRoom = Math.max(0, Y.ssWageBase - wages);
+    var ssRoom = Math.max(0, Y.ssWageBase - own);
     var seSS = Math.min(nese, ssRoom) * 0.124;
     var seMed = nese * 0.029;
     var seTax = seSS + seMed;
@@ -107,7 +124,7 @@
     var addlMed = Math.max(0, nese - addlRoom) * 0.009;
     var halfSE = seTax / 2;
     var adj = Math.max(0, +o.otherDeductions || 0);
-    var agi = Math.max(0, wages + profit - halfSE - adj);
+    var agi = Math.max(0, wages + otherInc + profit - halfSE - adj);
     var ded = Math.max(Y.stdDed[s] + Math.max(0, +o.over65 || 0) * Y.addlStd[s], +o.itemized || 0);
     /* Tips deduction: capped at $25,000 and at the business's net profit, then phased out by MAGI (= AGI here). */
     var tipsDed = 0;
@@ -135,12 +152,8 @@
       carDed = Math.max(0, carDed - Math.ceil(Math.max(0, agi - Y.carLoan.phaseStart[s]) / 1000) * 200);
     }
     var preQbi = Math.max(0, agi - ded - tipsDed - otDed - seniorDed - carDed);
-    /* Deducted tips are left out of QBI (conservative reading of the new rules). */
-    var qbiBase = Math.max(0, profit - halfSE - tipsDed - Math.max(0, +o.qbiAdj || 0));
-    var qbi = Math.min(qbiBase * 0.2, preQbi * 0.2);
-    var phase = 0, st = Y.qbi.start[s], rg = Y.qbi.range[s];
-    if (preQbi > st) phase = Math.min(1, (preQbi - st) / rg);
-    qbi = qbi * (1 - phase);
+    /* Tips that are deducted don't count as QBI (section 199A(c)(4)(D)). */
+    var q = qbiDeduction(profit - halfSE - tipsDed - Math.max(0, +o.qbiAdj || 0), preQbi, s, 0, Y), qbi = q.ded, phase = q.phase;
     var taxable = Math.max(0, preQbi - qbi);
     var incomeTax = bracketTax(taxable, s, Y);
     var total = incomeTax + seTax + addlMed;
@@ -165,12 +178,14 @@
 
   /* Extra federal tax caused by the 1099 profit (vs. same return with zero profit). */
   function taxOnSideIncome(o) {
-    var withP = estimate(o), noP = estimate(Object.assign({}, o, { profit: 0 }));
+    var withP = estimate(o), noP = estimate(Object.assign({}, o, { profit: 0, qbiAdj: 0,
+      otherDeductions: Math.max(0, (+o.otherDeductions || 0) - (+o.qbiAdj || 0)) }));
     return { extra: withP.total - noP.total, withP: withP, noP: noP };
   }
 
   function fmt(n, dp) {
     if (!isFinite(n)) return "-";
+    n = +n.toFixed(dp || 0);
     var neg = n < 0; n = Math.abs(n);
     var s = n.toLocaleString("en-US", { minimumFractionDigits: dp || 0, maximumFractionDigits: dp || 0 });
     return (neg ? "-$" : "$") + s;
@@ -183,18 +198,27 @@
   }
   function val(id) { var el = document.getElementById(id); return el ? el.value : ""; }
 
-  /* Keep inputs in the URL so results can be bookmarked and shared. */
-  function syncUrl(ids) {
+  /* Inputs never stay in the page address, because analytics records page addresses. They are kept in this browser
+     tab (sessionStorage) so a reload doesn't lose them, and "Copy link" puts them after a #, which browsers
+     don't send to the server. Older links with ?name=value still work. */
+  var keep = "gtk:" + location.pathname, wired = [];
+  function inputs(ids) {
     var p = new URLSearchParams();
     ids.forEach(function (id) { var el = document.getElementById(id); if (!el) return;
       var v = el.type === "checkbox" ? (el.checked ? "1" : "0") : el.value; if (v !== "") p.set(id, v); });
-    try { history.replaceState(null, "", location.pathname + (p.toString() ? "?" + p : "")); } catch (e) {}
+    return p.toString();
   }
-  function loadUrl(ids) {
-    var p = new URLSearchParams(location.search), any = false;
+  function shareLink() { return location.origin + location.pathname + "#" + inputs(wired); }
+  function saveInputs(ids) { try { sessionStorage.setItem(keep, inputs(ids)); } catch (e) {} }
+  function loadInputs(ids) {
+    var hash = location.hash.indexOf("=") > 0 ? location.hash.slice(1) : "", raw = hash || location.search.slice(1), known;
+    var p = new URLSearchParams(raw);
+    known = ids.some(function (id) { return p.has(id); });
+    if (known) { try { history.replaceState(null, "", location.pathname); } catch (e) {} }
+    else { try { raw = sessionStorage.getItem(keep) || ""; } catch (e) { raw = ""; } p = new URLSearchParams(raw); }
     ids.forEach(function (id) { var el = document.getElementById(id); if (!el || !p.has(id)) return;
-      any = true; if (el.type === "checkbox") el.checked = p.get(id) === "1"; else el.value = p.get(id); });
-    return any;
+      if (el.type === "checkbox") el.checked = p.get(id) === "1"; else el.value = p.get(id); });
+    if (known) saveInputs(ids);
   }
   function toolbar() {
     var r = document.querySelector(".tool .results"); if (!r || r.querySelector(".toolbar")) return;
@@ -204,7 +228,7 @@
       var a = e.target.getAttribute("data-a"); if (!a) return;
       if (a === "print") { try { window.print(); } catch (x) {} return; }
       var done = function () { e.target.textContent = "Link copied"; setTimeout(function () { e.target.textContent = "Copy link to these results"; }, 2000); };
-      if (navigator.clipboard) navigator.clipboard.writeText(location.href).then(done, function () {}); });
+      if (navigator.clipboard) navigator.clipboard.writeText(shareLink()).then(done, function () {}); });
     r.appendChild(t);
   }
   /* Phone: a small bar pinned to the bottom of the screen shows the main result while the inputs are being filled in.
@@ -235,20 +259,34 @@
     if (ids.indexOf("taxyear") < 0) ids.unshift("taxyear");
     return ys;
   }
+  /* Spouse's W-2 pay: the field build.py adds for {{SPOUSE}}. Counts only on a joint return. */
+  function spouse() { return val("status") === "mfj" ? num("spouse") : 0; }
+  /* The optional "More deductions" fields build.py adds for {{MORE}}. Returns estimate() inputs. */
+  function extras() {
+    var adj = Math.max(0, num("xadj")), n = Math.min(val("status") === "mfj" ? 2 : 1, num("x65"));
+    return { tips: num("xtips"), otherDeductions: adj, qbiAdj: adj, over65: n, seniors: n };
+  }
   function wire(ids, run) {
+    ["spouse", "xtips", "xadj", "x65"].forEach(function (id) { if (document.getElementById(id) && ids.indexOf(id) < 0) ids.push(id); });
+    wired = ids;
     toolbar();
     resultBar();
     var ys = yearSwitch(ids);
-    loadUrl(ids);
+    loadInputs(ids);
+    /* A shared link pasted into a tab that already shows this page only changes the part after the #. */
+    w.addEventListener("hashchange", function () { if (location.hash.indexOf("=") > 0) location.reload(); });
+    var more = document.querySelector("details.more-ded"), sw = document.getElementById("spouse-wrap");
+    if (more && (num("xtips") || num("xadj") || num("x65"))) more.open = true;
     var go = function () {
+      if (sw) sw.hidden = val("status") !== "mfj";
       if (ys) { setYear(ys.value); [].forEach.call(document.querySelectorAll("[data-yr]"), function (e) {
         e.textContent = String(cur.year + (+e.getAttribute("data-yr") || 0)); }); }
       run(); updateBar();
     };
-    ids.forEach(function (id) { var el = document.getElementById(id); if (el) el.addEventListener("input", function () { go(); syncUrl(ids); }); });
+    ids.forEach(function (id) { var el = document.getElementById(id); if (el) el.addEventListener("input", function () { go(); saveInputs(ids); }); });
     go();
   }
 
-  w.GTK = { Y: Y2026, YEARS: YEARS, setYear: setYear, estimate: estimate, mileageDed: mileageDed, taxOnSideIncome: taxOnSideIncome, bracketTax: bracketTax,
+  w.GTK = { spouse: spouse, extras: extras, qbiDeduction: qbiDeduction, Y: Y2026, YEARS: YEARS, setYear: setYear, estimate: estimate, mileageDed: mileageDed, taxOnSideIncome: taxOnSideIncome, bracketTax: bracketTax,
             marginalRate: marginalRate, fmt: fmt, pct: pct, num: num, val: val, wire: wire };
 })(window);

@@ -1,4 +1,4 @@
-<!--{"path":"/etsy-ebay-seller-tax-calculator/","kind":"tool","updated":"2026-12-21",
+<!--{"path":"/etsy-ebay-seller-tax-calculator/","kind":"tool","updated":"2026-12-22",
 "title":"Etsy and eBay Seller Tax Calculator (2026): Fees, 1099-K and What to Save",
 "description":"Free tax calculator for Etsy and eBay sellers. Take out platform fees, the cost of what you sold and shipping, then see your profit, self-employment tax, federal income tax, and whether you will get a 1099-K for 2026."}-->
 <h1>Etsy and eBay Seller Tax Calculator</h1>
@@ -19,10 +19,11 @@
     <div><label for="cogs">Cost of the items you sold <span class="hint">Materials, or what you paid for items you resold. Only for items sold this year</span></label><div class="money"><input id="cogs" inputmode="decimal" value="6000"></div></div>
     <div><label for="ship">Shipping labels you paid for</label><div class="money"><input id="ship" inputmode="decimal" value="4500"></div></div>
     <div><label for="exp">Other business costs <span class="hint">Packaging, supplies, photo gear, software, mileage to the post office</span></label><div class="money"><input id="exp" inputmode="decimal" value="1500"></div></div>
-    <div><label for="other">Other income <span class="hint">A W-2 job, a spouse's pay if filing jointly</span></label><div class="money"><input id="other" inputmode="decimal" value="0"></div></div>
+    <div><label for="other">Your W-2 job wages <span class="hint">0 if none</span></label><div class="money"><input id="other" inputmode="decimal" value="0"></div></div>
+    {{SPOUSE}}
   </div>
-  <div class="results" aria-live="polite">
-    <div class="big">
+  <div class="results">
+    <div class="big" aria-live="polite">
       <div class="stat"><b id="o-tax">-</b><small>Federal tax your shop adds</small></div>
       <div class="stat alt"><b id="o-profit">-</b><small>Shop profit (Schedule C)</small></div>
       <div class="stat alt"><b id="o-save">-</b><small>Set aside from each $100 of sales</small></div>
@@ -76,7 +77,7 @@
 <details><summary>Is the amount on my 1099-K what I pay tax on?</summary><p>No. Box 1a is gross sales, before fees, refunds and shipping costs. You report the gross on Schedule C, then subtract your fees, cost of goods sold and other expenses. Tax is on what is left.</p></details>
 <details><summary>Does Etsy or eBay take out taxes for me?</summary><p>They collect sales tax from buyers and send it to the states for you, but they don't withhold income tax or self-employment tax. You pay those yourself, through quarterly estimated payments or more withholding at a job. Our <a href="{{SITE}}/guides/how-much-to-save-for-taxes-1099/">guide to how much to save</a> has percentages by income.</p></details>
 <details><summary>Do I include sales tax in my income?</summary><p>Not when the platform collected it and paid it to the state as a marketplace facilitator, which Etsy and eBay do in every state with a sales tax. Leave it out of gross sales, or subtract it if your 1099-K includes it.</p></details>
-<details><summary>When do I need to pay quarterly estimated tax?</summary><p>Generally when you expect to owe $1,000 or more for the year after withholding. The next deadline for 2026 income is January 15, 2027. See all <a href="{{SITE}}/guides/quarterly-estimated-tax-due-dates/">2026 and 2027 due dates</a>.</p></details>
+<details><summary>When do I need to pay quarterly estimated tax?</summary><p>Generally when you expect to owe $1,000 or more for the year after withholding. The next deadline is {{NEXT_DUE}}. See all <a href="{{SITE}}/guides/quarterly-estimated-tax-due-dates/">2026 and 2027 due dates</a>.</p></details>
 <details><summary>Can I deduct inventory I bought but haven't sold yet?</summary><p>Not yet, under the usual rules. Its cost counts when the item sells. Small sellers can sometimes treat inventory as supplies instead, which can change the timing, so ask a tax pro if you buy a lot of stock in December.</p></details>
 </div>
 
@@ -100,7 +101,7 @@
     var est=feeEst(p,sales,orders), fees=actual>0?actual:est.total;
     var cogs=Math.max(0,G.num("cogs")), ship=Math.max(0,G.num("ship")), exp=Math.max(0,G.num("exp")), other=Math.max(0,G.num("other"));
     var profit=sales-fees-cogs-ship-exp;
-    var r=G.taxOnSideIncome({status:st,profit:Math.max(0,profit),wages:other}), e=r.withP;
+    var r=G.taxOnSideIncome({status:st,profit:Math.max(0,profit),wages:other,wagesSpouse:G.spouse()}), e=r.withP;
     var extra=r.extra, incAdd=extra-e.seTax-e.addlMed;
     document.getElementById("o-tax").textContent=f(extra);
     document.getElementById("o-profit").textContent=f(profit);
@@ -124,7 +125,7 @@
     if(profit<=0) m="Your shop shows a loss of "+f(-profit)+", so it adds no tax. A business loss can lower tax on other income, but repeated losses can make the IRS treat the shop as a hobby.";
     else if(e.seTax===0) m="Your profit is under $400, so there is no self-employment tax. Any income tax depends on your other income.";
     else if(incAdd<1) m="Your income is under the standard deduction, so the shop adds no income tax, only self-employment tax.";
-    else m="Your shop pushes your income tax up at a "+G.pct(G.estimate({status:st,profit:profit,wages:other}).marginal,0)+" bracket, plus self-employment tax. If you expect to owe $1,000 or more, pay quarterly or raise your job withholding.";
+    else m="Your shop pushes your income tax up at a "+G.pct(G.estimate({status:st,profit:profit,wages:other,wagesSpouse:G.spouse()}).marginal,0)+" bracket, plus self-employment tax. If you expect to owe $1,000 or more, pay quarterly or raise your job withholding.";
     document.getElementById("o-msg").textContent=m;
   }
   G.wire(["platform","status","sales","orders","rate","feesActual","cogs","ship","exp","other"],run);
