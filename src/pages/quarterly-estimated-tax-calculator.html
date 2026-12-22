@@ -1,8 +1,8 @@
-<!--{"path":"/quarterly-estimated-tax-calculator/","kind":"tool","updated":"2026-12-15",
+<!--{"path":"/quarterly-estimated-tax-calculator/","kind":"tool","updated":"2026-12-22",
 "title":"Quarterly Estimated Tax Calculator for 1099 Workers (2026 and 2027)",
 "description":"Work out your quarterly estimated tax payments with the IRS safe-harbor rules. Shows what to pay by each deadline, from the January 15, 2027 payment through all four 2027 dates."}-->
 <h1>Quarterly Estimated Tax Calculator</h1>
-<p class="lede">If no employer withholds tax from your pay, the IRS expects you to pay during the year. This tool works out the smallest amount that keeps you clear of the underpayment penalty, and splits it across the deadlines you still have.</p>
+<p class="lede">If no employer withholds tax from your pay, the IRS expects you to pay during the year. This tool works out the smallest amount that keeps you clear of the underpayment penalty, and what to send by each deadline you still have.</p>
 {{UPDATED}}
 
 <section class="tool" aria-label="Calculator">
@@ -11,14 +11,16 @@
     <div><label for="status">Filing status</label>
       <select id="status"><option value="single">Single</option><option value="mfj">Married filing jointly</option><option value="hoh">Head of household</option><option value="mfs">Married filing separately</option></select></div>
     <div><label for="profit">Expected <span data-yr>2026</span> business profit <span class="hint">1099 income minus expenses</span></label><div class="money"><input id="profit" inputmode="decimal" value="50000"></div></div>
-    <div><label for="wages">W-2 wages in <span data-yr>2026</span> <span class="hint">0 if none</span></label><div class="money"><input id="wages" inputmode="decimal" value="0"></div></div>
+    <div><label for="wages">Your W-2 wages in <span data-yr>2026</span> <span class="hint">0 if none</span></label><div class="money"><input id="wages" inputmode="decimal" value="0"></div></div>
+    {{SPOUSE}}
     <div><label for="withheld">Tax withheld from W-2 pay in <span data-yr>2026</span></label><div class="money"><input id="withheld" inputmode="decimal" value="0"></div></div>
     <div><label for="prior">Your total tax for <span data-yr="-1">2025</span> <span class="hint">Form 1040 line 24. Leave blank if unknown</span></label><div class="money"><input id="prior" inputmode="decimal" value=""></div></div>
     <div><label for="paid">Estimated payments already made for <span data-yr>2026</span></label><div class="money"><input id="paid" inputmode="decimal" value="0"></div></div>
     <div><label class="check"><input type="checkbox" id="highagi"> My <span data-yr="-1">2025</span> AGI was over $150,000 <span class="hint">($75,000 if married filing separately)</span></label></div>
   </div>
-  <div class="results" aria-live="polite">
-    <div class="big">
+  {{MORE}}
+  <div class="results">
+    <div class="big" aria-live="polite">
       <div class="stat"><b id="o-next">-</b><small id="o-next-l">Next payment</small></div>
       <div class="stat alt"><b id="o-req">-</b><small>Safe-harbor total for the year</small></div>
       <div class="stat alt"><b id="o-tax">-</b><small>Projected <span data-yr>2026</span> tax</small></div>
@@ -54,21 +56,21 @@
 <ul>
   <li><strong>IRS Direct Pay</strong> takes money straight from a US bank account. It is free and needs no sign-up. Choose "Estimated Tax" and form "1040-ES".</li>
   <li><strong>IRS Online Account</strong> lets you pay and also see every payment you've made, which helps at filing time.</li>
-  <li><strong>EFTPS</strong> is free but needs enrollment by mail first.</li>
   <li><strong>Debit or credit card</strong> goes through an IRS-approved processor, which charges a fee.</li>
-  <li><strong>Check by mail</strong> with a 1040-ES voucher still works.</li>
+  <li><strong>Check by mail</strong> with a 1040-ES voucher is still accepted for now, but the IRS is moving to electronic payments.</li>
 </ul>
+<p>EFTPS, which many guides still list, stopped taking payments from individuals in November 2026. If you used it, switch to your IRS Online Account or Direct Pay.</p>
 
 <h2>Frequently asked questions</h2>
 <div class="faq">
-<details><summary>What if I already missed a quarterly payment?</summary><p>Pay as soon as you can. The penalty works like interest. It is figured separately for each quarter and runs from the due date until you pay. Paying late is much cheaper than not paying, and the calculator spreads any shortfall over the deadlines you still have.</p></details>
+<details><summary>What if I already missed a quarterly payment?</summary><p>Pay as soon as you can. The penalty works like interest. It is figured separately for each quarter and runs from the due date until you pay. Paying late is much cheaper than not paying, so the calculator adds anything you are behind on to your next payment.</p></details>
 <details><summary>Can I skip the January payment?</summary><p>Yes, if you file your full return and pay everything you owe by January 31. In 2027 that date falls on a Sunday, so it becomes February 1, 2027. Most people simply make the January 15 payment.</p></details>
 <details><summary>Do I have to pay equal amounts each quarter?</summary><p>No. The IRS assumes even payments, but if your income came mostly late in the year, you can use the annualized income method on Form 2210 Schedule AI. That can lower or remove a penalty for the early quarters.</p></details>
 <details><summary>I have a W-2 job too. Can I just raise my withholding?</summary><p>Yes, and it is often the easiest fix. Withholding is treated as paid evenly through the year no matter when it happened. Raising your W-4 withholding in the last months of the year can even cover earlier quarters. Enter your expected total withholding above.</p></details>
 <details><summary>Does this include state estimated taxes?</summary><p>No. Most states with an income tax have their own quarterly payments, usually on similar dates. Check your state's revenue department.</p></details>
 </div>
 
-<p class="sources">Sources: <a href="https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts" rel="nofollow">IRS 2027 inflation adjustments (Rev. Proc. 2026-35)</a>; <a href="https://www.irs.gov/faqs/estimated-tax" rel="nofollow">IRS, Estimated tax FAQs</a>; <a href="https://www.irs.gov/forms-pubs/about-form-1040-es" rel="nofollow">Form 1040-ES</a>; <a href="https://www.irs.gov/publications/p505" rel="nofollow">Publication 505</a>; <a href="https://www.irs.gov/forms-pubs/about-form-2210" rel="nofollow">Form 2210</a>. This is an estimate for planning, not tax advice.</p>
+<p class="sources">Sources: <a href="https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts" rel="nofollow">IRS 2027 inflation adjustments (Rev. Proc. 2026-35)</a>; <a href="https://www.irs.gov/faqs/estimated-tax" rel="nofollow">IRS, Estimated tax FAQs</a>; <a href="https://www.irs.gov/forms-pubs/about-form-1040-es" rel="nofollow">Form 1040-ES</a>; <a href="https://www.irs.gov/publications/p505" rel="nofollow">Publication 505</a>; <a href="https://www.irs.gov/forms-pubs/about-form-2210" rel="nofollow">Form 2210</a>; <a href="https://www.irs.gov/payments/eftps-the-electronic-federal-tax-payment-system" rel="nofollow">IRS, EFTPS changes for individuals</a>. This is an estimate for planning, not tax advice.</p>
 
 <script src="{{SITE}}/assets/tax.js"></script>
 <script>
@@ -78,29 +80,36 @@
     2027:[["2027-04-15","April 15, 2027","Jan 1 to Mar 31"],["2027-06-15","June 15, 2027","Apr 1 to May 31"],["2027-09-15","September 15, 2027","Jun 1 to Aug 31"],["2028-01-18","January 18, 2028","Sep 1 to Dec 31"]]};
   function run(){
     var st=G.val("status"),yr=G.Y.year,DUE=DUES[yr];
-    var r=G.estimate({status:st,profit:G.num("profit"),wages:G.num("wages")});
+    var r=G.estimate(Object.assign({status:st,profit:G.num("profit"),wages:G.num("wages"),wagesSpouse:G.spouse()},G.extras()));
     var priorRaw=document.getElementById("prior").value.trim();
     var prior=G.num("prior"), hi=document.getElementById("highagi").checked;
     var req=0.9*r.total, basis="90% of your projected "+yr+" tax";
     if(priorRaw!==""){var p=prior*(hi?1.1:1); if(p<req){req=p;basis=(hi?"110%":"100%")+" of your "+(yr-1)+" tax";}}
     var withheld=G.num("withheld"), paid=G.num("paid");
-    var need=Math.max(0,req-withheld-paid);
+    /* Under $1,000 due after withholding: no penalty, so nothing has to be paid early. */
+    var small=r.total-withheld<1000, need=small?0:Math.max(0,req-withheld-paid);
     var today=new Date(); today.setHours(0,0,0,0);
     var left=DUE.filter(function(d){return new Date(d[0]+"T23:59:59")>=today;});
-    var per=left.length?need/left.length:0;
+    /* The IRS expects a quarter of the target by each date (withholding counts evenly), so the next payment
+       catches up on earlier dates and the later ones are equal. */
+    var first=DUE.length-left.length, sent=paid, behind=0;
+    var pay=DUE.map(function(d,i){
+      if(i<first||small) return 0;
+      var p=Math.max(0,(req-withheld)*(i+1)/4-sent); sent+=p; return p;});
+    if(left.length&&first>0&&!small) behind=Math.min(pay[first],Math.max(0,(req-withheld)*first/4-paid));
     document.getElementById("o-tax").textContent=f(r.total);
     document.getElementById("o-req").textContent=f(req);
-    document.getElementById("o-sched").innerHTML=DUE.map(function(d){
+    document.getElementById("o-sched").innerHTML=DUE.map(function(d,i){
       var open=left.indexOf(d)>=0;
-      return "<tr><td>"+d[1]+"</td><td>"+d[2]+"</td><td class='n'>"+(open?f(per):"<span class='hint'>Date passed</span>")+"</td></tr>";}).join("");
+      return "<tr><td>"+d[1]+"</td><td>"+d[2]+"</td><td class='n'>"+(open?f(pay[i]):"<span class='hint'>Date passed</span>")+"</td></tr>";}).join("");
     var nx=document.getElementById("o-next"), nl=document.getElementById("o-next-l"), m=document.getElementById("o-msg");
-    if(left.length){nx.textContent=f(per);nl.textContent="Pay by "+left[0][1];}
+    if(left.length){nx.textContent=f(pay[first]);nl.textContent="Pay by "+left[0][1];}
     else{nx.textContent=f(need);nl.textContent="Still unpaid (all "+yr+" dates passed)";}
     var msg="Safe-harbor target: "+basis+". ";
     if(need===0) msg+="Your withholding and payments already cover it, so no more estimated payments are needed to avoid a penalty.";
-    else msg+="Withholding of "+f(withheld)+" and payments of "+f(paid)+" leave "+f(need)+" to pay. ";
-    if(r.total-withheld-paid-need>0&&need>0) msg+="Paying this avoids the penalty, but you will still owe about "+f(r.total-withheld-paid-need)+" more when you file. Set it aside now.";
-    if(r.total-withheld<1000) msg="Your projected balance after withholding is under $1,000, so the IRS will not charge an underpayment penalty even if you make no estimated payments.";
+    else msg+="Withholding of "+f(withheld)+" and payments of "+f(paid)+" leave "+f(need)+" to pay. "+(behind>=1?"The next payment includes "+f(behind)+" to catch up on dates that have passed, which stops the penalty from growing. ":"");
+    if(r.total-withheld-paid-need>0&&need>0) msg+=(behind>=1?"After this you will":"Paying this avoids the penalty, but you will")+" still owe about "+f(r.total-withheld-paid-need)+" more when you file. Set it aside now.";
+    if(small) msg="Your projected balance after withholding is under $1,000, so the IRS will not charge an underpayment penalty even if you make no estimated payments."+(r.total-withheld-paid>=1?" You will still owe about "+f(r.total-withheld-paid)+" when you file.":"");
     m.textContent=msg;
   }
   G.wire(["status","profit","wages","withheld","prior","paid","highagi"],run);

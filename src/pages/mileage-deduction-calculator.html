@@ -1,4 +1,4 @@
-<!--{"path":"/mileage-deduction-calculator/","kind":"tool","updated":"2026-12-19",
+<!--{"path":"/mileage-deduction-calculator/","kind":"tool","updated":"2026-12-22",
 "title":"Mileage Deduction Calculator 2026 (72.5¢ and 76¢ per Mile)",
 "description":"Calculate your 2026 business mileage deduction at 72.5 cents a mile for January to June and 76 cents from July, compare it with actual car expenses, and see how much federal tax it really saves a 1099 driver."}-->
 <h1>Mileage Deduction Calculator</h1>
@@ -7,21 +7,23 @@
 
 <section class="tool" aria-label="Calculator">
   <div class="fields">
-    <div><label for="year">Tax year</label><select id="year"><option value="2026">2026 (72.5¢, then 76¢ from July 1)</option><option value="2025">2025 (70¢ per mile)</option></select></div>
+    <div><label for="year">Tax year</label><select id="year"><option value="2026">2026 (72.5¢, then 76¢ from July 1)</option><option value="2027">2027 (plan ahead, 76¢ until the IRS sets the rate)</option><option value="2025">2025 (70¢ per mile)</option></select></div>
     <div><label for="miles">Business miles driven</label><input id="miles" inputmode="decimal" value="15000"></div>
     <div id="late-wrap"><label for="late">Of those, miles driven July 1 or later <span class="hint">These get 76¢. Leave blank to split 50/50</span></label><input id="late" inputmode="decimal" value="" placeholder="Half"></div>
     <div><label for="extra">Parking and tolls for business <span class="hint">Deductible on top of mileage</span></label><div class="money"><input id="extra" inputmode="decimal" value="0"></div></div>
     <div><label for="status">Filing status</label>
       <select id="status"><option value="single">Single</option><option value="mfj">Married filing jointly</option><option value="hoh">Head of household</option><option value="mfs">Married filing separately</option></select></div>
     <div><label for="profit">Profit before car costs <span class="hint">Your 1099 earnings minus other expenses</span></label><div class="money"><input id="profit" inputmode="decimal" value="40000"></div></div>
+    <div><label for="wages">Your W-2 job wages <span class="hint">0 if you only drive</span></label><div class="money"><input id="wages" inputmode="decimal" value="0"></div></div>
+    {{SPOUSE}}
   </div>
   <h3>Optional: compare with actual expenses</h3>
   <div class="fields">
     <div><label for="total">Total miles on the car this year <span class="hint">Business + personal</span></label><input id="total" inputmode="decimal" value=""></div>
     <div><label for="costs">Total yearly car costs <span class="hint">Gas, insurance, repairs, tires, registration, lease or depreciation</span></label><div class="money"><input id="costs" inputmode="decimal" value=""></div></div>
   </div>
-  <div class="results" aria-live="polite">
-    <div class="big">
+  <div class="results">
+    <div class="big" aria-live="polite">
       <div class="stat"><b id="o-ded">-</b><small>Standard mileage deduction</small></div>
       <div class="stat"><b id="o-save">-</b><small>Federal tax it saves you</small></div>
       <div class="stat alt"><b id="o-act">-</b><small>Actual-expense deduction</small></div>
@@ -51,7 +53,7 @@
 <h2>Frequently asked questions</h2>
 <div class="faq">
 <details><summary>What is the IRS mileage rate for 2026?</summary><p>72.5 cents per business mile for January 1 to June 30, 2026, and 76 cents per mile for July 1 to December 31, 2026. The IRS announced the second rate in 2026 because fuel costs rose. Use the rate for the date you drove. The charity rate stays at 14 cents, which is set by law.</p></details>
-<details><summary>What will the 2027 mileage rate be?</summary><p>The IRS has not announced it yet. It usually does in December. We will update this calculator the day it comes out.</p></details>
+<details><summary>What will the 2027 mileage rate be?</summary><p>The IRS has not announced it yet. It usually does in December. Until then, choose 2027 above to plan with the latest rate, 76 cents.</p></details>
 <details><summary>Can W-2 employees deduct mileage?</summary><p>Generally no. Unreimbursed employee expenses are not deductible on federal returns. This deduction is for self-employed people who report on Schedule C.</p></details>
 <details><summary>Can I deduct mileage and gas?</summary><p>Not both. The standard rate already includes gas. Pick one method for each car each year.</p></details>
 <details><summary>Do I need receipts if I use the standard rate?</summary><p>You don't need gas receipts, but you do need a record of your business miles. Keep receipts for parking and tolls.</p></details>
@@ -64,30 +66,33 @@
 (function(){
   var G=GTK,f=G.fmt;
   function run(){
-    var y=G.val("year")==="2025"?"2025":"2026", miles=G.num("miles"), extra=G.num("extra");
+    var y=G.val("year"), Y=G.setYear(y==="2027"?2027:2026), miles=G.num("miles"), extra=G.num("extra");
     var lateRaw=G.val("late").replace(/[$,\s]/g,""), md;
     if(y==="2025") md={ded:miles*0.70,split:false};
-    else md=G.mileageDed(miles,lateRaw===""?null:parseFloat(lateRaw),G.YEARS[2026]);
+    else md=G.mileageDed(miles,lateRaw===""?null:parseFloat(lateRaw),Y);
     document.getElementById("late-wrap").hidden=!md.split;
-    var rate=miles>0?md.ded/miles:(y==="2025"?0.70:0.725);
-    var std=md.ded+extra, st=G.val("status"), profit=G.num("profit");
+    var rate=miles>0?md.ded/miles:(y==="2025"?0.70:Y.mileage);
+    var std=md.ded+extra, st=G.val("status"), profit=G.num("profit"), w=G.num("wages"), sp=G.spouse();
+    var tax=function(p){return G.estimate({status:st,profit:Math.max(0,p),wages:w,wagesSpouse:sp}).total;};
     var total=G.num("total"), costs=G.num("costs");
     var share=total>0?Math.min(1,miles/total):0, act=costs*share+extra;
     var best=Math.max(std,act);
-    var base=G.estimate({status:st,profit:profit}).total;
-    var saveStd=base-G.estimate({status:st,profit:Math.max(0,profit-std)}).total;
+    var base=tax(profit);
+    var saveStd=base-tax(profit-std);
     document.getElementById("o-ded").textContent=f(std);
     document.getElementById("o-save").textContent=f(saveStd);
-    document.getElementById("o-act").textContent=(total>0&&costs>0)?f(act):"Add costs below";
+    document.getElementById("o-act").textContent=(total>0&&costs>0)?f(act):"Add costs above";
     var m=(md.split?"That's "+Math.round(md.early).toLocaleString("en-US")+" miles at $0.725 and "+Math.round(md.late).toLocaleString("en-US")+" miles at $0.76"+(md.guessed?" (half and half, since you left the July field blank)":"")+". ":"")+"Each business mile is worth "+f(rate,3)+" as a deduction and saves you about "+f(miles>0?saveStd/(miles+extra/rate):0,3)+" in federal tax.";
+    if(y==="2027") m+=" The IRS has not set the 2027 rate yet, so this uses the latest one, 76 cents.";
+    if(y==="2025") m+=" The tax saved is figured with 2026 brackets, so it is close but not exact for 2025.";
     if(total>0&&costs>0){
-      var saveAct=base-G.estimate({status:st,profit:Math.max(0,profit-act)}).total;
+      var saveAct=base-tax(profit-act);
       m+=" Business use is "+G.pct(share,0)+" of your driving. ";
       m+=act>std?"Actual expenses give you "+f(act-std)+" more in deductions (about "+f(saveAct-saveStd)+" less tax), but you need receipts for every cost."
                :"The standard rate is better by "+f(std-act)+" and needs far less paperwork.";
     }
     document.getElementById("o-msg").textContent=m;
   }
-  G.wire(["year","miles","late","extra","status","profit","total","costs"],run);
+  G.wire(["year","miles","late","extra","status","profit","wages","total","costs"],run);
 })();
 </script>

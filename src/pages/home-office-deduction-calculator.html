@@ -1,4 +1,4 @@
-<!--{"path":"/home-office-deduction-calculator/","kind":"tool","updated":"2026-12-15",
+<!--{"path":"/home-office-deduction-calculator/","kind":"tool","updated":"2026-12-22",
 "title":"Home Office Deduction Calculator (Simplified vs. Regular, 2026)",
 "description":"Free home office deduction calculator for freelancers and 1099 workers. Compare the simplified $5 per square foot method with the regular method and see how much tax each one saves."}-->
 <h1>Home Office Deduction Calculator</h1>
@@ -17,9 +17,11 @@
     <div><label for="status">Filing status</label>
       <select id="status"><option value="single">Single</option><option value="mfj">Married filing jointly</option><option value="hoh">Head of household</option><option value="mfs">Married filing separately</option></select></div>
     <div><label for="profit">Business profit before home office <span class="hint">1099 income minus other expenses</span></label><div class="money"><input id="profit" inputmode="decimal" value="60000"></div></div>
+    <div><label for="wages">Your W-2 job wages <span class="hint">0 if none</span></label><div class="money"><input id="wages" inputmode="decimal" value="0"></div></div>
+    {{SPOUSE}}
   </div>
-  <div class="results" aria-live="polite">
-    <div class="big">
+  <div class="results">
+    <div class="big" aria-live="polite">
       <div class="stat"><b id="o-best">-</b><small>Tax saved with the better method</small></div>
       <div class="stat alt"><b id="o-simple">-</b><small>Simplified method deduction</small></div>
       <div class="stat alt"><b id="o-reg">-</b><small>Regular method deduction</small></div>
@@ -71,8 +73,8 @@
     var simple=Math.min(profit,Math.min(300,off)*5);
     var dep=G.num("bldg")*share/39;
     var regRaw=share*(G.num("rent")+G.num("utils")+G.num("ins"))+dep, reg=Math.min(profit,regRaw);
-    var base=G.estimate({status:st,profit:profit}).total;
-    var sS=base-G.estimate({status:st,profit:profit-simple}).total, sR=base-G.estimate({status:st,profit:profit-reg}).total;
+    var tax=function(p){return G.estimate({status:st,profit:p,wages:G.num("wages"),wagesSpouse:G.spouse()}).total;}, base=tax(profit);
+    var sS=base-tax(profit-simple), sR=base-tax(profit-reg);
     document.getElementById("o-best").textContent=f(Math.max(sS,sR));
     document.getElementById("o-simple").textContent=f(simple);
     document.getElementById("o-reg").textContent=f(reg);
@@ -85,6 +87,6 @@
     if(off>home) m="Your office can't be bigger than your home. Check the square feet.";
     document.getElementById("o-msg").textContent=m;
   }
-  G.wire(["office","home","rent","utils","ins","bldg","status","profit"],run);
+  G.wire(["office","home","rent","utils","ins","bldg","status","profit","wages"],run);
 })();
 </script>

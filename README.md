@@ -4,7 +4,10 @@ Free 2026 tax calculators and guides for US freelancers, 1099 contractors and gi
 A static site with no build tools beyond Python 3. It is built to qualify for Google AdSense.
 
 - `src/pages/*.html`: page bodies. The first line is a JSON header (path, title, description).
-- `src/assets/tax.js`: the federal tax engine (2026 figures). Update the numbers each November.
+- `src/assets/tax.js`: the federal tax engine (2026 and 2027 figures). Update the numbers each November.
+- `TOOLS` and `GUIDES` in `build.py` drive the menu, sidebar, footer, home page cards and guides page. Add a new page there and it appears everywhere. The fourth item of a tool is its home page group.
+- Placeholders in pages: `{{SPOUSE}}` (spouse's wages field), `{{MORE}}` (optional deductions), `{{NEXT_DUE}}` (next estimated tax date, kept current in the browser).
+- `tests/check.js`: checks the tax engine and the worked examples printed on the pages. Run `node tests/check.js` after changing `tax.js`.
 - `build.py`: wraps each page in the layout, then writes `docs/`, `sitemap.xml`, `robots.txt` and `ads.txt`.
 - `docs/`: the built site that GitHub Pages serves. Don't edit it by hand.
 

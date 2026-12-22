@@ -1,4 +1,4 @@
-<!--{"path":"/tips-deduction-calculator/","kind":"tool","updated":"2026-12-15",
+<!--{"path":"/tips-deduction-calculator/","kind":"tool","updated":"2026-12-22",
 "title":"No Tax on Tips Calculator (2026 and 2027 Tips Deduction)",
 "description":"Free calculator for the new federal tips deduction. See how much of your tips you can deduct, up to $25,000, and how much income tax it saves for gig drivers, servers and other tipped workers."}-->
 <h1>Tips Deduction Calculator</h1>
@@ -15,10 +15,11 @@
     <div id="exp-wrap"><label for="expenses">Business expenses <span class="hint">Mileage, phone, supplies. 1099 work only</span></label><div class="money"><input id="expenses" inputmode="decimal" value="14000"></div></div>
     <div><label for="status">Filing status</label>
       <select id="status"><option value="single">Single</option><option value="mfj">Married filing jointly</option><option value="hoh">Head of household</option><option value="mfs">Married filing separately</option></select></div>
-    <div><label for="other">Other income <span class="hint">A second job, a spouse's pay if filing jointly</span></label><div class="money"><input id="other" inputmode="decimal" value="0"></div></div>
+    <div><label for="other">Other income <span class="hint">Your pay from a second job</span></label><div class="money"><input id="other" inputmode="decimal" value="0"></div></div>
+    {{SPOUSE}}
   </div>
-  <div class="results" aria-live="polite">
-    <div class="big">
+  <div class="results">
+    <div class="big" aria-live="polite">
       <div class="stat"><b id="o-save">-</b><small>Income tax the deduction saves</small></div>
       <div class="stat alt"><b id="o-ded">-</b><small>Tips you can deduct</small></div>
       <div class="stat alt"><b id="o-left">-</b><small>Tips still taxed</small></div>
@@ -29,7 +30,7 @@
 </section>
 
 <h2>Who can take the tips deduction</h2>
-<p>The deduction is for tips earned in a job where tipping was customary before 2025. The Treasury has a list of these jobs. It includes rideshare and taxi drivers, delivery drivers, restaurant and bar staff, hair stylists, barbers, nail techs, hotel staff and many more. It runs for tax years 2025 through 2028.</p>
+<p>The deduction is for tips earned in a job where tipping was customary before 2025. The Treasury published the final list of these jobs in April 2026, with more than 70 of them. It includes rideshare and taxi drivers, delivery drivers, restaurant and bar staff, hair stylists, barbers, nail techs, hotel staff and many more. It runs for tax years 2025 through 2028.</p>
 <p>A tip has to be <strong>voluntary</strong>. The customer chose to give it and chose how much. These count:</p>
 <ul>
   <li>Cash tips</li>
@@ -69,11 +70,11 @@
 <details><summary>Do tips still count as income?</summary><p>Yes. You report all your tips as income first. The deduction then takes up to $25,000 of qualified tips back out when your income tax is figured.</p></details>
 <details><summary>Do I still pay self-employment tax on tips?</summary><p>Yes. The deduction lowers income tax only. Self-employed workers pay the 15.3% self-employment tax on profit that includes tips, and employees still have Social Security and Medicare taken from tips.</p></details>
 <details><summary>Do DoorDash, Uber Eats and Instacart tips qualify?</summary><p>Tips customers choose to add in the app count, as long as the work is a job on the Treasury's tipped list. Delivery and rideshare drivers are on that list. App base pay, peak pay and bonuses are not tips.</p></details>
-<details><summary>Should I lower my quarterly payments because of this?</summary><p>You can. The deduction lowers your income tax for the year, so your estimated payments can be a little smaller. Use our <a href="{{SITE}}/quarterly-estimated-tax-calculator/">quarterly estimated tax calculator</a> with your profit to check.</p></details>
+<details><summary>Should I lower my quarterly payments because of this?</summary><p>You can. The deduction lowers your income tax for the year, so your estimated payments can be a little smaller. Use our <a href="{{SITE}}/quarterly-estimated-tax-calculator/">quarterly estimated tax calculator</a> and add your tips under "More deductions".</p></details>
 <details><summary>Does my state also exempt tips?</summary><p>Not always. This is a federal deduction. Some states follow it and some don't, so check your state's rules.</p></details>
 </div>
 
-<p class="sources">Sources: <a href="https://www.irs.gov/newsroom/the-working-families-tax-cuts-what-gig-economy-workers-should-know" rel="nofollow">IRS: what gig economy workers should know</a>; <a href="https://www.irs.gov/newsroom/what-the-no-tax-on-tips-deduction-means-for-you" rel="nofollow">IRS: what the "no tax on tips" deduction means for you</a>; <a href="https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts" rel="nofollow">IRS 2027 inflation adjustments</a>. This is an estimate for planning, not tax advice.</p>
+<p class="sources">Sources: <a href="https://www.irs.gov/newsroom/the-working-families-tax-cuts-what-gig-economy-workers-should-know" rel="nofollow">IRS: what gig economy workers should know</a>; <a href="https://www.irs.gov/newsroom/what-the-no-tax-on-tips-deduction-means-for-you" rel="nofollow">IRS: what the "no tax on tips" deduction means for you</a>; <a href="https://www.irs.gov/newsroom/treasury-irs-issue-final-regulations-listing-occupations-where-workers-customarily-and-regularly-receive-tips-under-the-one-big-beautiful-bill" rel="nofollow">IRS final list of tipped jobs (T.D. 10044)</a>; <a href="https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts" rel="nofollow">IRS 2027 inflation adjustments</a>. This is an estimate for planning, not tax advice.</p>
 
 <script src="{{SITE}}/assets/tax.js"></script>
 <script>
@@ -82,8 +83,8 @@
   function run(){
     var se=G.val("where")==="se", st=G.val("status"), inc=G.num("income"), tips=Math.min(G.num("tips"),inc), other=G.num("other");
     document.getElementById("exp-wrap").hidden=!se;
-    var o=se?{status:st,profit:Math.max(0,inc-G.num("expenses")),wages:other,tips:tips}
-            :{status:st,profit:0,wages:inc+other,tipsW2:tips};
+    var o=se?{status:st,profit:Math.max(0,inc-G.num("expenses")),wages:other,wagesSpouse:G.spouse(),tips:tips}
+            :{status:st,profit:0,wages:inc+other,wagesSpouse:G.spouse(),tipsW2:tips};
     var withT=G.estimate(o), noT=G.estimate(Object.assign({},o,{tips:0,tipsW2:0}));
     var save=noT.incomeTax-withT.incomeTax;
     document.getElementById("o-save").textContent=f(save);
