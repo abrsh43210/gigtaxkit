@@ -1,0 +1,122 @@
+<!--{"path": "/north-carolina-self-employment-tax-calculator/", "kind": "tool", "updated": "2026-12-23", "checked_with": "North Carolina Department of Revenue and General Assembly publications",
+"title": "North Carolina 1099 Tax Calculator 2026 (3.99%, Then 3.49%)",
+"description": "Free North Carolina calculator for 1099, freelance and gig income. See your 2026 state tax at 3.99%, the child deduction, and what the 3.49% rate in 2027 will save you."}-->
+<h1>North Carolina Tax Calculator for 1099 and Gig Income</h1>
+<p class="lede">North Carolina taxes profit at a flat 3.99% for 2026, and a law passed in July 2026 drops the rate to 3.49% for 2027. See your state tax for this year, and what the lower rate means for you.</p>
+{{UPDATED}}
+
+<section class="tool" aria-label="Calculator">
+  <div class="fields">
+    <div><label for="status">Filing status</label>
+      <select id="status"><option value="single">Single</option><option value="mfj">Married filing jointly</option><option value="hoh">Head of household</option><option value="mfs">Married filing separately</option></select></div>
+    <div><label for="profit">1099 profit for 2026 <span class="hint">After mileage and other expenses</span></label><div class="money"><input id="profit" inputmode="decimal" value="60000"></div></div>
+    <div><label for="wages">Your W-2 wages <span class="hint">0 if none</span></label><div class="money"><input id="wages" inputmode="decimal" value="0"></div></div>
+    {{SPOUSE}}
+    <div><label for="deps">Children <span class="hint">Children who qualify for the federal child tax credit</span></label><input id="deps" inputmode="numeric" value="0"></div>
+  </div>
+  {{MORE}}
+  <div class="results">
+    <div class="big" aria-live="polite">
+      <div class="stat"><b id="o-tax">-</b><small>North Carolina income tax for 2026</small></div>
+      <div class="stat alt"><b id="o-side">-</b><small>Part caused by your 1099 profit</small></div>
+      <div class="stat alt"><b id="o-fed">-</b><small>Federal tax, for comparison</small></div>
+      <div class="stat alt"><b id="o-save">-</b><small>Set aside from each dollar of profit, all taxes together</small></div>
+    </div>
+    <table><tbody id="o-table"></tbody></table>
+    <p id="o-msg" class="note"></p>
+  </div>
+</section>
+
+<h2>The rate is falling: plan around January 1</h2>
+<table>
+  <thead><tr><th>Tax year</th><th class="n">Rate</th></tr></thead>
+  <tbody>
+    <tr><td>2025</td><td class="n">4.25%</td></tr>
+    <tr><td><strong>2026</strong></td><td class="n"><strong>3.99%</strong></td></tr>
+    <tr><td>2027 to 2029</td><td class="n">3.49%</td></tr>
+    <tr><td>2030 to 2032</td><td class="n">3.24%</td></tr>
+    <tr><td>2033 on</td><td class="n">2.99%</td></tr>
+  </tbody>
+</table>
+<p>The 2026 state budget wrote these steps into law. Up to two more cuts could follow from 2035 if revenue is high enough.</p>
+<p>Most freelancers use cash accounting, so income counts in the year you receive it. An invoice paid in January 2027 is taxed by the state at 3.49% and not 3.99%. That is worth $50 on a $10,000 invoice, so it is a small bonus and not a reason to risk a late payment from a client. Expenses work the other way: paid by December 31, they save you the higher rate.</p>
+
+<h2>What counts on the state return</h2>
+<p>North Carolina starts from your federal adjusted gross income. Your expenses, half of self-employment tax, and deductible health insurance and retirement contributions are already out. Then you subtract:</p>
+<ul>
+  <li><strong>The state standard deduction:</strong> $12,750 single or married filing separately, $25,500 joint, $19,125 head of household. These amounts are fixed in law and do not rise with inflation.</li>
+  <li><strong>A deduction for each child</strong> who qualifies for the federal child tax credit. It runs from $3,000 down to $0 as income rises.</li>
+</ul>
+<table>
+  <thead><tr><th>Deduction per child</th><th class="n">Single: AGI up to</th><th class="n">Joint: AGI up to</th><th class="n">Head of household: AGI up to</th></tr></thead>
+  <tbody>
+    <tr><td>$3,000</td><td class="n">$20,000</td><td class="n">$40,000</td><td class="n">$30,000</td></tr>
+    <tr><td>$2,500</td><td class="n">$30,000</td><td class="n">$60,000</td><td class="n">$45,000</td></tr>
+    <tr><td>$2,000</td><td class="n">$40,000</td><td class="n">$80,000</td><td class="n">$60,000</td></tr>
+    <tr><td>$1,500</td><td class="n">$50,000</td><td class="n">$100,000</td><td class="n">$75,000</td></tr>
+    <tr><td>$1,000</td><td class="n">$60,000</td><td class="n">$120,000</td><td class="n">$90,000</td></tr>
+    <tr><td>$500</td><td class="n">$70,000</td><td class="n">$140,000</td><td class="n">$105,000</td></tr>
+  </tbody>
+</table>
+
+<h2>Worked example: a joint return with two children</h2>
+<p>Tasha runs a cleaning business in Charlotte with $60,000 of profit. Her husband stays home with their two children.</p>
+<table>
+  <tbody>
+    <tr><td>Federal AGI (profit minus half of self-employment tax)</td><td class="n">$55,761</td></tr>
+    <tr><td>State standard deduction, joint</td><td class="n">−$25,500</td></tr>
+    <tr><td>Child deduction, 2 × $2,500</td><td class="n">−$5,000</td></tr>
+    <tr><td>North Carolina taxable income</td><td class="n">$25,261</td></tr>
+    <tr class="total"><td>North Carolina tax at 3.99%</td><td class="n">$1,008</td></tr>
+  </tbody>
+</table>
+<p>At the 2027 rate the same income would cost $882.</p>
+
+<h2>North Carolina tax at different profit levels</h2>
+<p>1099 profit is the only income here, with no dependents.</p>
+<table>
+  <thead><tr><th>Profit</th><th class="n">State tax, single</th><th class="n">State tax, joint</th><th class="n">State + federal, single</th></tr></thead>
+  <tbody>
+    <tr><td>$20,000</td><td class="n">$233</td><td class="n">$0</td><td class="n">$3,258</td></tr>
+    <tr><td>$40,000</td><td class="n">$975</td><td class="n">$466</td><td class="n">$8,401</td></tr>
+    <tr><td>$60,000</td><td class="n">$1,716</td><td class="n">$1,207</td><td class="n">$13,753</td></tr>
+    <tr><td>$80,000</td><td class="n">$2,458</td><td class="n">$1,949</td><td class="n">$19,105</td></tr>
+    <tr><td>$100,000</td><td class="n">$3,199</td><td class="n">$2,691</td><td class="n">$25,564</td></tr>
+    <tr><td>$150,000</td><td class="n">$5,053</td><td class="n">$4,545</td><td class="n">$42,661</td></tr>
+  </tbody>
+</table>
+
+<h2>Federal breaks that stop at the state line</h2>
+<p>The federal deductions for tips, overtime, car loan interest and people over 65 come after adjusted gross income, which is where the state return starts. The Department of Revenue gives that reason for refusing them on 2025 returns, and the state's list of deductions still has none for tips or overtime in 2026. The 20% QBI deduction does not carry over either. A driver with $6,000 of tips pays about $239 of state tax on them.</p>
+<p>North Carolina also has its own rule for bonus depreciation. If you use it on a federal return, expect to add part of it back and deduct it over later years.</p>
+
+<h2>When to pay</h2>
+<p>You must make estimated payments if you will owe the state <strong>$1,000 or more</strong> after withholding and credits. A single person with no other income reaches that at about $41,000 of profit, much later than for federal tax. Use Form NC-40 or pay online by April 15, June 15, September 15 and January 15. You can skip the January payment if you file and pay everything by January 31.</p>
+<p>On the 2025 form, interest was avoided by paying the smaller of 90% of the current year's tax or 100% of the year before.</p>
+
+<h2>Frequently asked questions</h2>
+<div class="faq">
+<details><summary>Does Charlotte or Raleigh have a city income tax?</summary><p>No. North Carolina cities and counties do not tax personal income. The state rate is all you pay on top of federal tax.</p></details>
+<details><summary>Do I need a business license to freelance in North Carolina?</summary><p>There is no general state license for sole proprietors, but some trades need one, and local rules differ. Check with your city or county.</p></details>
+<details><summary>Will my 2026 return use 3.49%?</summary><p>No. Income you received in 2026 is taxed at 3.99%, even though you file in 2027. The lower rate starts with 2027 income.</p></details>
+</div>
+
+<p class="sources">Sources: <a href="https://www.ncdor.gov/taxes-forms/individual-income-tax/tax-rate-schedules" rel="nofollow">NCDOR, Tax Rate Schedules</a>; <a href="https://www.ncdor.gov/taxes-forms/individual-income-tax/estimated-income-tax/2026-individual-income-tax-estimator-worksheet" rel="nofollow">NCDOR, 2026 estimator worksheet</a>; <a href="https://ncleg.gov/Legislation/SummariesPublication/Summary/2026/11/S257-SMSV-136(sl)-v-4/" rel="nofollow">General Assembly summary of the 2026 Appropriations Act (rates)</a>; <a href="https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_105/GS_105-153.5.html" rel="nofollow">G.S. 105-153.5 (deductions)</a>; <a href="https://www.ncdor.gov/taxes-forms/individual-income-tax/filing-topics/north-carolina-child-deduction" rel="nofollow">NCDOR, Child Deduction</a>; <a href="https://www.ncdor.gov/faqs-recent-session-law-changes/open" rel="nofollow">NCDOR, law change FAQs</a>; <a href="https://www.ncdor.gov/taxes-forms/individual-income-tax/estimated-income-tax" rel="nofollow">NCDOR, Estimated Income Tax</a>. This is an estimate for planning, not tax advice.</p>
+
+<script src="{{SITE}}/assets/tax.js"></script>
+<script src="{{SITE}}/assets/state.js"></script>
+<script>
+(function(){
+  var G=GTK,T=GTS,f=G.fmt,$=function(id){return document.getElementById(id)};
+  function run(){
+    var o=T.read(),r;
+    r=T.state("NC",o);
+    T.rows("o-table",[["Federal adjusted gross income",r.fed.agi],["State standard deduction",-r.ded],r.child>0&&["Child deduction",-r.child],["North Carolina taxable income",r.taxable],
+      ["North Carolina income tax (3.99%)",r.tax,1],["The same income at the 2027 rate (3.49%)",r.taxable*.0349],["Federal tax",r.fed.total],["State and federal together, 2026",r.tax+r.fed.total,1]]);
+    $("o-msg").textContent=r.tax>=1000?"You would owe the state $1,000 or more, so it expects quarterly payments unless wage withholding covers it.":"You would owe the state less than $1,000, so you can pay when you file.";
+    $("o-tax").textContent=f(r.tax); $("o-side").textContent=f(r.extra1099); $("o-fed").textContent=f(r.fed.total);
+    $("o-save").textContent=o.profit>0?G.pct((r.extra1099+r.fedExtra)/o.profit,0):"-";
+  }
+  G.wire(["status", "profit", "wages", "deps"],run);
+})();
+</script>
