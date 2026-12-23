@@ -43,6 +43,11 @@ TOOLS = [
     ("/self-employed-health-insurance-deduction-calculator/", "Self-Employed Health Insurance Deduction Calculator", "How much of your health, dental and long-term care premiums you can deduct, and the tax it saves.", "Deductions"),
     ("/california-self-employment-tax-calculator/", "California 1099 Tax Calculator", "State income tax on freelance and gig income, and California's uneven quarterly payments.", "State taxes"),
     ("/new-york-self-employment-tax-calculator/", "New York 1099 Tax Calculator", "State and New York City income tax, the city business tax and the MTA tax on freelance and gig income.", "State taxes"),
+    ("/pennsylvania-self-employment-tax-calculator/", "Pennsylvania 1099 Tax Calculator", "The 3.07% state tax, your local earned income tax, and Philadelphia's NPT and BIRT.", "State taxes"),
+    ("/illinois-self-employment-tax-calculator/", "Illinois 1099 Tax Calculator", "The flat 4.95% tax on freelance and gig profit, after your exemption and property tax credit.", "State taxes"),
+    ("/new-jersey-self-employment-tax-calculator/", "New Jersey 1099 Tax Calculator", "State tax on 1099 profit, without the federal breaks New Jersey ignores.", "State taxes"),
+    ("/georgia-self-employment-tax-calculator/", "Georgia 1099 Tax Calculator", "The new 4.99% rate for 2026, larger deductions and the $1,750 tips exclusion.", "State taxes"),
+    ("/north-carolina-self-employment-tax-calculator/", "North Carolina 1099 Tax Calculator", "State tax at 3.99% for 2026, the child deduction, and the lower 2027 rate.", "State taxes"),
 ]
 GUIDES = [
     ("/guides/quarterly-estimated-tax-due-dates/", "Quarterly Estimated Tax Due Dates for 2026 and 2027", "Every deadline, what happens if you miss one, and how to pay."),

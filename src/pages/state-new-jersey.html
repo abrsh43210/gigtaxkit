@@ -1,0 +1,130 @@
+<!--{"path": "/new-jersey-self-employment-tax-calculator/", "kind": "tool", "updated": "2026-12-23", "checked_with": "New Jersey Division of Taxation publications",
+"title": "New Jersey 1099 Tax Calculator 2026 (Freelancers and Gig Drivers)",
+"description": "Free New Jersey calculator for 1099 and gig income in 2026. New Jersey ignores the self-employment tax deduction, tips and the standard deduction. See your real state tax."}-->
+<h1>New Jersey Tax Calculator for 1099 and Gig Income</h1>
+<p class="lede">New Jersey does not start from your federal return. It has its own list of income and deductions, and several federal breaks for the self-employed are missing. Enter your 2026 profit to see the state tax that is left.</p>
+{{UPDATED}}
+
+<section class="tool" aria-label="Calculator">
+  <div class="fields">
+    <div><label for="status">Filing status</label>
+      <select id="status"><option value="single">Single</option><option value="mfj">Married filing jointly</option><option value="hoh">Head of household</option><option value="mfs">Married filing separately</option></select></div>
+    <div><label for="profit">1099 profit for 2026 <span class="hint">After mileage and other expenses</span></label><div class="money"><input id="profit" inputmode="decimal" value="60000"></div></div>
+    <div><label for="wages">Your W-2 wages <span class="hint">0 if none</span></label><div class="money"><input id="wages" inputmode="decimal" value="0"></div></div>
+    {{SPOUSE}}
+    <div><label for="deps">Dependents <span class="hint">Children and others you claim</span></label><input id="deps" inputmode="numeric" value="0"></div>
+    <div><label for="xadj">Health insurance and solo 401(k) <span class="hint">Premiums you pay yourself, and 401(k) contributions for the year</span></label><div class="money"><input id="xadj" inputmode="decimal" value="0"></div></div>
+  </div>
+  <div class="results">
+    <div class="big" aria-live="polite">
+      <div class="stat"><b id="o-tax">-</b><small>New Jersey income tax for 2026</small></div>
+      <div class="stat alt"><b id="o-side">-</b><small>Part caused by your 1099 profit</small></div>
+      <div class="stat alt"><b id="o-fed">-</b><small>Federal tax, for comparison</small></div>
+      <div class="stat alt"><b id="o-save">-</b><small>Set aside from each dollar of profit, all taxes together</small></div>
+    </div>
+    <table><tbody id="o-table"></tbody></table>
+    <p id="o-msg" class="note"></p>
+  </div>
+</section>
+
+<h2>What New Jersey does not let you deduct</h2>
+<table>
+  <thead><tr><th></th><th>Federal return</th><th>New Jersey return</th></tr></thead>
+  <tbody>
+    <tr><td>Business expenses and mileage</td><td>Yes</td><td>Yes</td></tr>
+    <tr><td>Half of self-employment tax</td><td>Yes</td><td><strong>No</strong></td></tr>
+    <tr><td>Standard deduction</td><td>$16,100 single</td><td><strong>No.</strong> A $1,000 exemption per person</td></tr>
+    <tr><td>Tips, overtime and senior deductions</td><td>Yes, 2025 to 2028</td><td><strong>No</strong></td></tr>
+    <tr><td>Self-employed health insurance</td><td>Yes</td><td>Yes</td></tr>
+    <tr><td>Your own 401(k) contributions</td><td>Yes</td><td>Yes, within the federal limits</td></tr>
+    <tr><td>Business meals</td><td>Usually half</td><td>The other half too</td></tr>
+  </tbody>
+</table>
+<p>The last row is a small gift: New Jersey lets you deduct the part of ordinary business meals that the IRS does not. The 401(k) row matters more. If you are choosing a retirement plan, New Jersey's rules name the self-employed 401(k), so ask before you count on a state deduction for a SEP IRA. Our <a href="{{SITE}}/guides/sep-ira-vs-solo-401k/">SEP vs. solo 401(k) guide</a> covers the federal side.</p>
+
+<h2>Worked example: a web designer in Jersey City</h2>
+<p>Priya is single with $60,000 of profit and no other income.</p>
+<table>
+  <tbody>
+    <tr><td>Net profit from business</td><td class="n">$60,000</td></tr>
+    <tr><td>Personal exemption</td><td class="n">−$1,000</td></tr>
+    <tr><td>New Jersey taxable income</td><td class="n">$59,000</td></tr>
+    <tr class="total"><td>New Jersey tax ($59,000 × 5.525% − $1,492.50)</td><td class="n">$1,767</td></tr>
+    <tr><td>Federal tax on the same profit</td><td class="n">$12,037</td></tr>
+  </tbody>
+</table>
+<p>She pays about 3% of her profit to the state and 20% to the IRS. The next $1,000 she earns costs $55 in state tax, because it falls in the 5.525% bracket.</p>
+
+<h2>New Jersey tax at different profit levels</h2>
+<p>1099 profit is the only income here, with no dependents. Joint filers pay much less, because their brackets are wider.</p>
+<table>
+  <thead><tr><th>Profit</th><th class="n">State tax, single</th><th class="n">State tax, joint</th><th class="n">State + federal, single</th></tr></thead>
+  <tbody>
+    <tr><td>$20,000</td><td class="n">$266</td><td class="n">$0</td><td class="n">$3,291</td></tr>
+    <tr><td>$40,000</td><td class="n">$683</td><td class="n">$595</td><td class="n">$8,109</td></tr>
+    <tr><td>$60,000</td><td class="n">$1,767</td><td class="n">$1,001</td><td class="n">$13,804</td></tr>
+    <tr><td>$80,000</td><td class="n">$2,906</td><td class="n">$1,575</td><td class="n">$19,554</td></tr>
+    <tr><td>$100,000</td><td class="n">$4,180</td><td class="n">$2,640</td><td class="n">$26,545</td></tr>
+    <tr><td>$150,000</td><td class="n">$7,365</td><td class="n">$5,402</td><td class="n">$44,973</td></tr>
+  </tbody>
+</table>
+
+<h2>New Jersey brackets for 2026</h2>
+<table>
+  <thead><tr><th>Taxable income, single or separate</th><th>Joint or head of household</th><th class="n">Rate</th></tr></thead>
+  <tbody>
+    <tr><td>Up to $20,000</td><td>Up to $20,000</td><td class="n">1.4%</td></tr>
+    <tr><td>$20,000 to $35,000</td><td>$20,000 to $50,000</td><td class="n">1.75%</td></tr>
+    <tr><td>None</td><td>$50,000 to $70,000</td><td class="n">2.45%</td></tr>
+    <tr><td>$35,000 to $40,000</td><td>$70,000 to $80,000</td><td class="n">3.5%</td></tr>
+    <tr><td>$40,000 to $75,000</td><td>$80,000 to $150,000</td><td class="n">5.525%</td></tr>
+    <tr><td>$75,000 to $500,000</td><td>$150,000 to $500,000</td><td class="n">6.37%</td></tr>
+    <tr><td>$500,000 to $1,000,000</td><td>$500,000 to $1,000,000</td><td class="n">8.97%</td></tr>
+    <tr><td>Over $1,000,000</td><td>Over $1,000,000</td><td class="n">10.75%</td></tr>
+  </tbody>
+</table>
+<p>You owe nothing if your gross income for the year is $10,000 or less (single or separate), or $20,000 or less (joint or head of household). File anyway if tax was withheld, or you will not get it back.</p>
+
+<h2>A loss does not lower your other income</h2>
+<p>New Jersey keeps each kind of income in its own box. If your business loses money, you leave the business line blank, and the loss cannot reduce your wages. Some losses can go into the state's Alternative Business Calculation and be carried forward for up to 20 years, so keep the figures.</p>
+
+<h2>New Jersey freelancers with New York clients</h2>
+<p>Where you do the work matters more than where the client is. If you go to New York to work, New York can tax the profit you earn there, and you then claim a credit on your New Jersey return (Schedule NJ-COJ) so the same income is not taxed twice. The credit cannot be more than the New Jersey tax on that income. If you run a business from New York City itself, read about the city's business tax on our <a href="{{SITE}}/new-york-self-employment-tax-calculator/">New York page</a>.</p>
+
+<h2>When to pay</h2>
+<p>New Jersey expects estimated payments if you will owe more than <strong>$400</strong> for the year. That is a low bar: a single person reaches it at about $28,000 of profit. The four dates match the federal ones: April 15, June 15 and September 15, 2026, and January 15, 2027. Use Form NJ-1040-ES or pay online.</p>
+<p>You are generally clear of the underpayment charge if you paid at least <strong>80%</strong> of your 2026 tax, or 100% of your 2025 tax if that return covered a full year.</p>
+
+<h2>What this calculator leaves out</h2>
+<ul>
+  <li><strong>Property tax relief.</strong> Homeowners can deduct property tax or take a $50 credit. Renters can use 18% of their rent as property tax.</li>
+  <li><strong>The New Jersey earned income credit and child tax credit.</strong> The child credit was raised by 25% for 2026 through 2028.</li>
+  <li><strong>Extra exemptions</strong> for age 65, disability, veterans and college students.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<div class="faq">
+<details><summary>Are tips taxed in New Jersey?</summary><p>Yes. The Division of Taxation says the federal tips, overtime and senior deductions do not affect the New Jersey return, because the state has its own categories of income.</p></details>
+<details><summary>Can I deduct self-employment tax in New Jersey?</summary><p>No. The federal deduction for half of self-employment tax is not one of New Jersey's deductions. The calculator leaves it out.</p></details>
+<details><summary>Which New Jersey form do freelancers file?</summary><p>Form NJ-1040 with Schedule NJ-BUS-1, which starts from the profit on your federal Schedule C.</p></details>
+</div>
+
+<p class="sources">Sources: <a href="https://www.nj.gov/treasury/taxation/pdf/other_forms/tgi-ee/2025/1040esi.pdf" rel="nofollow">2026 NJ-1040-ES instructions</a>; <a href="https://www.nj.gov/treasury/taxation/pdf/current/1040i.pdf" rel="nofollow">2026 NJ-1040 instructions</a>; <a href="https://www.nj.gov/treasury/taxation/individuals/obbba.shtml" rel="nofollow">New Jersey on the One Big Beautiful Bill Act</a>; <a href="https://www.nj.gov/treasury/taxation/taxamnesty/treasury/taxation/njit11.shtml" rel="nofollow">New Jersey, Business Income</a>; <a href="https://www.nj.gov/treasury/taxation/pdf/current/2210.pdf" rel="nofollow">2026 Form NJ-2210</a>; <a href="https://www.pkfod.com/insights/state-and-local-tax-update-new-jersey-and-pennsylvania-budget-update/" rel="nofollow">2026 budget changes, PKF O'Connor Davies</a>. This is an estimate for planning, not tax advice.</p>
+
+<script src="{{SITE}}/assets/tax.js"></script>
+<script src="{{SITE}}/assets/state.js"></script>
+<script>
+(function(){
+  var G=GTK,T=GTS,f=G.fmt,$=function(id){return document.getElementById(id)};
+  function run(){
+    var o=T.read(),r;
+    r=T.state("NJ",o);
+    T.rows("o-table",[["Profit and wages",r.gross],r.adj>0&&["Health insurance and solo 401(k)",-r.adj],["Exemptions",-r.ded],["New Jersey taxable income",r.taxable],
+      ["New Jersey income tax (top rate "+G.pct(r.rate,3).replace(/0+%$/,"%").replace(".%","%")+")",r.tax,1],["Federal tax",r.fed.total],["State and federal together",r.tax+r.fed.total,1]]);
+    $("o-msg").textContent=r.under?"Your gross income is under New Jersey's filing limit, so no state tax is due.":r.tax>400?"You would owe New Jersey more than $400, so it expects quarterly payments unless wage withholding covers it.":"You would owe New Jersey $400 or less, so you can pay when you file.";
+    $("o-tax").textContent=f(r.tax); $("o-side").textContent=f(r.extra1099); $("o-fed").textContent=f(r.fed.total);
+    $("o-save").textContent=o.profit>0?G.pct((r.extra1099+r.fedExtra)/o.profit,0):"-";
+  }
+  G.wire(["status", "profit", "wages", "deps", "xadj"],run);
+})();
+</script>

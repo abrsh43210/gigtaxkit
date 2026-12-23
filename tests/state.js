@@ -8,7 +8,7 @@ function is(name, got, want, tol) { n++; if (Math.abs(got - want) > (tol || 0.6)
 const s = (code, o) => T.state(code, o);
 
 // The profit table on each page: [profit, single, joint, single state + federal]
-const FILES = { CA: "california" };
+const FILES = { CA: "california", PA: "pennsylvania", IL: "illinois", NJ: "new-jersey", GA: "georgia", NC: "north-carolina" };
 Object.keys(FILES).forEach(c => {
   const html = fs.readFileSync(path.join(__dirname, "../src/pages/state-" + FILES[c] + ".html"), "utf8"), d = x => +x.replace(/[$,]/g, "");
   const rows = [...html.matchAll(/<tr><td>(\$[\d,]+)<\/td><td class="n">(\$[\d,]+)<\/td><td class="n">(\$[\d,]+)<\/td><td class="n">(\$[\d,]+)<\/td><\/tr>/g)];
@@ -41,6 +41,19 @@ is("NY page: tips saving", ny({ profit: 30000, area: "nyc" }) - ny({ profit: 300
 [...fs.readFileSync(path.join(__dirname, "../src/pages/state-new-york.html"), "utf8").matchAll(/<tr><td>\$([\d,]+)<\/td><td class="n">\$([\d,]+)<\/td><td class="n">\$([\d,]+)<\/td><td class="n">\$([\d,]+)<\/td><\/tr>/g)].forEach(m => {
   const v = m.slice(1).map(x => +x.replace(/,/g, "")), a = s("NY", { profit: v[0], area: "nyc", cityWork: true });
   is("NY table state " + v[0], a.state, v[1]); is("NY table city " + v[0], a.tax - a.state, v[2]); is("NY table all " + v[0], a.tax + a.fed.total, v[3]); });
+
+// Pennsylvania
+const phl = s("PA", { profit: 40000, gross: 50000, philly: true });
+is("PA page: Keisha, city", phl.city, 2468); is("PA page: Keisha, state", phl.state, 1228); is("PA local 1%", s("PA", { profit: 60000, rate: .01 }).local, 600);
+is("PA forgiveness, all", s("PA", { profit: 6500 }).tax, 0); is("PA forgiveness, one step", s("PA", { profit: 6750 }).tax, 6750 * .0307 * .1);
+is("PA forgiveness, over", s("PA", { profit: 9000 }).forgiven, 0); is("PA forgiveness, couple with a child", s("PA", { profit: 22500, status: "mfj", deps: 1 }).tax, 0);
+// Illinois
+is("IL page: Andre", s("IL", { profit: 40000 }).tax, 1695); is("IL property tax credit", s("IL", { profit: 60000, ptax: 6000 }).credits, 300);
+is("IL no exemption over $250,000", s("IL", { otherIncome: 260000 }).ded, 0);
+// New Jersey
+is("NJ page: Priya", s("NJ", { profit: 60000 }).tax, 1767); is("NJ nothing at $10,000", s("NJ", { profit: 10000 }).tax, 0);
+// Georgia and North Carolina
+is("GA page: Marcus", s("GA", { profit: 40000, tips: 3000 }).tax, 1019); is("NC page: Tasha", s("NC", { profit: 60000, status: "mfj", deps: 2 }).tax, 1008);
 
 console.log(bad ? bad + " of " + n + " checks failed" : "All " + n + " checks passed");
 process.exit(bad ? 1 : 0);

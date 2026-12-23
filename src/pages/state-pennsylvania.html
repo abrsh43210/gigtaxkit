@@ -1,0 +1,118 @@
+<!--{"path": "/pennsylvania-self-employment-tax-calculator/", "kind": "tool", "updated": "2026-12-23", "checked_with": "Pennsylvania and Philadelphia tax publications",
+"title": "Pennsylvania 1099 Tax Calculator 2026 (State, Local, Philadelphia)",
+"description": "Free Pennsylvania calculator for 1099 and gig income in 2026: the 3.07% state tax, your local earned income tax, and Philadelphia's Net Profits Tax and BIRT."}-->
+<h1>Pennsylvania Tax Calculator for 1099 and Gig Income</h1>
+<p class="lede">Pennsylvania's 3.07% rate looks low, but it applies to every dollar of profit, and most towns add their own tax. In Philadelphia the city taxes are bigger than the state tax. This calculator adds them all up for 2026.</p>
+{{UPDATED}}
+
+<section class="tool" aria-label="Calculator">
+  <div class="fields">
+    <div><label for="status">Filing status</label>
+      <select id="status"><option value="single">Single</option><option value="mfj">Married filing jointly</option><option value="hoh">Head of household</option><option value="mfs">Married filing separately</option></select></div>
+    <div><label for="profit">1099 profit for 2026 <span class="hint">After mileage and other expenses</span></label><div class="money"><input id="profit" inputmode="decimal" value="60000"></div></div>
+    <div><label for="where">Where you live and work</label>
+      <select id="where"><option value="local">Pennsylvania, outside Philadelphia</option><option value="philly">Philadelphia</option></select></div>
+    <div id="rate-wrap"><label for="rate">Local earned income tax rate, % <span class="hint">Often 1%. Check your municipality</span></label><input id="rate" inputmode="decimal" value="1"></div>
+    <div id="gross-wrap" hidden><label for="gross">1099 income before expenses <span class="hint">For the city's tax on receipts</span></label><div class="money"><input id="gross" inputmode="decimal" value="70000"></div></div>
+    <div><label for="wages">Your W-2 wages <span class="hint">0 if none</span></label><div class="money"><input id="wages" inputmode="decimal" value="0"></div></div>
+    {{SPOUSE}}
+    <div><label for="deps">Dependent children <span class="hint">Children you support</span></label><input id="deps" inputmode="numeric" value="0"></div>
+  </div>
+  <div class="results">
+    <div class="big" aria-live="polite">
+      <div class="stat"><b id="o-tax">-</b><small>Pennsylvania state and local tax for 2026</small></div>
+      <div class="stat alt"><b id="o-side">-</b><small>Part caused by your 1099 profit</small></div>
+      <div class="stat alt"><b id="o-fed">-</b><small>Federal tax, for comparison</small></div>
+      <div class="stat alt"><b id="o-save">-</b><small>Set aside from each dollar of profit, all taxes together</small></div>
+    </div>
+    <table><tbody id="o-table"></tbody></table>
+    <p id="o-msg" class="note"></p>
+  </div>
+</section>
+
+<h2>Why the 3.07% tax feels higher than it is</h2>
+<p>Pennsylvania has one rate and almost no deductions. It does not start from your federal adjusted gross income, so these things that lower your federal tax do nothing for your state tax:</p>
+<ul>
+  <li>The standard deduction. Pennsylvania has none, so tax starts at the first dollar.</li>
+  <li>Half of your self-employment tax.</li>
+  <li>Your self-employed health insurance.</li>
+  <li>Contributions to your own SEP or IRA.</li>
+</ul>
+<p>Ordinary business expenses still count. That makes your expense and mileage records worth more here, because they are the only thing that lowers the state bill. Pennsylvania follows the federal Section 179 limits for equipment, but not bonus depreciation.</p>
+<p><strong>Losses stay where they are.</strong> If your side business loses $4,000, you cannot take that off your W-2 wages on the state return, and you cannot carry it to next year. The local tax works the same way.</p>
+
+<h2>Local earned income tax</h2>
+<p>Outside Philadelphia, most municipalities and school districts share a local earned income tax on wages <em>and</em> net profits. The rate depends on where you live, and 1% is common. Nobody withholds it from 1099 income, so you pay it yourself to your local tax collector, with an annual return due April 15 and quarterly estimates. You can look up your rate and collector by address on the state's Municipal Statistics site.</p>
+<p>Your town may also charge a Local Services Tax of up to <strong>$52 a year</strong> for working there. Where it is more than $10, people who earn under $12,000 in that place must be exempt. The calculator does not include it.</p>
+
+<h2>Philadelphia freelancers: two more taxes, and no more $100,000 exemption</h2>
+<p>Philadelphia taxes self-employed people twice, then gives part of it back:</p>
+<table>
+  <thead><tr><th>City tax for 2026</th><th>On what</th><th class="n">Rate</th></tr></thead>
+  <tbody>
+    <tr><td>Net Profits Tax (NPT)</td><td>Profit of city residents</td><td class="n">3.735%</td></tr>
+    <tr><td>BIRT, receipts part</td><td>Income before expenses</td><td class="n">0.1395%</td></tr>
+    <tr><td>BIRT, net income part</td><td>Profit</td><td class="n">5.65%</td></tr>
+    <tr><td>Credit against NPT</td><td>60% of the net income part</td><td class="n">up to all of the NPT</td></tr>
+  </tbody>
+</table>
+<p>Until tax year 2024, the first $100,000 of receipts was free of the Business Income and Receipts Tax (BIRT), so most freelancers and drivers owed nothing. <strong>That exemption is gone since tax year 2025.</strong> You now file and pay from the first dollar, even with a small side business.</p>
+<p><strong>Example.</strong> Keisha drives and delivers in Philadelphia. She takes in $50,000 and has $40,000 of profit. BIRT is $70 on receipts plus $2,260 on profit. NPT is $1,494, less a $1,356 credit. Her city total is <strong>$2,468</strong>, twice the $1,228 she owes the state.</p>
+
+<h2>Pennsylvania state tax at different profit levels</h2>
+<p>1099 profit is the only income here, with no dependents. There is no standard deduction, so single and joint filers pay the same. Local tax is extra: at 1%, add $600 on $60,000 of profit.</p>
+<table>
+  <thead><tr><th>Profit</th><th class="n">State tax, single</th><th class="n">State tax, joint</th><th class="n">State + federal, single</th></tr></thead>
+  <tbody>
+    <tr><td>$20,000</td><td class="n">$614</td><td class="n">$614</td><td class="n">$3,639</td></tr>
+    <tr><td>$40,000</td><td class="n">$1,228</td><td class="n">$1,228</td><td class="n">$8,655</td></tr>
+    <tr><td>$60,000</td><td class="n">$1,842</td><td class="n">$1,842</td><td class="n">$13,879</td></tr>
+    <tr><td>$80,000</td><td class="n">$2,456</td><td class="n">$2,456</td><td class="n">$19,103</td></tr>
+    <tr><td>$100,000</td><td class="n">$3,070</td><td class="n">$3,070</td><td class="n">$25,435</td></tr>
+    <tr><td>$150,000</td><td class="n">$4,605</td><td class="n">$4,605</td><td class="n">$42,213</td></tr>
+  </tbody>
+</table>
+
+<h2>When to pay during the year</h2>
+<p>For 2026, Pennsylvania expects estimated payments once you have more than <strong>$14,000</strong> of income with no withholding, which is $430 of tax. That line has been moving up: it was $11,000 for 2025 and it will be $17,000 for 2027. Payments are 25% each, on April 15, June 15 and September 15, 2026, and January 15, 2027.</p>
+<p>The state is separate from the city. Philadelphia wants its own payments: NPT estimates are due April 15 and June 15, each 25% of last year's tax. BIRT has its own estimate, though a business that has only just started filing gets easier rules for the first returns.</p>
+
+<h2>What this calculator leaves out</h2>
+<ul>
+  <li><strong>The Working Pennsylvanians Tax Credit,</strong> which is 10% of your federal earned income credit, up to $805.</li>
+  <li><strong>HSA and 529 plan contributions.</strong> These are two of the few deductions the state allows.</li>
+  <li><strong>City wage tax on a W-2 job.</strong> Employers withhold it.</li>
+  <li><strong>People who only work in Philadelphia.</strong> The nonresident NPT rate is 3.425% on profit earned there.</li>
+</ul>
+<p>Low income is included: Tax Forgiveness removes the state tax for a single person with income up to $6,500, or $13,000 for a couple, plus $9,500 for each dependent child, and then fades out over the next $2,250.</p>
+
+<h2>Frequently asked questions</h2>
+<div class="faq">
+<details><summary>Is 1099 income taxed differently from wages in Pennsylvania?</summary><p>The state rate is the same 3.07%. The difference is that nobody withholds it for you, and that you can subtract business expenses first.</p></details>
+<details><summary>Does Pennsylvania tax tips?</summary><p>Yes. The federal tips deduction does not exist on the Pennsylvania return, so tips are taxed at 3.07% like the rest of your pay.</p></details>
+<details><summary>Do Philadelphia Uber and DoorDash drivers owe BIRT?</summary><p>Yes, if they work as independent contractors in the city. With the $100,000 exemption gone, there is no minimum. The city offers free tax preparation for small businesses, listed on its website.</p></details>
+</div>
+
+<p class="sources">Sources: <a href="https://www.pa.gov/content/dam/copapwp-pagov/en/revenue/documents/formsandpublications/formsforindividuals/pit/documents/2026/2026_rev-413i.pdf" rel="nofollow">2026 REV-413(I), estimated tax</a>; <a href="https://www.pa.gov/agencies/revenue/forms-and-publications/pa-personal-income-tax-guide/net-income-loss-from-the-operation-of-a-business,-profession-or-farm" rel="nofollow">PA Income Tax Guide, business income</a>; <a href="https://www.pa.gov/agencies/revenue/forms-and-publications/pa-personal-income-tax-guide/deductions-and-credits" rel="nofollow">PA Income Tax Guide, deductions</a>; <a href="https://www.pa.gov/agencies/revenue/resources/tax-types-and-information/personal-income-tax/tax-forgiveness" rel="nofollow">PA Tax Forgiveness</a>; <a href="https://dced.pa.gov/local-government/local-income-tax-information/local-services-tax/" rel="nofollow">DCED, Local Services Tax</a>; <a href="https://dced.pa.gov/download/gclgs-32-1-2014f-pdf/?wpdmdl=57777" rel="nofollow">DCED, local earned income tax return</a>; <a href="https://www.phila.gov/departments/department-of-revenue/forms-documents/regulations-rulings/tax-rate-history/" rel="nofollow">Philadelphia tax rate history</a>; <a href="https://www.phila.gov/services/payments-assistance-taxes/taxes/business-taxes/business-taxes-by-type/business-income-receipts-tax-birt/" rel="nofollow">Philadelphia BIRT</a>; <a href="https://www.phila.gov/media/20251028121348/Philadelphia-business-tax-changes-starting-in-FY26.pdf" rel="nofollow">Philadelphia business tax changes and NPT credit</a>. This is an estimate for planning, not tax advice.</p>
+
+<script src="{{SITE}}/assets/tax.js"></script>
+<script src="{{SITE}}/assets/state.js"></script>
+<script>
+(function(){
+  var G=GTK,T=GTS,f=G.fmt,$=function(id){return document.getElementById(id)};
+  function run(){
+    var o=T.read(),r;
+    o.philly=G.val("where")==="philly"; o.rate=Math.max(0,G.num("rate"))/100; o.gross=G.num("gross");
+    $("rate-wrap").hidden=o.philly; $("gross-wrap").hidden=!o.philly;
+    r=T.state("PA",o);
+    T.rows("o-table",[["Profit and wages, no deductions",r.taxable],["State income tax (3.07%)",r.before],r.forgiven>0&&["Tax Forgiveness",-r.forgiven],
+      !o.philly&&["Local earned income tax on your profit",r.local],
+      o.philly&&["Philadelphia Net Profits Tax",r.local],o.philly&&["Philadelphia BIRT",r.biz],o.philly&&["Credit for BIRT",-r.credit],
+      ["State and local tax",r.tax,1],["Federal tax",r.fed.total],["All together",r.tax+r.fed.total,1]]);
+    $("o-msg").textContent=(o.profit>=14000?"With $14,000 or more of income and no withholding, Pennsylvania expects quarterly payments for 2026.":"Your profit is under $14,000, so Pennsylvania estimated payments are not expected for 2026.")+" Local tax on wages is not shown, because employers withhold it.";
+    $("o-tax").textContent=f(r.tax); $("o-side").textContent=f(r.extra1099); $("o-fed").textContent=f(r.fed.total);
+    $("o-save").textContent=o.profit>0?G.pct((r.extra1099+r.fedExtra)/o.profit,0):"-";
+  }
+  G.wire(["status", "profit", "where", "rate", "gross", "wages", "deps"],run);
+})();
+</script>
