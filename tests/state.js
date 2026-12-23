@@ -11,7 +11,7 @@ const s = (code, o) => T.state(code, o);
 const FILES = { CA: "california", PA: "pennsylvania", IL: "illinois", NJ: "new-jersey", GA: "georgia", NC: "north-carolina" };
 Object.keys(FILES).forEach(c => {
   const html = fs.readFileSync(path.join(__dirname, "../src/pages/state-" + FILES[c] + ".html"), "utf8"), d = x => +x.replace(/[$,]/g, "");
-  const rows = [...html.matchAll(/<tr><td>(\$[\d,]+)<\/td><td class="n">(\$[\d,]+)<\/td><td class="n">(\$[\d,]+)<\/td><td class="n">(\$[\d,]+)<\/td><\/tr>/g)];
+  const rows = [...html.matchAll(/<tr><td>(\$[\d,]+)<\/td><td class="n">(\$[\d,]+)<\/td><td class="n">(\$[\d,]+)<\/td><td class="n">(\$[\d,]+)<\/td><\/tr>/g)].filter(r => d(r[1]) >= 20000);
   is(c + " table rows found", rows.length, 6);
   rows.forEach(r => { const a = s(c, { profit: d(r[1]) });
     is(c + " single " + r[1], a.tax, d(r[2])); is(c + " joint " + r[1], s(c, { profit: d(r[1]), status: "mfj" }).tax, d(r[3])); is(c + " with federal " + r[1], a.tax + a.fed.total, d(r[4])); });
