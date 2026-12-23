@@ -1,4 +1,4 @@
-/* GigTaxKit federal tax engine. Tax years 2026 and 2027.
+/* GigTaxWise federal tax engine. Tax years 2026 and 2027.
    2027: IRS Rev. Proc. 2026-35 (brackets, standard deduction, QBI thresholds), SSA (2027 wage base $192,300).
    2026 mileage: 72.5c for miles driven Jan 1 - Jun 30 (IR-2025-128) and 76c from Jul 1 - Dec 31 (IR-2026-29).
    The 2027 mileage rate is not out yet (IRS usually announces it in December), so 2027 uses the latest rate (76c) until then.

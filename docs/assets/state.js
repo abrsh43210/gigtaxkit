@@ -1,4 +1,4 @@
-/* GigTaxKit state income tax engine, tax year 2026. It builds on tax.js: state tax starts from federal AGI.
+/* GigTaxWise state income tax engine, tax year 2026. It builds on tax.js: state tax starts from federal AGI.
    California: FTB Tax News, October 2026 (2026 rate schedules, standard deduction, exemption credits);
    1% Behavioral Health Services Tax over $1,000,000 (2026 Form 540-ES instructions). No QBI, tips, overtime or
    senior deduction in California. The credit phase-out (federal AGI over about $250,000 single) is not applied.

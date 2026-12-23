@@ -1,4 +1,4 @@
-# GigTaxKit
+# GigTaxWise
 
 Free 2026 tax calculators and guides for US freelancers, 1099 contractors and gig drivers.
 A static site with no build tools beyond Python 3. It is built to qualify for Google AdSense.
@@ -6,7 +6,7 @@ A static site with no build tools beyond Python 3. It is built to qualify for Go
 - `src/pages/*.html`: page bodies. The first line is a JSON header (path, title, description).
 - `src/assets/tax.js`: the federal tax engine (2026 and 2027 figures). Update the numbers each November.
 - `TOOLS` and `GUIDES` in `build.py` drive the menu, sidebar, footer, home page cards and guides page. Add a new page there and it appears everywhere. The fourth item of a tool is its home page group.
-- Placeholders in pages: `{{SPOUSE}}` (spouse's wages field), `{{MORE}}` (optional deductions), `{{NEXT_DUE}}` (next estimated tax date, kept current in the browser).
+- Placeholders in pages: `{{NAME}}` (the site name; use it instead of typing the name, also in the page header), `{{SPOUSE}}` (spouse's wages field), `{{MORE}}` (optional deductions), `{{NEXT_DUE}}` (next estimated tax date, kept current in the browser).
 - `tests/check.js`: checks the tax engine and the worked examples printed on the pages. Run `node tests/check.js` after changing `tax.js`.
 - `src/assets/state.js` and `src/pages/state-*.html`: state income tax for 2026, inlined only on the state pages. Run `node tests/state.js` after changing them.
 - `build.py`: wraps each page in the layout, then writes `docs/`, `sitemap.xml`, `robots.txt` and `ads.txt`.
@@ -29,6 +29,4 @@ Settings are at the top of `build.py`, or you can pass them as environment varia
 
 ## Custom domain
 
-1. Put the domain on one line in a file named `CNAME` in the repo root, for example `gigtaxkit.com`.
-2. Set `SITE_URL = "https://gigtaxkit.com"` and rebuild.
-3. At your registrar, add the GitHub Pages DNS records. In repo Settings > Pages, set the domain and turn on HTTPS.
+The site address is set in two places that must match: `CNAME` in the repo root (the bare domain) and `SITE_URL` in `build.py`. `build.py` copies `CNAME` into `docs/`, which is where GitHub Pages reads it. The steps for the move to gigtaxwise.com are in `DOMAIN-MOVE.md`.
