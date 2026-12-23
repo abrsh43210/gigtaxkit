@@ -10,7 +10,7 @@
     <div><label for="taxyear">Tax year</label><select id="taxyear"><option value="2026">2026 (the return you file in 2027)</option><option value="2027">2027 (plan ahead)</option></select></div>
     <div><label for="where">How you're paid</label>
       <select id="where"><option value="se">1099 / self-employed (drivers, freelancers)</option><option value="w2">W-2 employee (servers, bartenders)</option></select></div>
-    <div><label for="tips">Qualified tips for the year <span class="hint">Tips customers chose to give, cash or card</span></label><div class="money"><input id="tips" inputmode="decimal" value="8000"></div></div>
+    <div><label for="tips">Qualified tips for the year <span class="hint">Tips customers chose to give. For 1099 work, only tips shown on your 1099</span></label><div class="money"><input id="tips" inputmode="decimal" value="8000"></div></div>
     <div><label for="income">Your total pay, tips included <span class="hint">For 1099 work: what the apps or clients paid</span></label><div class="money"><input id="income" inputmode="decimal" value="45000"></div></div>
     <div id="exp-wrap"><label for="expenses">Business expenses <span class="hint">Mileage, phone, supplies. 1099 work only</span></label><div class="money"><input id="expenses" inputmode="decimal" value="14000"></div></div>
     <div><label for="status">Filing status</label>
@@ -33,7 +33,7 @@
 <p>The deduction is for tips earned in a job where tipping was customary before 2025. The Treasury published the final list of these jobs in April 2026, with more than 70 of them. It includes rideshare and taxi drivers, delivery drivers, restaurant and bar staff, hair stylists, barbers, nail techs, hotel staff and many more. It runs for tax years 2025 through 2028.</p>
 <p>A tip has to be <strong>voluntary</strong>. The customer chose to give it and chose how much. These count:</p>
 <ul>
-  <li>Cash tips</li>
+  <li>Cash tips, if they are on your W-2 or 1099, or an employee reports them on Form 4137</li>
   <li>Tips added on a card or in an app</li>
   <li>Tips shared with you through a tip pool</li>
 </ul>
@@ -49,6 +49,7 @@
   <li><strong>Income limit.</strong> The $25,000 shrinks by $100 for every $1,000 of income over $150,000, or over $300,000 for joint filers. It's gone at $400,000 single or $550,000 joint.</li>
   <li><strong>Married couples must file jointly.</strong> Married filing separately gets no deduction.</li>
   <li><strong>Self-employed limit.</strong> For 1099 work, you can't deduct more tips than the profit from that work.</li>
+  <li><strong>Tips must be on a form.</strong> From 2026, 1099 workers can only deduct tips shown separately on a 1099-NEC (box 1b), 1099-MISC (box 13a) or 1099-K (box 1c). If an app sends you no 1099, you can't deduct those tips. Uber and Lyft let you ask for one.</li>
   <li><strong>Income tax only.</strong> Tips are still part of your self-employment tax, or Social Security and Medicare on a W-2.</li>
 </ul>
 <p>You don't need to itemize. The deduction comes on top of the standard deduction, so almost every tipped worker can use it.</p>
@@ -59,7 +60,7 @@
 
 <h2>How to claim it</h2>
 <ol>
-  <li>Keep your yearly earnings summary from each app. It shows tips separately from base pay.</li>
+  <li>Keep your yearly earnings summary from each app. It shows tips separately from base pay. For 1099 work, check that the tips are also in the tips box on your 1099.</li>
   <li>If you're an employee, check your W-2 and your pay stubs. Employers are starting to show qualified tips separately.</li>
   <li>Claim the deduction on Schedule 1-A of Form 1040, together with the other new deductions.</li>
   <li>Keep cash tips in a simple log with the date and amount.</li>
@@ -69,12 +70,12 @@
 <div class="faq">
 <details><summary>Do tips still count as income?</summary><p>Yes. You report all your tips as income first. The deduction then takes up to $25,000 of qualified tips back out when your income tax is figured.</p></details>
 <details><summary>Do I still pay self-employment tax on tips?</summary><p>Yes. The deduction lowers income tax only. Self-employed workers pay the 15.3% self-employment tax on profit that includes tips, and employees still have Social Security and Medicare taken from tips.</p></details>
-<details><summary>Do DoorDash, Uber Eats and Instacart tips qualify?</summary><p>Tips customers choose to add in the app count, as long as the work is a job on the Treasury's tipped list. Delivery and rideshare drivers are on that list. App base pay, peak pay and bonuses are not tips.</p></details>
+<details><summary>Do DoorDash, Uber Eats and Instacart tips qualify?</summary><p>Tips customers choose to add in the app count, as long as the work is a job on the Treasury's tipped list. Delivery and rideshare drivers are on that list. For 2026, the tips also have to be shown separately on your 1099. App base pay, peak pay and bonuses are not tips.</p></details>
 <details><summary>Should I lower my quarterly payments because of this?</summary><p>You can. The deduction lowers your income tax for the year, so your estimated payments can be a little smaller. Use our <a href="{{SITE}}/quarterly-estimated-tax-calculator/">quarterly estimated tax calculator</a> and add your tips under "More deductions".</p></details>
 <details><summary>Does my state also exempt tips?</summary><p>Not always. This is a federal deduction. Some states follow it and some don't, so check your state's rules.</p></details>
 </div>
 
-<p class="sources">Sources: <a href="https://www.irs.gov/newsroom/the-working-families-tax-cuts-what-gig-economy-workers-should-know" rel="nofollow">IRS: what gig economy workers should know</a>; <a href="https://www.irs.gov/newsroom/what-the-no-tax-on-tips-deduction-means-for-you" rel="nofollow">IRS: what the "no tax on tips" deduction means for you</a>; <a href="https://www.irs.gov/newsroom/treasury-irs-issue-final-regulations-listing-occupations-where-workers-customarily-and-regularly-receive-tips-under-the-one-big-beautiful-bill" rel="nofollow">IRS final list of tipped jobs (T.D. 10044)</a>; <a href="https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts" rel="nofollow">IRS 2027 inflation adjustments</a>. This is an estimate for planning, not tax advice.</p>
+<p class="sources">Sources: <a href="https://www.irs.gov/faqs/interest-dividends-other-types-of-income/tips/tips-1" rel="nofollow">IRS, which forms tips must be on to be deducted</a>; <a href="https://www.irs.gov/newsroom/the-working-families-tax-cuts-what-gig-economy-workers-should-know" rel="nofollow">IRS: what gig economy workers should know</a>; <a href="https://www.irs.gov/newsroom/what-the-no-tax-on-tips-deduction-means-for-you" rel="nofollow">IRS: what the "no tax on tips" deduction means for you</a>; <a href="https://www.irs.gov/newsroom/treasury-irs-issue-final-regulations-listing-occupations-where-workers-customarily-and-regularly-receive-tips-under-the-one-big-beautiful-bill" rel="nofollow">IRS final list of tipped jobs (T.D. 10044)</a>; <a href="https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts" rel="nofollow">IRS 2027 inflation adjustments</a>. This is an estimate for planning, not tax advice.</p>
 
 <script src="{{SITE}}/assets/tax.js"></script>
 <script>
