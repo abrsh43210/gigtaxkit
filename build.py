@@ -170,13 +170,6 @@ def layout(meta, body, path):
         trail = [("Home", "/")] + ([("Guides", "/guides/")] if path.startswith("/guides/") and path != "/guides/" else []) + [(title, path)]
         ld.append({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": i + 1, "name": n, "item": url(p)} for i, (n, p) in enumerate(trail)]})
-    faqs = re.findall(r'<details><summary>(.*?)</summary>(.*?)</details>', body, re.S)
-    if faqs:
-        ld.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
-            {"@type": "Question", "name": re.sub("<.*?>", "", q).strip(),
-             "acceptedAnswer": {"@type": "Answer", "text": re.sub(r"\s+", " ", re.sub("<.*?>", "", a)).strip()}}
-            for q, a in faqs]})
-    ld_html = "".join(f'<script type="application/ld+json">{json.dumps(x)}</script>' for x in ld)
 
     updated = meta.get("updated")
     updated_html = f'<p class="updated">Updated {datetime.date.fromisoformat(updated).strftime("%B %-d, %Y")}</p>' if updated else ""
@@ -191,6 +184,14 @@ def layout(meta, body, path):
         body += DUE_JS
     body = body.replace("{{SITE}}", SITE_URL).replace("{{EMAIL}}", CONTACT_EMAIL).replace("{{NAME}}", SITE_NAME)
     body = body.replace("{{UPDATED}}", updated_html)
+    # Read the FAQs only after the placeholders are filled in, so Google gets the real dates.
+    faqs = re.findall(r'<details><summary>(.*?)</summary>(.*?)</details>', body, re.S)
+    if faqs:
+        ld.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": re.sub("<.*?>", "", q).strip(),
+             "acceptedAnswer": {"@type": "Answer", "text": re.sub(r"\s+", " ", re.sub("<.*?>", "", a)).strip()}}
+            for q, a in faqs]})
+    ld_html = "".join(f'<script type="application/ld+json">{json.dumps(x)}</script>' for x in ld)
     # Every "Sources:" line becomes a sources and fact-check box (helps readers and Google trust tax pages).
     def sources_box(m):
         when = datetime.date.fromisoformat(updated).strftime("%B %-d, %Y") if updated else None
