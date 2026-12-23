@@ -24,7 +24,7 @@ NAV = [("Tools", "/"), ("Self-employment tax", "/self-employment-tax-calculator/
        ("Guides", "/guides/")]
 
 # Each tool: (path, title, one-line description, home page group). A tool with no group goes under "More calculators".
-TOOL_GROUPS = ["What you owe", "Deductions", "New deductions for 2025-2028", "Rates and business choices", "More calculators"]
+TOOL_GROUPS = ["What you owe", "Deductions", "New deductions for 2025-2028", "Rates and business choices", "State taxes", "More calculators"]
 TOOLS = [
     ("/self-employment-tax-calculator/", "Self-Employment Tax Calculator", "Social Security, Medicare and federal income tax on 1099 income, with the QBI deduction.", "What you owe"),
     ("/quarterly-estimated-tax-calculator/", "Quarterly Estimated Tax Calculator", "What to pay each quarter, using the IRS safe-harbor rules.", "What you owe"),
@@ -41,6 +41,7 @@ TOOLS = [
     ("/car-loan-interest-deduction/", "Car Loan Interest Deduction Checker", "Whether your new-car loan qualifies, and how drivers should split the interest.", "New deductions for 2025-2028"),
     ("/etsy-ebay-seller-tax-calculator/", "Etsy & eBay Seller Tax Calculator", "Profit after fees, cost of goods and shipping, the tax it adds, and whether you get a 1099-K.", "What you owe"),
     ("/self-employed-health-insurance-deduction-calculator/", "Self-Employed Health Insurance Deduction Calculator", "How much of your health, dental and long-term care premiums you can deduct, and the tax it saves.", "Deductions"),
+    ("/california-self-employment-tax-calculator/", "California 1099 Tax Calculator", "State income tax on freelance and gig income, and California's uneven quarterly payments.", "State taxes"),
 ]
 GUIDES = [
     ("/guides/quarterly-estimated-tax-due-dates/", "Quarterly Estimated Tax Due Dates for 2026 and 2027", "Every deadline, what happens if you miss one, and how to pay."),
@@ -66,6 +67,7 @@ def minify_css(css):
 # CSS and the calculator script go inside each page: one download instead of three, so pages show sooner on slow links.
 CSS = minify_css(open(os.path.join(SRC, "assets", "site.css"), encoding="utf-8").read())
 TAX_JS = open(os.path.join(SRC, "assets", "tax.js"), encoding="utf-8").read()
+STATE_JS = open(os.path.join(SRC, "assets", "state.js"), encoding="utf-8").read()  # only on the state tax pages
 
 
 # Blocks that several pages share.
@@ -182,6 +184,7 @@ def layout(meta, body, path):
     updated_html = f'<p class="updated">Updated {datetime.date.fromisoformat(updated).strftime("%B %-d, %Y")}</p>' if updated else ""
 
     body = body.replace('<script src="{{SITE}}/assets/tax.js"></script>', "<script>" + TAX_JS + "</script>")
+    body = body.replace('<script src="{{SITE}}/assets/state.js"></script>', "<script>" + STATE_JS + "</script>")
     nd = next_due()
     body = (body.replace("{{SPOUSE}}", SPOUSE).replace("{{MORE}}", MORE)
             .replace("{{TOOL_CARDS}}", tool_cards()).replace("{{GUIDE_CARDS}}", guide_cards())
@@ -195,7 +198,7 @@ def layout(meta, body, path):
     def sources_box(m):
         when = datetime.date.fromisoformat(updated).strftime("%B %-d, %Y") if updated else None
         who = f"Written and checked by {html.escape(AUTHOR)}. " if AUTHOR else ""
-        chk = f"Figures last checked against IRS and SSA publications on {when}. " if when else ""
+        chk = f"Figures last checked against {html.escape(meta.get("checked_with", "IRS and SSA publications"))} on {when}. " if when else ""
         return (f'<aside class="sources-box" aria-label="Sources and fact check"><h2>Sources and fact check</h2>'
                 f'<p>{m.group(1)}</p><p class="checked">{who}{chk}Found a mistake? '
                 f'<a href="{SITE_URL}/contact/">Tell us</a> and we will fix it.</p></aside>')
