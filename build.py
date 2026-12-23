@@ -49,6 +49,7 @@ GUIDES = [
     ("/guides/uber-driver-taxes/", "Uber Driver Taxes for 2026", "Why your 1099-K is higher than your deposits, and how to deduct Uber's fees, miles and tips."),
     ("/guides/doordash-taxes/", "DoorDash Taxes for 2026", "Your 1099-NEC, the $2,000 limit, tips and mileage for Dashers."),
     ("/guides/lyft-driver-taxes/", "Lyft Driver Taxes for 2026", "1099-K limits by state, the annual summary and Express Drive rentals."),
+    ("/guides/instacart-shopper-taxes/", "Instacart Shopper Taxes for 2026", "Where your 1099 is, what counts as a tip, and why shoppers should save more."),
     ("/guides/1099-tax-write-offs/", "1099 Tax Write-Offs for Freelancers and Gig Workers", "25 deductions for 2026, and the records to keep for each."),
     ("/guides/2027-tax-brackets/", "2027 Tax Brackets and What Changes for the Self-Employed", "Official 2027 brackets and limits next to 2026."),
     ("/guides/new-tax-rules-gig-workers-2026/", "New Tax Rules for Gig Workers in 2026", "Tips and overtime deductions, Schedule 1-A, new 1099 limits and more."),
