@@ -1,0 +1,153 @@
+<!--{"path":"/california-self-employment-tax-calculator/","kind":"tool","updated":"2026-12-23","checked_with":"Franchise Tax Board publications",
+"title":"California 1099 Tax Calculator 2026 (Freelancers and Gig Drivers)",
+"description":"Free California calculator for 1099, freelance and gig income in 2026. See your state income tax on top of federal tax, and California's 30%, 40%, 0%, 30% quarterly payments."}-->
+<h1>California Tax Calculator for 1099 and Gig Income</h1>
+<p class="lede">California taxes freelance and gig profit as ordinary income, on top of your federal tax. Enter your profit to see the state tax for 2026, what to set aside, and how much is due on each California payment date.</p>
+{{UPDATED}}
+
+<section class="tool" aria-label="Calculator">
+  <div class="fields">
+    <div><label for="status">Filing status</label>
+      <select id="status"><option value="single">Single</option><option value="mfj">Married filing jointly</option><option value="hoh">Head of household</option><option value="mfs">Married filing separately</option></select></div>
+    <div><label for="profit">1099 profit for 2026 <span class="hint">After mileage and other expenses</span></label><div class="money"><input id="profit" inputmode="decimal" value="60000"></div></div>
+    <div><label for="wages">Your W-2 wages <span class="hint">0 if none</span></label><div class="money"><input id="wages" inputmode="decimal" value="0"></div></div>
+    {{SPOUSE}}
+    <div><label for="deps">Dependents <span class="hint">Children and others you claim</span></label><input id="deps" inputmode="numeric" value="0"></div>
+    <div><label for="withheld">California tax withheld from wages <span class="hint">W-2 box 17</span></label><div class="money"><input id="withheld" inputmode="decimal" value="0"></div></div>
+  </div>
+  {{MORE}}
+  <div class="results">
+    <div class="big" aria-live="polite">
+      <div class="stat"><b id="o-tax">-</b><small>California income tax for 2026</small></div>
+      <div class="stat alt"><b id="o-side">-</b><small>Part caused by your 1099 profit</small></div>
+      <div class="stat alt"><b id="o-fed">-</b><small>Federal tax, for comparison</small></div>
+      <div class="stat alt"><b id="o-save">-</b><small>Set aside from each dollar of profit, state and federal</small></div>
+    </div>
+    <table><tbody id="o-table"></tbody></table>
+    <h3>If you pay California in installments</h3>
+    <table><tbody id="o-pay"></tbody></table>
+    <p id="o-msg" class="note"></p>
+  </div>
+</section>
+
+<h2>California's quarterly payments are not equal</h2>
+<p>The IRS expects four equal payments. California uses the same dates with different shares, and nothing is due in September:</p>
+<table>
+  <thead><tr><th>Due date for 2026 income</th><th class="n">IRS</th><th class="n">California</th></tr></thead>
+  <tbody>
+    <tr><td>April 15, 2026</td><td class="n">25%</td><td class="n">30%</td></tr>
+    <tr><td>June 15, 2026</td><td class="n">25%</td><td class="n">40%</td></tr>
+    <tr><td>September 15, 2026</td><td class="n">25%</td><td class="n">0%</td></tr>
+    <tr><td>January 15, 2027</td><td class="n">25%</td><td class="n">30%</td></tr>
+  </tbody>
+</table>
+<p>So 70% of the year's state tax is due by mid-June. If you split it into four equal parts, your first two payments are too small, and California can charge an underpayment penalty.</p>
+<p>You generally have to make these payments if you expect to owe California <strong>$500 or more</strong> for 2026 ($250 if married filing separately) after withholding and credits. You are normally safe if you pay the smaller of:</p>
+<ul>
+  <li>90% of your 2026 California tax, or</li>
+  <li>100% of your 2025 California tax. This becomes 110% if your 2025 California income (AGI) was over $150,000, or $75,000 if married filing separately.</li>
+</ul>
+<p>With 2026 California income of $1,000,000 or more, only the 90% test counts.</p>
+
+<h2>Federal deductions California does not give you</h2>
+<p>Your California return starts from your federal adjusted gross income, so your business expenses, mileage and the deduction for half of self-employment tax normally carry over. These federal deductions do not:</p>
+<ul>
+  <li><strong>The 20% business income (QBI) deduction.</strong> California says it does not conform to it.</li>
+  <li><strong>The tips deduction.</strong> The Franchise Tax Board's April 2026 bill analysis says state law has no comparable deduction. Two bills to change that, AB 1550 and SB 984, were held in committee in April and May 2026. A driver who deducts $6,000 of tips on the federal return still pays California tax on that $6,000.</li>
+  <li><strong>The overtime deduction</strong> and <strong>the $6,000 senior deduction.</strong> The state follows neither.</li>
+  <li><strong>Large equipment write-offs.</strong> California does not allow federal bonus depreciation, and it caps the Section 179 write-off at $25,000. A camera or laptop is rarely affected, but a new work vehicle can be.</li>
+</ul>
+<p>California's standard deduction is also much smaller: <strong>$5,900</strong> single or <strong>$11,800</strong> for joint and head of household, against $16,100, $32,200 and $24,150 on the federal return. Lower rates on the first dollars and a personal credit of $158 ($316 joint) make up for part of that.</p>
+
+<h2>Worked example: a designer in Oakland</h2>
+<p>Dana is single, has no other job and makes $60,000 profit in 2026.</p>
+<table>
+  <tbody>
+    <tr><td>Profit minus half of self-employment tax (federal AGI)</td><td class="n">$55,761</td></tr>
+    <tr><td>California standard deduction</td><td class="n">−$5,900</td></tr>
+    <tr><td>California taxable income</td><td class="n">$49,861</td></tr>
+    <tr><td>Tax from the 2026 brackets</td><td class="n">$1,477</td></tr>
+    <tr><td>Personal exemption credit</td><td class="n">−$158</td></tr>
+    <tr class="total"><td>California income tax</td><td class="n">$1,319</td></tr>
+    <tr><td>Federal tax on the same profit</td><td class="n">$12,037</td></tr>
+  </tbody>
+</table>
+<p>State and federal tax together come to $13,356, or about 22% of Dana's profit. Dana's California payments would be $396 in April, $527 in June, nothing in September and $396 in January.</p>
+
+<h2>California tax at different profit levels</h2>
+<p>These figures are for 1099 profit as the only income, with the standard deduction and no dependents.</p>
+<table>
+  <thead><tr><th>Profit</th><th class="n">State tax, single</th><th class="n">State tax, joint</th><th class="n">State + federal, single</th></tr></thead>
+  <tbody>
+    <tr><td>$20,000</td><td class="n">$0</td><td class="n">$0</td><td class="n">$3,025</td></tr>
+    <tr><td>$40,000</td><td class="n">$435</td><td class="n">$0</td><td class="n">$7,862</td></tr>
+    <tr><td>$60,000</td><td class="n">$1,319</td><td class="n">$334</td><td class="n">$13,356</td></tr>
+    <tr><td>$80,000</td><td class="n">$2,613</td><td class="n">$871</td><td class="n">$19,260</td></tr>
+    <tr><td>$100,000</td><td class="n">$4,254</td><td class="n">$1,614</td><td class="n">$26,618</td></tr>
+    <tr><td>$150,000</td><td class="n">$8,575</td><td class="n">$4,482</td><td class="n">$46,183</td></tr>
+  </tbody>
+</table>
+
+<h2>California tax brackets for 2026, single filers</h2>
+<table>
+  <thead><tr><th>Taxable income over</th><th class="n">Rate</th></tr></thead>
+  <tbody>
+    <tr><td>$0</td><td class="n">1%</td></tr>
+    <tr><td>$11,456</td><td class="n">2%</td></tr>
+    <tr><td>$27,157</td><td class="n">4%</td></tr>
+    <tr><td>$42,861</td><td class="n">6%</td></tr>
+    <tr><td>$59,498</td><td class="n">8%</td></tr>
+    <tr><td>$75,197</td><td class="n">9.3%</td></tr>
+    <tr><td>$384,109</td><td class="n">10.3%</td></tr>
+    <tr><td>$460,927</td><td class="n">11.3%</td></tr>
+    <tr><td>$768,213</td><td class="n">12.3%</td></tr>
+  </tbody>
+</table>
+<p>For joint filers each step is twice as wide. Taxable income over $1,000,000 pays 1% more, whatever your status. The calculator has the head of household brackets too.</p>
+
+<h2>What this calculator leaves out</h2>
+<ul>
+  <li><strong>Credits other than the exemption credits.</strong> The renter's credit, the California earned income credit and the young child credit can lower your tax.</li>
+  <li><strong>The credit cut at high incomes.</strong> Exemption credits shrink once federal income passes roughly $250,000 for a single filer.</li>
+  <li><strong>City business taxes and licenses.</strong> Many California cities charge freelancers a business tax. Check with the city you work from.</li>
+  <li><strong>Part-year residents and nonresidents,</strong> who use Form 540NR.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<div class="faq">
+<details><summary>Does California have its own self-employment tax?</summary><p>No. Self-employment tax is federal. California charges income tax on your profit, and it lets you deduct half of the federal self-employment tax because your state return starts from federal adjusted gross income.</p></details>
+<details><summary>Do I owe the $800 California tax as a freelancer?</summary><p>Not as a sole proprietor. The $800 yearly tax applies to LLCs that are organized or doing business in California, even if they make no money. An LLC with California income of $250,000 or more also owes a fee that starts at $900. The rule that skipped the $800 for a new LLC's first year only covered LLCs formed from 2021 through 2023.</p></details>
+<details><summary>Why did California skip my September payment?</summary><p>State law sets the installments at 30%, 40%, 0% and 30%. You still owe the IRS a payment in September.</p></details>
+<details><summary>Are DoorDash and Uber tips taxed in California?</summary><p>Yes. The federal tips deduction does not lower your California tax. Our <a href="{{SITE}}/tips-deduction-calculator/">tips calculator</a> shows the federal saving.</p></details>
+<details><summary>Which California form do I file?</summary><p>Form 540, with a copy of your federal Schedule C figures. Differences between federal and state rules go on Schedule CA (540). Estimated payments go with Form 540-ES or through the Franchise Tax Board's Web Pay.</p></details>
+</div>
+
+<p class="sources">Sources: <a href="https://www.ftb.ca.gov/about-ftb/newsroom/tax-news/2026/10.html" rel="nofollow">FTB Tax News, October 2026 (2026 rates, standard deduction, credits)</a>; <a href="https://www.ftb.ca.gov/forms/2026/2026-540-es-instructions.html" rel="nofollow">2026 Form 540-ES instructions</a>; <a href="https://www.ftb.ca.gov/pay/estimated-tax-payments.html" rel="nofollow">FTB, Estimated tax payments</a>; <a href="https://www.ftb.ca.gov/tax-pros/law/legislation/2025-2026/SB984-042926.pdf" rel="nofollow">FTB analysis of SB 984 (tips)</a>; <a href="https://arev.assembly.ca.gov/system/files/2026-04/ab-1550.pdf" rel="nofollow">Assembly analysis of AB 1550 (tips and overtime)</a>; <a href="https://www.ftb.ca.gov/tax-pros/law/legislation/2025-2026/SB1096-060326.pdf" rel="nofollow">FTB analysis of SB 1096 (senior deduction)</a>; <a href="https://www.ftb.ca.gov/forms/2024/2024-568-k-1-instructions.html" rel="nofollow">FTB on Section 199A</a>; <a href="https://www.ftb.ca.gov/forms/2025/2025-1001-publication.pdf" rel="nofollow">FTB Publication 1001</a>; <a href="https://www.ftb.ca.gov/file/business/types/limited-liability-company/index.html" rel="nofollow">FTB, Limited liability company</a>. This is an estimate for planning, not tax advice.</p>
+
+<script src="{{SITE}}/assets/tax.js"></script>
+<script src="{{SITE}}/assets/state.js"></script>
+<script>
+(function(){
+  var G=GTK,T=GTS,f=G.fmt,$=function(id){return document.getElementById(id)};
+  function run(){
+    var o=T.read(),r=T.state("CA",o),held=Math.max(0,G.num("withheld")),due=Math.max(0,r.tax-held);
+    $("o-tax").textContent=f(r.tax); $("o-side").textContent=f(r.extra1099); $("o-fed").textContent=f(r.fed.total);
+    $("o-save").textContent=o.profit>0?G.pct((r.extra1099+r.fedExtra)/o.profit,0):"-";
+    T.rows("o-table",[
+      ["Federal adjusted gross income",r.fed.agi],
+      ["California standard deduction",-r.ded],
+      ["California taxable income",r.taxable],
+      ["Tax from the brackets",r.before],
+      ["Exemption credits",-r.credits],
+      r.extra>0&&["1% tax on income over $1,000,000",r.extra],
+      ["California income tax (top rate "+G.pct(r.rate)+")",r.tax,1],
+      held>0&&["Withheld from wages",-held],
+      held>0&&[r.tax>=held?"Still to pay":"California refund",Math.abs(r.tax-held),1]]);
+    var need=due>=(o.status==="mfs"?250:500);
+    T.rows("o-pay",[["April 15, 2026 (30%)",need?due*.3:0],["June 15, 2026 (40%)",need?due*.4:0],["September 15, 2026 (0%)",0],["January 15, 2027 (30%)",need?due*.3:0]]);
+    $("o-msg").textContent=need?"These payments cover the full 2026 tax. If one is behind you, pay what you missed as soon as you can: the penalty grows with time."
+      :"You would owe California less than the limit for estimated payments, so you can pay when you file.";
+  }
+  G.wire(["status","profit","wages","deps","withheld"],run);
+})();
+</script>

@@ -1,0 +1,145 @@
+<!--{"path":"/new-york-self-employment-tax-calculator/","kind":"tool","updated":"2026-12-23","checked_with":"New York State and New York City tax publications",
+"title":"New York 1099 Tax Calculator 2026 (State and NYC Freelancers)",
+"description":"Free New York calculator for 1099, freelance and gig income in 2026. See New York State tax, New York City tax, the city's unincorporated business tax and the MTA tax for the self-employed."}-->
+<h1>New York Tax Calculator for 1099 and Gig Income</h1>
+<p class="lede">A New York freelancer can face up to four taxes on top of federal tax: state income tax, New York City income tax, the city's business tax and the MTA tax. Enter your profit and where you live to see which ones apply to you for 2026.</p>
+{{UPDATED}}
+
+<section class="tool" aria-label="Calculator">
+  <div class="fields">
+    <div><label for="area">Where you live</label>
+      <select id="area"><option value="nyc">New York City (five boroughs)</option><option value="sub">Nassau, Suffolk, Westchester, Rockland, Orange, Putnam or Dutchess</option><option value="rest">Elsewhere in New York State</option></select></div>
+    <div><label for="status">Filing status</label>
+      <select id="status"><option value="single">Single</option><option value="mfj">Married filing jointly</option><option value="hoh">Head of household</option><option value="mfs">Married filing separately</option></select></div>
+    <div><label for="gross">1099 income before expenses <span class="hint">Used only for the city business tax</span></label><div class="money"><input id="gross" inputmode="decimal" value="70000"></div></div>
+    <div><label for="profit">1099 profit for 2026 <span class="hint">After mileage and other expenses</span></label><div class="money"><input id="profit" inputmode="decimal" value="60000"></div></div>
+    <div><label for="wages">Your W-2 wages <span class="hint">0 if none</span></label><div class="money"><input id="wages" inputmode="decimal" value="0"></div></div>
+    {{SPOUSE}}
+    <div><label for="deps">Dependents <span class="hint">Children and others you claim</span></label><input id="deps" inputmode="numeric" value="0"></div>
+    <div><label for="where">Where you do the work</label>
+      <select id="where"><option value="city">In New York City</option><option value="out">Outside New York City</option></select></div>
+  </div>
+  {{MORE}}
+  <div class="results">
+    <div class="big" aria-live="polite">
+      <div class="stat"><b id="o-tax">-</b><small>New York taxes for 2026</small></div>
+      <div class="stat alt"><b id="o-side">-</b><small>Part caused by your 1099 profit</small></div>
+      <div class="stat alt"><b id="o-fed">-</b><small>Federal tax, for comparison</small></div>
+      <div class="stat alt"><b id="o-save">-</b><small>Set aside from each dollar of profit, New York and federal</small></div>
+    </div>
+    <table><tbody id="o-table"></tbody></table>
+    <p id="o-msg" class="note"></p>
+  </div>
+</section>
+
+<h2>The four New York taxes, and who pays each one</h2>
+<table>
+  <thead><tr><th>Tax</th><th>Who pays</th><th class="n">2026 rate</th></tr></thead>
+  <tbody>
+    <tr><td>State income tax</td><td>Everyone with enough New York income</td><td class="n">3.9% to 10.9%</td></tr>
+    <tr><td>New York City income tax</td><td>People who live in the five boroughs</td><td class="n">3.078% to 3.876%</td></tr>
+    <tr><td>Unincorporated business tax (UBT)</td><td>People who do business in the city, wherever they live</td><td class="n">4%, after credits</td></tr>
+    <tr><td>MTA tax (MCTMT)</td><td>Self-employed people earning over $150,000 in the MTA region</td><td class="n">0.60% or 0.34%</td></tr>
+  </tbody>
+</table>
+<p>The first two follow where you <em>live</em>. The last two follow where you <em>work</em>. Someone who lives in New Jersey and runs a business from a Manhattan studio can owe UBT without owing city income tax.</p>
+
+<h2>The city business tax starts later than most people think</h2>
+<p>You must file a UBT return (Form NYC-202) once your gross income from the business is over <strong>$95,000</strong>, before expenses. Filing does not always mean paying:</p>
+<ul>
+  <li>You first take off 20% of net income (up to $10,000) for your own work, and a $5,000 exemption.</li>
+  <li>The tax is 4% of the rest. If it comes to <strong>$3,400 or less</strong>, a credit wipes it out.</li>
+  <li>Between $3,400 and $5,400 the credit shrinks. At $5,400 or more you pay it all.</li>
+</ul>
+<p>For a freelancer working only in the city, that means no UBT until <strong>profit passes $100,000</strong>, and the full tax from $150,000. City residents also get part of it back as a credit on their city income tax: all of it with city taxable income up to $42,000, falling to 23% at $142,000.</p>
+
+<h2>Tips are now free of New York income tax, up to $25,000</h2>
+<p>Starting with 2026, New York lets you subtract the same tips you deduct on your federal return, up to $25,000. It goes on Form IT-225 with code S-145. For a delivery driver in the city with $30,000 of profit that includes $5,000 of tips, this saves about $447 in state and city tax. It does not lower self-employment tax. Add your tips under "More deductions" in the calculator.</p>
+<p>The federal 20% business income (QBI) deduction does not carry over. New York starts from your federal adjusted gross income, which is figured before QBI, and has its own standard deduction: $8,000 single, $16,050 joint and $11,200 head of household.</p>
+
+<h2>Worked example: a video editor in Queens</h2>
+<p>Sam is single, lives and works in Queens, bills $70,000 and has $60,000 of profit.</p>
+<table>
+  <tbody>
+    <tr><td>Profit minus half of self-employment tax (federal AGI)</td><td class="n">$55,761</td></tr>
+    <tr><td>New York standard deduction</td><td class="n">−$8,000</td></tr>
+    <tr><td>New York taxable income</td><td class="n">$47,761</td></tr>
+    <tr><td>State income tax</td><td class="n">$2,414</td></tr>
+    <tr><td>City income tax, after the school tax credits</td><td class="n">$1,563</td></tr>
+    <tr><td>City business tax (gross income under $95,000)</td><td class="n">$0</td></tr>
+    <tr class="total"><td>New York taxes</td><td class="n">$3,977</td></tr>
+    <tr><td>Federal tax on the same profit</td><td class="n">$12,037</td></tr>
+  </tbody>
+</table>
+<p>Together that is $16,014, or about 27% of Sam's profit. The same person in Buffalo would owe $2,414 to New York and nothing to a city.</p>
+
+<h2>New York tax at different profit levels</h2>
+<p>Single filer, no other income, living and working in New York City. The last column adds federal tax.</p>
+<table>
+  <thead><tr><th>Profit</th><th class="n">State tax</th><th class="n">City taxes, with UBT</th><th class="n">All, with federal</th></tr></thead>
+  <tbody>
+    <tr><td>$20,000</td><td class="n">$423</td><td class="n">$245</td><td class="n">$3,693</td></tr>
+    <tr><td>$40,000</td><td class="n">$1,410</td><td class="n">$895</td><td class="n">$9,732</td></tr>
+    <tr><td>$60,000</td><td class="n">$2,414</td><td class="n">$1,563</td><td class="n">$16,014</td></tr>
+    <tr><td>$80,000</td><td class="n">$3,418</td><td class="n">$2,239</td><td class="n">$22,305</td></tr>
+    <tr><td>$100,000</td><td class="n">$4,443</td><td class="n">$2,917</td><td class="n">$29,725</td></tr>
+    <tr><td>$150,000</td><td class="n">$7,545</td><td class="n">$8,330</td><td class="n">$53,483</td></tr>
+  </tbody>
+</table>
+<p>The $150,000 row assumes all the profit comes from work in the city.</p>
+
+<h2>Paying during the year</h2>
+<p>New York expects estimated payments if you will owe <strong>$300 or more</strong> to the state, the city or Yonkers for 2026 after withholding and credits. That is much lower than the federal $1,000. Payments are four equal parts, on the federal dates: April 15, June 15 and September 15, 2026, and January 15, 2027.</p>
+<p>You are generally safe from a penalty if you pay 90% of your 2026 tax or 100% of your 2025 tax. That second figure is 110% if your 2025 New York AGI was over $150,000 ($75,000 if married filing separately). One payment with Form IT-2105 can cover state tax, city tax and the MTA tax. UBT is separate and goes to the New York City Department of Finance, with estimated payments if you expect it to pass $3,400.</p>
+
+<h2>The MTA tax over $150,000</h2>
+<p>If your net self-employment earnings in one of the two MTA zones pass $150,000 for the year, the tax applies to <strong>all</strong> the earnings in that zone, not only the part above the line. It is 0.60% in the five boroughs (Zone 1) and 0.34% in Rockland, Nassau, Suffolk, Orange, Putnam, Dutchess and Westchester (Zone 2). The limit is per person, even on a joint return. Net earnings are 92.35% of profit, so it starts at about $162,400 of profit.</p>
+
+<h2>What this calculator leaves out</h2>
+<ul>
+  <li><strong>Household credits and the city's credit for low-income families.</strong> The state household credit is for lower incomes, up to $28,000 for a single filer.</li>
+  <li><strong>Child, child care and earned income credits,</strong> which can be large for families.</li>
+  <li><strong>The Yonkers resident surcharge.</strong></li>
+  <li><strong>Work split between places.</strong> The calculator treats all your profit as earned in one place. The UBT return lets you allocate income for work done outside the city.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<div class="faq">
+<details><summary>Do freelancers in New York City pay extra tax?</summary><p>City residents pay city income tax of 3.078% to 3.876% on top of state tax. Freelancers with more than $95,000 of gross income must also file for the unincorporated business tax, though credits remove it up to about $100,000 of profit.</p></details>
+<details><summary>Do Uber and DoorDash drivers owe UBT?</summary><p>A self-employed driver is running a business, so the same $95,000 gross income test applies. Gross means the fares and pay before expenses and app fees, so check the total on your tax summary, not your bank deposits.</p></details>
+<details><summary>Does an LLC avoid the city business tax?</summary><p>No. A single-member LLC files Form NYC-202, the same as a sole proprietor.</p></details>
+<details><summary>I live in New Jersey and work in New York City. What do I pay?</summary><p>You do not pay city income tax as a nonresident, but New York State taxes the income you earn there, and UBT can apply to business done in the city. This calculator is for full-year New York residents.</p></details>
+</div>
+
+<p class="sources">Sources: <a href="https://www.tax.ny.gov/pdf/current_forms/it/it2105i.pdf" rel="nofollow">2026 Form IT-2105 instructions (State and City rates, MCTMT, estimated tax)</a>; <a href="https://www.tax.ny.gov/forms/current-forms/it/it201i.htm" rel="nofollow">2026 Form IT-201 instructions</a>; <a href="https://www.tax.ny.gov/forms/current-forms/it/it225i.htm" rel="nofollow">2026 Form IT-225 instructions (tips, S-145)</a>; <a href="https://www.governor.ny.gov/news/governor-hochul-signs-budget-makes-new-york-more-affordable-keeps-new-yorkers-safe-and-expands" rel="nofollow">Governor's office on the tips exclusion</a>; <a href="https://www.nyc.gov/assets/finance/html/business_tax_forms/nyc-202-instr_2026.pdf" rel="nofollow">2026 Form NYC-202 instructions, draft of July 2026 (UBT)</a>; <a href="https://www.tax.ny.gov/pdf/current_forms/it/it219i.pdf" rel="nofollow">Form IT-219 instructions (credit for UBT)</a>. This is an estimate for planning, not tax advice.</p>
+
+<script src="{{SITE}}/assets/tax.js"></script>
+<script src="{{SITE}}/assets/state.js"></script>
+<script>
+(function(){
+  var G=GTK,T=GTS,f=G.fmt,$=function(id){return document.getElementById(id)};
+  function run(){
+    var o=T.read(); o.area=G.val("area"); o.gross=G.num("gross"); o.cityWork=G.val("where")==="city";
+    var r=T.state("NY",o),gross=Math.max(o.gross,o.profit);
+    $("o-tax").textContent=f(r.tax); $("o-side").textContent=f(r.extra1099); $("o-fed").textContent=f(r.fed.total);
+    $("o-save").textContent=o.profit>0?G.pct((r.extra1099+r.fedExtra)/o.profit,0):"-";
+    T.rows("o-table",[
+      ["Federal adjusted gross income",r.fed.agi],
+      r.tips>0&&["Tips subtraction",-r.tips],
+      ["New York standard deduction",-r.ded],
+      o.deps>0&&["Dependent exemptions",-1000*o.deps],
+      ["New York taxable income",r.taxable],
+      ["State income tax (top rate "+G.pct(r.rate,2)+")",r.state],
+      o.area==="nyc"&&["City income tax",r.city],
+      o.cityWork&&["City business tax (UBT)",r.biz],
+      r.bizCredit>0&&["Credit for UBT on city income tax",-r.bizCredit],
+      r.mta>0&&["MTA tax (MCTMT)",r.mta],
+      ["New York taxes",r.tax,1],
+      ["Federal tax",r.fed.total],
+      ["New York and federal together",r.tax+r.fed.total,1]]);
+    $("o-msg").textContent=(o.cityWork&&gross>95000?(r.biz>0?"Your gross income is over $95,000, so you file Form NYC-202 and pay UBT. ":"Your gross income is over $95,000, so you file Form NYC-202 even though the credit brings the tax to $0. "):"")
+      +(r.tax-r.biz+r.bizCredit>=300?"New York expects estimated payments, because you would owe $300 or more unless wage withholding covers it.":"You would owe less than $300 in income tax, so no New York estimated payments are needed.");
+  }
+  G.wire(["area","status","gross","profit","wages","deps","where"],run);
+})();
+</script>
