@@ -9,7 +9,7 @@
   <div class="fields">
     <div><label for="taxyear">Tax year</label><select id="taxyear"><option value="2026">2026 (the return you file in 2027)</option><option value="2027">2027 (plan ahead)</option></select></div>
     <div><label for="earn">Earnings from all apps <span class="hint">Fares, delivery pay, tips, bonuses</span></label><div class="money"><input id="earn" inputmode="decimal" value="45000"></div></div>
-    <div><label for="tips">Tips included in that <span class="hint">Only tips customers chose to give</span></label><div class="money"><input id="tips" inputmode="decimal" value="6000"></div></div>
+    <div><label for="tips">Tips included in that <span class="hint">Only tips customers chose to give that are on your 1099</span></label><div class="money"><input id="tips" inputmode="decimal" value="6000"></div></div>
     <div><label for="miles">Business miles <span class="hint">Your own log, including miles between trips</span></label><input id="miles" inputmode="decimal" value="20000"></div>
     <div id="late-wrap"><label for="late">Of those, miles driven July 1 or later <span class="hint">The IRS rate rose to 76¢ on July 1. Leave blank to split 50/50</span></label><input id="late" inputmode="decimal" value="" placeholder="Half"></div>
     <div><label for="fees">App fees taken out <span class="hint">Only if your 1099-K shows gross before fees</span></label><div class="money"><input id="fees" inputmode="decimal" value="0"></div></div>
@@ -37,10 +37,11 @@
 <p>The catch is that the deduction has to be backed by records. The trip miles the apps track miss the miles you drive between orders and to pickups. Keep your own log, and note your odometer on January 1 and December 31.</p>
 
 <h2>The new deduction for tips</h2>
-<p>From 2025 through 2028, workers in jobs where tips are customary can deduct up to <strong>$25,000</strong> of qualified tips a year. Rideshare drivers and delivery drivers, including app-based ones, are on the IRS's final list of these jobs (April 2026). Qualified tips are the ones customers chose to give you, in the app or in cash. Pay set by the app, bonuses and surge pay don't count.</p>
+<p>From 2025 through 2028, workers in jobs where tips are customary can deduct up to <strong>$25,000</strong> of qualified tips a year. Rideshare drivers and delivery drivers, including app-based ones, are on the IRS's final list of these jobs (April 2026). Qualified tips are the ones customers chose to give you. Pay set by the app, bonuses and surge pay don't count.</p>
 <p>The deduction has limits:</p>
 <ul>
   <li>It lowers <strong>income tax only</strong>. You still pay self-employment tax on your tips.</li>
+  <li>For 2026, your tips must be <strong>shown separately on a 1099</strong>. No 1099 means no deduction. Cash tips the app doesn't know about usually can't be deducted.</li>
   <li>It can't be more than your net profit from driving.</li>
   <li>It shrinks by $100 for every $1,000 of income over $150,000, or $300,000 if you're married filing jointly.</li>
   <li>Married couples have to file jointly to claim it.</li>
@@ -65,7 +66,7 @@
 <details><summary>I drive for two apps at once. How do I count miles?</summary><p>Count each mile once, even with both apps on. Add the earnings and expenses from all apps together on one Schedule C.</p></details>
 </div>
 
-<p class="sources">Sources: <a href="https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts" rel="nofollow">IRS 2027 inflation adjustments (Rev. Proc. 2026-35)</a>; <a href="https://www.irs.gov/businesses/gig-economy-tax-center" rel="nofollow">IRS Gig Economy Tax Center</a>; <a href="https://www.irs.gov/newsroom/the-working-families-tax-cuts-what-gig-economy-workers-should-know" rel="nofollow">IRS: what gig workers should know about the new law</a>; <a href="https://www.irs.gov/tax-professionals/standard-mileage-rates" rel="nofollow">IRS standard mileage rates (72.5¢ Jan-Jun 2026, 76¢ Jul-Dec 2026)</a>; <a href="https://www.irs.gov/newsroom/treasury-irs-issue-final-regulations-listing-occupations-where-workers-customarily-and-regularly-receive-tips-under-the-one-big-beautiful-bill" rel="nofollow">IRS final list of tipped jobs (T.D. 10044)</a>; 2026 brackets from IRS Rev. Proc. 2025-32. This is an estimate for planning, not tax advice.</p>
+<p class="sources">Sources: <a href="https://www.irs.gov/faqs/interest-dividends-other-types-of-income/tips/tips-1" rel="nofollow">IRS, which forms tips must be on to be deducted</a>; <a href="https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts" rel="nofollow">IRS 2027 inflation adjustments (Rev. Proc. 2026-35)</a>; <a href="https://www.irs.gov/businesses/gig-economy-tax-center" rel="nofollow">IRS Gig Economy Tax Center</a>; <a href="https://www.irs.gov/newsroom/the-working-families-tax-cuts-what-gig-economy-workers-should-know" rel="nofollow">IRS: what gig workers should know about the new law</a>; <a href="https://www.irs.gov/tax-professionals/standard-mileage-rates" rel="nofollow">IRS standard mileage rates (72.5¢ Jan-Jun 2026, 76¢ Jul-Dec 2026)</a>; <a href="https://www.irs.gov/newsroom/treasury-irs-issue-final-regulations-listing-occupations-where-workers-customarily-and-regularly-receive-tips-under-the-one-big-beautiful-bill" rel="nofollow">IRS final list of tipped jobs (T.D. 10044)</a>; 2026 brackets from IRS Rev. Proc. 2025-32. This is an estimate for planning, not tax advice.</p>
 
 <script src="{{SITE}}/assets/tax.js"></script>
 <script>
