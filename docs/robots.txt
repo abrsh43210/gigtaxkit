@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://abrsh43210.github.io/gigtaxkit/sitemap.xml
+Sitemap: https://gigtaxwise.com/sitemap.xml

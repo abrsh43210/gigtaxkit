@@ -6,8 +6,8 @@ Edit the CONFIG block, then run:  python3 build.py
 import json, os, re, shutil, datetime, html
 
 # ---------------- CONFIG ----------------
-SITE_NAME = "GigTaxKit"
-SITE_URL = os.environ.get("SITE_URL", "https://abrsh43210.github.io/gigtaxkit")  # no trailing slash; change when you add a domain
+SITE_NAME = "GigTaxWise"  # pages write it as {{NAME}}
+SITE_URL = os.environ.get("SITE_URL", "https://gigtaxwise.com")  # no trailing slash; must match the domain in CNAME
 CONTACT_EMAIL = os.environ.get("CONTACT_EMAIL", "gigtaxkit.help@gmail.com")           # put a real inbox you read here
 ADSENSE_CLIENT = os.environ.get("ADSENSE_CLIENT", "")                            # e.g. "ca-pub-1234567890123456" after AdSense gives it to you
 GA_ID = os.environ.get("GA_ID", "GTM-MNXD93D2")                                            # optional Google Analytics 4 id, e.g. "G-XXXXXXX"
@@ -240,7 +240,7 @@ def layout(meta, body, path):
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="site"><div class="wrap"><a class="logo" href="{SITE_URL}/">Gig<span>Tax</span>Kit</a><nav class="main" aria-label="Main">{nav}</nav><details class="menu"><summary>Menu</summary><nav aria-label="Menu">{mnav}</nav></details></div></header>
+<header class="site"><div class="wrap"><a class="logo" href="{SITE_URL}/">Gig<span>Tax</span>Wise</a><nav class="main" aria-label="Main">{nav}</nav><details class="menu"><summary>Menu</summary><nav aria-label="Menu">{mnav}</nav></details></div></header>
 <main id="main">{('<div class="band"><div class="wrap">' + band + '</div></div>') if band else ''}<div class="wrap">{content}</div></main>
 <footer class="site"><div class="wrap">
 <div class="foot-links"><nav aria-label="All calculators"><h2>Calculators</h2><ul>{foot_tools}</ul></nav><nav aria-label="All guides"><h2>Guides</h2><ul>{foot_guides}</ul></nav></div>
@@ -267,7 +267,7 @@ def build():
             continue
         raw = open(os.path.join(SRC, "pages", name), encoding="utf-8").read()
         m = re.match(r"\s*<!--(.*?)-->", raw, re.S)
-        meta = json.loads(m.group(1))
+        meta = json.loads(m.group(1).replace("{{NAME}}", SITE_NAME))
         body = raw[m.end():]
         path = meta["path"]
         if path == "/404":
@@ -281,7 +281,7 @@ def build():
         if SITE_URL == "__ROOT__":  # preview mode: relative links that work from plain files
             depth = os.path.relpath(target, OUT).count(os.sep)
             pre = "../" * depth
-            page = page.replace("</title>", '</title>\n<meta name="claude:search" content="Preview of GigTaxKit, a website of free 2026 US tax calculators for freelancers and gig workers: self-employment tax, quarterly estimated payments, mileage deduction, hourly rate and 1099 vs W-2. Clean white pages with green accents, live results beside the inputs, and plain-English guides.">', 1)
+            page = page.replace("</title>", '</title>\n<meta name="claude:search" content="Preview of GigTaxWise, a website of free 2026 US tax calculators for freelancers and gig workers: self-employment tax, quarterly estimated payments, mileage deduction, hourly rate and 1099 vs W-2. Clean white pages with green accents, live results beside the inputs, and plain-English guides.">', 1)
             page = re.sub(r'__ROOT__/([^"\'?#]*?)/?(?=["\'?#])',
                           lambda m: pre + (m.group(1) + "/index.html" if m.group(1) and "." not in m.group(1).split("/")[-1] else (m.group(1) or "index.html")), page)
         open(target, "w", encoding="utf-8").write(page)
