@@ -24,6 +24,19 @@ is("Health page saving", e({ profit: 60000 }).incomeTax - e({ profit: 60000, oth
 is("Etsy page Lily", e({ profit: 14700 }).total, 2077);
 is("Etsy page Marcus", side({ profit: 5112, wages: 55000 }), 1178);
 is("2027 guide: tax drop at $60,000", e({ profit: 60000 }).total - e({ profit: 60000, year: 2027 }).total, 56);
+is("Uber guide: Dana", e({ profit: 20765, tips: 3000 }).total, 2934);
+is("Uber guide: fees not deducted", e({ profit: 34765, tips: 3000 }).total, 5969);
+is("Uber guide: Lee with a form", side({ profit: 6345, wages: 45000, tips: 1500 }), 1319);
+is("Uber guide: Lee without", side({ profit: 6345, wages: 45000 }), 1463);
+is("DoorDash guide: Priya", side({ profit: 7295, wages: 45000, tips: 5000 }), 1196);
+is("DoorDash guide: Priya, no log", side({ profit: 11750, wages: 45000, tips: 5000 }), 2229);
+is("DoorDash guide: Priya, no tips deduction", side({ profit: 7295, wages: 45000 }), 1682);
+is("DoorDash guide: no form", side({ profit: 1206, wages: 45000 }) - side({ profit: 1206, wages: 45000, tips: 900 }), 65);
+is("Lyft guide: Alex", e({ profit: 19215, tips: 3500 }).total, 2715);
+is("Lyft guide: tips not on a form", e({ profit: 19215 }).total - e({ profit: 19215, tips: 3500 }).total, 136);
+is("Instacart guide: shopping", e({ profit: 22717.5, tips: 12000 }).total, 3210);
+is("Instacart guide: driving", e({ profit: 16035, tips: 12000 }).total, 2266);
+is("Instacart guide: no tips deduction", e({ profit: 22717.5 }).total, 3611);
 
 // Rules
 is("Own wages use up the Social Security cap", e({ wages: 184500, profit: 50000 }).seSS, 0);
