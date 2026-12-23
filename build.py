@@ -42,6 +42,7 @@ TOOLS = [
     ("/etsy-ebay-seller-tax-calculator/", "Etsy & eBay Seller Tax Calculator", "Profit after fees, cost of goods and shipping, the tax it adds, and whether you get a 1099-K.", "What you owe"),
     ("/self-employed-health-insurance-deduction-calculator/", "Self-Employed Health Insurance Deduction Calculator", "How much of your health, dental and long-term care premiums you can deduct, and the tax it saves.", "Deductions"),
     ("/california-self-employment-tax-calculator/", "California 1099 Tax Calculator", "State income tax on freelance and gig income, and California's uneven quarterly payments.", "State taxes"),
+    ("/new-york-self-employment-tax-calculator/", "New York 1099 Tax Calculator", "State and New York City income tax, the city business tax and the MTA tax on freelance and gig income.", "State taxes"),
 ]
 GUIDES = [
     ("/guides/quarterly-estimated-tax-due-dates/", "Quarterly Estimated Tax Due Dates for 2026 and 2027", "Every deadline, what happens if you miss one, and how to pay."),

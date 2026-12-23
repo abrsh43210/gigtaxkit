@@ -26,5 +26,21 @@ is("CA 1% over $1,000,000", s("CA", { otherIncome: 1105900 }).extra, 1000);
 is("CA page: Dana", s("CA", { profit: 60000 }).tax, 1319);
 is("CA ignores the tips deduction", s("CA", { profit: 60000, tips: 6000 }).tax, 1319);
 
+// New York: the base amounts printed in the State and City rate schedules, and the page's figures
+const ny = (o, k) => s("NY", o)[k || "tax"], N = (x, st, k) => ny({ otherIncome: x + { single: 8000, mfj: 16050, hoh: 11200 }[st], status: st, area: "nyc" }, k);
+is("NY single 80,650", N(80650, "single", "state"), 4191, 1); is("NY joint 27,900", N(27900, "mfj", "state"), 1174); is("NY head of household 20,900", N(20900, "hoh", "state"), 879, 1);
+is("NY all income at 5.4% past $157,650 of AGI", window.GTS.nyTax(161550, 177600, "mfj"), 161550 * .054);
+is("NY recapture, single, second step", window.GTS.nyTax(300000, 215400, "single"), 12141 + (300000 - 215400) * .0685 + 567, 1.5);
+is("NY recapture, single, second step full", window.GTS.nyTax(300000, 400000, "single"), 300000 * .0685);
+is("NYC single 50,000 before credits", N(50000, "single", "city") + 63 + 12000 * .00171 + 38000 * .00228, 1813, 1);
+is("UBT none at $100,000 profit", window.GTS.ubt(150000, 100000), 0); is("UBT NYC-202 example: $3,900 of tax", window.GTS.ubt(200000, 112500), 975);
+is("UBT full at $150,000", window.GTS.ubt(150000, 150000), 5400); is("UBT needs $95,000 gross", window.GTS.ubt(95000, 95000), 0);
+is("MTA tax on all earnings", ny({ profit: 200000, area: "nyc" }, "mta"), 200000 * .9235 * .006); is("No MTA tax under the line", ny({ profit: 162000, area: "nyc" }, "mta"), 0);
+is("NY page: Sam", ny({ profit: 60000, area: "nyc", cityWork: true }), 3977); is("NY page: Sam in Buffalo", ny({ profit: 60000 }), 2414);
+is("NY page: tips saving", ny({ profit: 30000, area: "nyc" }) - ny({ profit: 30000, area: "nyc", tips: 5000 }), 447);
+[...fs.readFileSync(path.join(__dirname, "../src/pages/state-new-york.html"), "utf8").matchAll(/<tr><td>\$([\d,]+)<\/td><td class="n">\$([\d,]+)<\/td><td class="n">\$([\d,]+)<\/td><td class="n">\$([\d,]+)<\/td><\/tr>/g)].forEach(m => {
+  const v = m.slice(1).map(x => +x.replace(/,/g, "")), a = s("NY", { profit: v[0], area: "nyc", cityWork: true });
+  is("NY table state " + v[0], a.state, v[1]); is("NY table city " + v[0], a.tax - a.state, v[2]); is("NY table all " + v[0], a.tax + a.fed.total, v[3]); });
+
 console.log(bad ? bad + " of " + n + " checks failed" : "All " + n + " checks passed");
 process.exit(bad ? 1 : 0);
