@@ -8,6 +8,10 @@
    Pennsylvania: 3.07% of wages and net profits with no standard deduction and no loss offset (REV-413I, PA income tax guide);
    Philadelphia 2026 rates: Net Profits Tax 3.735% (resident), BIRT 1.395 mills on receipts and 5.65% on net income,
    with 60% of the BIRT net income part credited against the Net Profits Tax.
+   Illinois: 4.95%, exemption $2,925 (none over $250,000 / $500,000 of AGI), $1,000 more at 65 (IDOR answer 851).
+   New Jersey: 2026 NJ-1040-ES tables. Starts from business profit, not federal AGI, so half of SE tax is not deducted.
+   Georgia: HB 463 (2026): 4.99%, deduction 15,000 / 30,000, $5,000 a dependent, first $1,750 of cash tips.
+   North Carolina: 3.99%, G.S. 105-153.5 standard deduction and child deduction table.
    Household credits (New York AGI up to $32,000) and other credits are not applied. */
 (function (w) {
   "use strict";
@@ -99,6 +103,34 @@
       credit = Math.min(local, profit * .0565 * .6);
     } else if (!o.philly) local = profit * (o.rate || 0);
     return { taxable: profit + pay, before: before, forgiven: before - st, state: st, local: local, biz: biz, credit: credit, city: local + biz - credit, tax: st + local + biz - credit, rate: .0307 };
+  };
+  S.IL = function (r, o) {
+    var joint = o.status === "mfj", ex = r.agi > (joint ? 5e5 : 25e4) ? 0 : 2925 * ((joint ? 2 : 1) + (o.deps || 0)) + 1000 * (o.over65 || 0);
+    var x = Math.max(0, r.agi - ex), before = x * .0495, credits = r.agi > (joint ? 5e5 : 25e4) ? 0 : Math.min(before, (o.ptax || 0) * .05);
+    return { ded: ex, taxable: x, before: before, credits: credits, tax: before - credits, rate: .0495 };
+  };
+  var NJ = {
+    single: [[0, .014], [20000, .0175], [35000, .035], [40000, .05525], [75000, .0637], [500000, .0897], [1e6, .1075]],
+    mfj: [[0, .014], [20000, .0175], [50000, .0245], [70000, .035], [80000, .05525], [150000, .0637], [500000, .0897], [1e6, .1075]]
+  };
+  NJ.hoh = NJ.mfj;
+  /* o.otherDeductions = self-employed health insurance and solo 401(k), which New Jersey also allows. */
+  S.NJ = function (r, o) {
+    var s = o.status, joint = s === "mfj", b = by(NJ, s), gross = (o.profit || 0) + (o.wages || 0) + (joint ? o.wagesSpouse || 0 : 0);
+    var adj = Math.max(0, o.otherDeductions || 0), ex = 1000 * (joint ? 2 : 1) + 1500 * (o.deps || 0), x = Math.max(0, gross - adj - ex);
+    if (gross <= (joint || s === "hoh" ? 20000 : 10000)) return { gross: gross, adj: adj, ded: ex, taxable: 0, tax: 0, rate: 0, under: true };
+    return { gross: gross, adj: adj, ded: ex, taxable: x, tax: brackets(x, b), rate: rateAt(x, b) };
+  };
+  S.GA = function (r, o) {
+    var tips = Math.min(1750, o.tips || 0, o.profit || 0), ded = o.status === "mfj" ? 30000 : 15000, dep = 5000 * (o.deps || 0);
+    var x = Math.max(0, r.agi - tips - ded - dep);
+    return { tips: tips, ded: ded, dep: dep, taxable: x, tax: x * .0499, rate: .0499 };
+  };
+  S.NC = function (r, o) {
+    var s = o.status, ded = by({ single: 12750, mfj: 25500, hoh: 19125 }, s);
+    var step = by({ single: 1e4, mfj: 2e4, hoh: 15e3 }, s), n = Math.max(0, Math.ceil(r.agi / step) - 2);  /* $500 less a child per step of AGI */
+    var child = Math.max(0, 3000 - 500 * n) * (o.deps || 0), x = Math.max(0, r.agi - ded - child);
+    return { ded: ded, child: child, taxable: x, tax: x * .0399, rate: .0399 };
   };
 
   /* State tax for the whole return, and the part caused by the 1099 profit. */
