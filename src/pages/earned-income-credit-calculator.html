@@ -1,0 +1,143 @@
+<!--{"path":"/self-employed-earned-income-credit-calculator/","kind":"tool","updated":"2026-12-24",
+"title":"Earned Income Credit Calculator for Self-Employed (2026 and 2027)",
+"description":"Free EITC calculator for freelancers, 1099 contractors and gig drivers. Enter your profit and children to see your earned income credit, and how much of your self-employment tax it covers."}-->
+<h1>Earned Income Credit Calculator for the Self-Employed</h1>
+<p class="lede">The earned income tax credit (EITC, or EIC) pays up to <strong>$8,231</strong> for 2026 to people with low or middle incomes, and gig work counts. It can wipe out your self-employment tax and still leave a refund. Enter your profit and your children to see your credit.</p>
+{{UPDATED}}
+
+<section class="tool" aria-label="Calculator">
+  <div class="fields">
+    <div><label for="taxyear">Tax year</label><select id="taxyear"><option value="2026">2026 (the return you file in 2027)</option><option value="2027">2027 (plan ahead)</option></select></div>
+    <div><label for="status">Filing status</label>
+      <select id="status"><option value="single">Single</option><option value="hoh" selected>Head of household</option><option value="mfj">Married filing jointly</option><option value="mfs">Married filing separately, living apart</option></select></div>
+    <div><label for="kids">Qualifying children <span class="hint">Lived with you in the US more than half the year and have a Social Security number valid for work</span></label>
+      <select id="kids"><option value="0">None</option><option value="1" selected>1</option><option value="2">2</option><option value="3">3 or more</option></select></div>
+    <div id="age-wrap"><label for="ageok">Are you 25 to 64 at the end of the year? <span class="hint">On a joint return, one of you is enough</span></label><select id="ageok"><option value="1">Yes</option><option value="0">No</option></select></div>
+    <div><label for="profit">Net profit from gig or freelance work <span class="hint">After mileage and all other expenses. Use a minus sign for a loss</span></label><div class="money"><input id="profit" inputmode="text" value="24000"></div></div>
+    <div><label for="other">Your W-2 job wages <span class="hint">0 if none</span></label><div class="money"><input id="other" inputmode="decimal" value="0"></div></div>
+    {{SPOUSE}}
+    <div><label for="invest">Investment income <span class="hint">Interest, dividends, capital gains, rent</span></label><div class="money"><input id="invest" inputmode="decimal" value="0"></div></div>
+    <div><label for="misc">Other taxable income <span class="hint">Such as unemployment pay or a pension</span></label><div class="money"><input id="misc" inputmode="decimal" value="0"></div></div>
+  </div>
+  <div class="results">
+    <div class="big" aria-live="polite">
+      <div class="stat"><b id="o-credit">-</b><small>Your estimated earned income credit</small></div>
+      <div class="stat alt"><b id="o-tax">-</b><small>Income tax and self-employment tax before the credit</small></div>
+      <div class="stat alt"><b id="o-net">-</b><small id="o-net-label">Left over after the credit pays your tax</small></div>
+    </div>
+    <table><tbody id="o-table"></tbody></table>
+    <p id="o-msg" class="note"></p>
+  </div>
+</section>
+
+<h2>Income limits and the most you can get</h2>
+<p>Your earned income and your adjusted gross income (AGI) both have to be under the limit for your family. For your 2026 return:</p>
+<table>
+  <thead><tr><th>Qualifying children</th><th class="n">Largest credit</th><th class="n">Limit, single or head of household</th><th class="n">Limit, married filing jointly</th></tr></thead>
+  <tbody>
+    <tr><td>None</td><td class="n">$664</td><td class="n">$19,540</td><td class="n">$26,820</td></tr>
+    <tr><td>1</td><td class="n">$4,427</td><td class="n">$51,593</td><td class="n">$58,863</td></tr>
+    <tr><td>2</td><td class="n">$7,316</td><td class="n">$58,629</td><td class="n">$65,899</td></tr>
+    <tr><td>3 or more</td><td class="n">$8,231</td><td class="n">$62,974</td><td class="n">$70,244</td></tr>
+  </tbody>
+</table>
+<p>For 2027 the largest credits rise to $685, $4,573, $7,552 and $8,496. Your investment income also has to be $12,200 or less for 2026, and $12,600 or less for 2027.</p>
+
+<h2>What counts as earned income when you work for yourself</h2>
+<p>It is your <strong>net profit minus the deductible half of your self-employment tax</strong>, plus any wages. It is not the total on your 1099, and it is not what the app paid into your bank account. Work out your profit first. The <a href="{{SITE}}/driver-tax-calculator/">driver tax calculator</a> does this for rideshare and delivery work.</p>
+<ul>
+  <li><strong>A loss counts too.</strong> If your business lost money, the loss is taken off your wages, and that can change your credit.</li>
+  <li><strong>Income without a 1099 counts.</strong> Report it all. Cash and small jobs are part of your earned income.</li>
+  <li><strong>You have to claim every expense you're allowed.</strong> Leaving out mileage to show a higher profit and get a larger credit is not allowed. The IRS says self-employed people must report all income and deduct all allowable expenses.</li>
+  <li><strong>The tips deduction doesn't change the credit.</strong> It lowers your taxable income, not your earned income or your AGI.</li>
+</ul>
+
+<h2>How the credit goes up and down</h2>
+<p>The credit has three stages. It grows with each dollar you earn, stays level, then shrinks until it reaches zero. With one child on a 2026 single or head of household return:</p>
+<ul>
+  <li><strong>Up to $13,020</strong> of earned income, you gain 34 cents for each extra dollar.</li>
+  <li><strong>From $13,020 to $23,890,</strong> you get the full $4,427.</li>
+  <li><strong>Above $23,890,</strong> you lose about 16 cents for each extra dollar, until the credit ends at $51,593. With two or more children you lose about 21 cents.</li>
+</ul>
+<p>In that last stage, each business expense you record can help you three ways: less self-employment tax, less income tax and a larger credit.</p>
+
+<h2>Example</h2>
+<p>Rosa delivers for two apps and files as head of household with one child. Her 2026 profit after mileage is $24,000. Half of her self-employment tax is $1,696, so her earned income is $22,304. That is in the level stage, and she gets the full <strong>$4,427</strong>.</p>
+<p>She owes no income tax, because her standard deduction of $24,150 is more than her income. She does owe $3,391 of self-employment tax. The credit pays all of it and leaves <strong>$1,036</strong> as a refund, before any child tax credit. The calculator above starts with Rosa's numbers.</p>
+<p>Without children the credit is much smaller. A single driver, age 30, with a $14,000 profit gets $498.</p>
+
+<h2>Who can claim it</h2>
+<ul>
+  <li><strong>Social Security numbers.</strong> You, and your spouse on a joint return, need one that is valid for work, issued by the due date of the return. An ITIN doesn't qualify. A child without a valid number doesn't count toward the larger credit.</li>
+  <li><strong>US residence.</strong> You must be a US citizen or resident alien all year. There is an exception for some couples who file jointly.</li>
+  <li><strong>No children?</strong> You must be at least 25 and under 65 at the end of the year, have lived in the US for more than half of it, and not be someone else's dependent.</li>
+  <li><strong>With children.</strong> Each child must be your son, daughter, stepchild, foster child, brother, sister, or a descendant of one of them. The child must be under 19, or under 24 and a full-time student, or permanently and totally disabled at any age. The child must have lived with you in the US for more than half the year.</li>
+  <li><strong>Married but filing separately?</strong> You can claim it only if your child lived with you for more than half the year, and you lived apart from your spouse for the last 6 months of the year or are legally separated and no longer share a home.</li>
+  <li><strong>No Form 2555.</strong> You can't claim it if you exclude foreign earned income.</li>
+</ul>
+
+<h2>New for 2026: Schedule 3-A</h2>
+<p>If you claim the credit on a 2026 return, you also file the new <strong>Schedule 3-A</strong>. It works out how much of the credit is more than your tax. That extra part is paid only if you are a US citizen, a US national or a "qualified alien", a group that includes green card holders, refugees and people granted asylum. On a joint return, one spouse is enough. You confirm your status on the form, under penalty of perjury.</p>
+<p>People outside those groups who meet the other rules can still use the credit to pay their own tax, and self-employment tax counts. They just don't get the rest as a refund. The final rule came out on December 23, 2026, and the form we checked is still a draft, so read the final instructions before you file.</p>
+
+<h2>How to claim it</h2>
+<ol>
+  <li>File Form 1040, even if your income is so low that you don't have to file.</li>
+  <li>Attach Schedule C and Schedule SE for your gig work, Schedule EIC if you have a qualifying child, and Schedule 3-A.</li>
+  <li>Keep your mileage log, app summaries, receipts and bank records. Keep papers that show your child lived with you, such as school or medical records.</li>
+  <li>Expect the refund after <strong>mid-February</strong>. By law the IRS can't send any part of a refund with this credit before then. Filing online with direct deposit is the fastest way.</li>
+</ol>
+<p>Our <a href="{{SITE}}/guides/tax-filing-checklist/">tax filing checklist</a> covers the rest of the return.</p>
+
+<h2>Frequently asked questions</h2>
+<div class="faq">
+<details><summary>Can I get the EITC with only 1099 income?</summary><p>Yes. Profit from self-employment is earned income, so you don't need a W-2 job. You need a profit, a valid Social Security number and an income under the limit for your family.</p></details>
+<details><summary>Does the EITC pay self-employment tax?</summary><p>Yes. The credit is refundable, so it is used against your whole tax bill, including self-employment tax. Anything left over is usually paid to you as a refund.</p></details>
+<details><summary>I made less than $400. Can I still claim it?</summary><p>Yes, a small profit is still earned income, even though you owe no self-employment tax on it. The credit will be small.</p></details>
+<details><summary>Can I still claim it for past years?</summary><p>Yes, for three years after the return was due. You have until April 15, 2027 to claim it for 2023. If you already filed that year without the credit, use Form 1040-X. Each year has its own limits, so don't use the 2026 figures here.</p></details>
+<details><summary>My profit was very low. Can I raise the credit?</summary><p>Sometimes. Schedule SE has an optional method for people whose 2026 profit was under $8,186 and less than 72.189% of their gross income, and who earned at least $400 from self-employment in two of the last three years. It can raise your credit, but it also raises your self-employment tax. You can use it in only five years of your life. Compare both ways before you choose.</p></details>
+<details><summary>What if I make a mistake?</summary><p>If the IRS turns down your claim, you may have to file Form 8862 to claim the credit again. If it finds you ignored the rules on purpose or carelessly, you can lose the credit for 2 years. For fraud it is 10 years.</p></details>
+<details><summary>Does the calculator include the child tax credit?</summary><p>No. That is a separate credit of up to $2,200 per child for 2026, and up to $1,700 of it can be refunded. You can get both.</p></details>
+</div>
+
+<p class="sources">Sources: <a href="https://www.irs.gov/publications/p596" rel="nofollow">IRS Publication 596 (2026), Earned Income Credit</a>; <a href="https://www.irs.gov/pub/irs-drop/rp-25-32.pdf" rel="nofollow">IRS Rev. Proc. 2025-32, section 4.06</a> (2026 amounts); <a href="https://www.irs.gov/pub/irs-drop/rp-26-35.pdf" rel="nofollow">IRS Rev. Proc. 2026-35</a> (2027 amounts); <a href="https://www.irs.gov/tax-professionals/eitc-central/earned-income-self-employment-income-and-business-expenses" rel="nofollow">IRS, self-employment income and business expenses</a>; <a href="https://www.law.cornell.edu/uscode/text/26/32" rel="nofollow">26 U.S. Code section 32</a>; <a href="https://www.irs.gov/pub/irs-pdf/i1040sse.pdf" rel="nofollow">2026 Schedule SE instructions</a>; <a href="https://www.irs.gov/pub/irs-dft/f1040s3a--dft.pdf" rel="nofollow">2026 Schedule 3-A (draft)</a> and the <a href="https://www.federalregister.gov/documents/2026/12/23/2026-26208/application-of-the-personal-responsibility-and-work-opportunity-reconciliation-act-of-1996-to-the" rel="nofollow">final rule behind it</a>; <a href="https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit/when-to-expect-your-refund-if-you-claimed-the-earned-income-tax-credit-or-additional-child-tax-credit" rel="nofollow">IRS, when to expect your refund</a>; <a href="https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit/how-to-claim-the-earned-income-tax-credit-eitc" rel="nofollow">IRS, how to claim the EITC</a>. This is an estimate for planning, not tax advice.</p>
+
+<script src="{{SITE}}/assets/tax.js"></script>
+<script src="{{SITE}}/assets/eitc.js"></script>
+<script>
+(function(){
+  var G=GTK,f=G.fmt,$=function(id){return document.getElementById(id);};
+  function run(){
+    var st=G.val("status"), kids=+G.val("kids"), profit=G.num("profit"), loss=Math.min(0,profit);
+    var wages=Math.max(0,G.num("other"))+Math.max(0,G.spouse()), invest=Math.max(0,G.num("invest")), misc=Math.max(0,G.num("misc"));
+    $("age-wrap").hidden=kids>0;
+    /* A business loss comes off the wages here, because estimate() starts at a profit of zero. */
+    var r=G.estimate({status:st,profit:profit,wages:Math.max(0,Math.max(0,G.num("other"))+loss),wagesSpouse:Math.max(0,G.spouse()+Math.min(0,Math.max(0,G.num("other"))+loss)),otherIncome:invest+misc});
+    var earned=wages+profit-r.halfSE, agi=Math.max(0,earned+invest+misc);
+    var c=G.eitc({year:G.Y.year,status:st,kids:kids,earned:earned,agi:agi,invest:invest,ageOk:G.val("ageok")==="1"});
+    var net=c.credit-r.total, limit=c.data.end[c.col][c.kids];
+    $("o-credit").textContent=f(c.credit);
+    $("o-tax").textContent=f(r.total);
+    $("o-net").textContent=f(Math.abs(net));
+    $("o-net-label").textContent=net>=0?"Left over after the credit pays your tax":"Tax still owed after the credit";
+    var rows=[[profit<0?"Business loss":"Business profit",profit]];
+    if(r.halfSE>0) rows.push(["Deductible half of self-employment tax",-r.halfSE]);
+    if(wages>0) rows.push(["Wages",wages]);
+    rows=rows.concat([["Earned income",earned,1],["Adjusted gross income (AGI)",agi],["Income limit for your family",limit],
+      ["Self-employment tax",r.seTax],["Federal income tax",r.incomeTax]]);
+    if(r.addlMed>0) rows.push(["Additional Medicare Tax",r.addlMed]);
+    rows=rows.concat([["Earned income credit",-c.credit],[net>=0?"Left over, before other credits and payments":"Still owed, before other credits and payments",Math.abs(net),1]]);
+    $("o-table").innerHTML=rows.map(function(x){return "<tr"+(x[2]?" class='total'":"")+"><td>"+x[0]+"</td><td class='n'>"+f(x[1])+"</td></tr>";}).join("");
+    var m={separate:"If you're married and file separately, you can get this credit only if a qualifying child lived with you for more than half the year.",
+      age:"With no qualifying child, you must be at least 25 and under 65 at the end of the year.",
+      invest:"Your investment income is over the "+f(c.data.invest)+" limit, so you can't take the credit.",
+      noearned:"You need some earned income, from a profit or from wages, to get this credit.",
+      high:"Your "+(agi>earned?"AGI":"earned income")+" is at or over the "+f(limit)+" limit for your family, so there is no credit."}[c.why];
+    if(!m) m={up:"Your credit is still growing: it gets larger as you earn more, up to "+f(c.data.max[c.kids])+".",
+      top:"You get the largest credit for your family size.",
+      down:"Your credit is in the stage where it shrinks as income rises."+(profit>0?" Check that you've counted every business expense, because each one also raises your credit.":"")}[c.zone];
+    $("o-msg").textContent=m;
+  }
+  G.wire(["status","kids","ageok","profit","other","invest","misc"],run);
+})();
+</script>
