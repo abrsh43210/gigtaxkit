@@ -37,6 +37,10 @@ is("Lyft guide: tips not on a form", e({ profit: 19215 }).total - e({ profit: 19
 is("Instacart guide: shopping", e({ profit: 22717.5, tips: 12000 }).total, 3210);
 is("Instacart guide: driving", e({ profit: 16035, tips: 12000 }).total, 2266);
 is("Instacart guide: no tips deduction", e({ profit: 22717.5 }).total, 3611);
+is("Schedule C page: Nina SE tax", e({ profit: 32635 }).seTax, 4611);
+is("Schedule C page: Nina income tax", e({ profit: 32635 }).incomeTax, 1138);
+is("Schedule C page: Nina total", e({ profit: 32635 }).total, 5750);
+is("Schedule C page: miles forgotten", e({ profit: 37970 }).total - e({ profit: 32635 }).total, 1209);
 
 // Rules
 is("Own wages use up the Social Security cap", e({ wages: 184500, profit: 50000 }).seSS, 0);

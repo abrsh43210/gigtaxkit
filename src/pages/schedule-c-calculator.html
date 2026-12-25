@@ -1,0 +1,207 @@
+<!--{"path":"/schedule-c-calculator/","kind":"tool","updated":"2026-12-25",
+"title":"Schedule C Calculator (2026): Every Line Filled In, With an Example",
+"description":"Free Schedule C calculator for freelancers and gig workers. Type in your income and costs and see which 2026 line each one goes on, your net profit on line 31, and the federal tax it adds."}-->
+<h1>Schedule C Calculator</h1>
+<p class="lede">Schedule C is the form where freelancers, 1099 contractors and gig drivers work out their profit. Enter your 2026 totals, and the calculator puts each one on the right line, adds up your net profit and shows the federal tax it brings. Under it is a plain guide to every line, including the new line for car loan interest.</p>
+{{UPDATED}}
+
+<section class="tool" aria-label="Calculator">
+  <h2 style="margin-top:0">Income</h2>
+  <div class="fields">
+    <div><label for="gross">All business income <span class="hint">Every 1099, plus cash and clients that sent no form. Use the amount before app fees</span></label><div class="money"><input id="gross" inputmode="decimal" value="48000"></div></div>
+    <div><label for="returns">Refunds you gave customers</label><div class="money"><input id="returns" inputmode="decimal" value="0"></div></div>
+    <div><label for="cogs">Cost of goods you sold <span class="hint">Only if you sell products</span></label><div class="money"><input id="cogs" inputmode="decimal" value="0"></div></div>
+  </div>
+  <h2>Car</h2>
+  <div class="fields">
+    <div><label for="m1">Business miles, January to June <span class="hint">72.5 cents a mile</span></label><input id="m1" inputmode="decimal" value="3000"></div>
+    <div><label for="m2">Business miles, July to December <span class="hint">76 cents a mile</span></label><input id="m2" inputmode="decimal" value="4000"></div>
+    <div><label for="actual">Actual car costs instead <span class="hint">Business share of gas, repairs and insurance. Leave 0 to use the mileage rate</span></label><div class="money"><input id="actual" inputmode="decimal" value="0"></div></div>
+    <div><label for="tolls">Tolls and parking for work</label><div class="money"><input id="tolls" inputmode="decimal" value="120"></div></div>
+    <div><label for="carint">Car loan interest <span class="hint">Business share only</span></label><div class="money"><input id="carint" inputmode="decimal" value="350"></div></div>
+  </div>
+  <h2>Other costs</h2>
+  <div class="fields">
+    <div><label for="fees">App, platform and payment fees</label><div class="money"><input id="fees" inputmode="decimal" value="900"></div></div>
+    <div><label for="ads">Advertising and website</label><div class="money"><input id="ads" inputmode="decimal" value="600"></div></div>
+    <div><label for="labor">Other freelancers you paid</label><div class="money"><input id="labor" inputmode="decimal" value="1800"></div></div>
+    <div><label for="ins">Business insurance <span class="hint">Not health insurance</span></label><div class="money"><input id="ins" inputmode="decimal" value="500"></div></div>
+    <div><label for="legal">Accountant and legal fees</label><div class="money"><input id="legal" inputmode="decimal" value="300"></div></div>
+    <div><label for="office">Office supplies and postage</label><div class="money"><input id="office" inputmode="decimal" value="150"></div></div>
+    <div><label for="supplies">Supplies you used up on jobs</label><div class="money"><input id="supplies" inputmode="decimal" value="700"></div></div>
+    <div><label for="phone">Phone and internet <span class="hint">Business share only</span></label><div class="money"><input id="phone" inputmode="decimal" value="480"></div></div>
+    <div><label for="travel">Overnight travel <span class="hint">Flights and hotels, not meals</span></label><div class="money"><input id="travel" inputmode="decimal" value="900"></div></div>
+    <div><label for="meals">Business meals, full cost <span class="hint">The calculator takes 50%</span></label><div class="money"><input id="meals" inputmode="decimal" value="400"></div></div>
+    <div><label for="misc">Software and small equipment <span class="hint">Items of $2,500 or less, and anything with no line of its own</span></label><div class="money"><input id="misc" inputmode="decimal" value="2400"></div></div>
+    <div><label for="depr">Depreciation and Section 179 <span class="hint">From Form 4562, for bigger equipment</span></label><div class="money"><input id="depr" inputmode="decimal" value="0"></div></div>
+    <div><label for="rest">All other lines <span class="hint">Rent, repairs, licenses, other loan interest, wages</span></label><div class="money"><input id="rest" inputmode="decimal" value="0"></div></div>
+    <div><label for="sqft">Home office, square feet <span class="hint">Simplified method, 300 at most</span></label><input id="sqft" inputmode="decimal" value="150"></div>
+    <div><label for="f8829">Home office from Form 8829 instead <span class="hint">Leave 0 to use the simplified method</span></label><div class="money"><input id="f8829" inputmode="decimal" value="0"></div></div>
+  </div>
+  <h2>The rest of your return</h2>
+  <div class="fields">
+    <div><label for="status">Filing status</label>
+      <select id="status"><option value="single">Single</option><option value="mfj">Married filing jointly</option><option value="hoh">Head of household</option><option value="mfs">Married filing separately</option></select></div>
+    <div><label for="wages">Your W-2 job wages <span class="hint">0 if none</span></label><div class="money"><input id="wages" inputmode="decimal" value="0"></div></div>
+    {{SPOUSE}}
+  </div>
+  <div class="results">
+    <div class="big" aria-live="polite">
+      <div class="stat"><b id="o-net">-</b><small id="o-netlab">Net profit (line 31)</small></div>
+      <div class="stat alt"><b id="o-exp">-</b><small>Total expenses (line 28)</small></div>
+      <div class="stat alt"><b id="o-tax">-</b><small>Federal tax this profit adds</small></div>
+    </div>
+    <table><thead><tr><th>Line</th><th>What it is</th><th class="n">Amount</th></tr></thead><tbody id="o-table"></tbody></table>
+    <p id="o-msg" class="note"></p>
+  </div>
+</section>
+
+<h2>Who files Schedule C?</h2>
+<p>You do, if you work for yourself and haven't set up a partnership or a corporation. That covers freelancers, independent contractors, drivers, online sellers and most one-owner LLCs. If your net earnings from self-employment were $400 or more, you have to file a return, even if you owe no income tax.</p>
+<p>You need one Schedule C for each <em>kind</em> of business, not one for each app or client. Uber and Lyft go together. Driving and web design need two.</p>
+
+<h2>What's new on the 2026 form</h2>
+<ul>
+  <li><strong>Line 16b is new.</strong> It's for the business share of interest on a vehicle loan. You can use it even if you take the standard mileage rate. If you claim the personal share under the new <a href="{{SITE}}/car-loan-interest-deduction/">car loan interest deduction</a> on Schedule 1-A, don't count the same interest twice.</li>
+  <li><strong>Two mileage rates.</strong> 72.5 cents a mile for January to June and 76 cents for July to December, so you need two mileage totals.</li>
+  <li><strong>The 1099 limit is $2,000.</strong> If you paid another freelancer $2,000 or more in 2026, you generally have to send them a 1099-NEC. It used to be $600.</li>
+</ul>
+
+<h2>The top of the form: lines A to J</h2>
+<table>
+  <thead><tr><th>Line</th><th>What to write</th></tr></thead>
+  <tbody>
+    <tr><td><strong>A</strong></td><td>What you do, in a few words, such as "food delivery" or "wedding photography"</td></tr>
+    <tr><td><strong>B</strong></td><td>A six-digit code for your kind of work. See the list below</td></tr>
+    <tr><td><strong>C</strong></td><td>Your business name. Leave it blank if you don't have one</td></tr>
+    <tr><td><strong>D</strong></td><td>Your EIN, if you have one. Don't put your Social Security number here</td></tr>
+    <tr><td><strong>E</strong></td><td>Your business address</td></tr>
+    <tr><td><strong>F</strong></td><td>Most freelancers check "Cash". It means you count money when you receive it and costs when you pay them</td></tr>
+    <tr><td><strong>G</strong></td><td>"Yes" if you did the work yourself during the year</td></tr>
+    <tr><td><strong>H</strong></td><td>Check it if you started the business in 2026</td></tr>
+    <tr><td><strong>I, J</strong></td><td>Whether you made payments that need a Form 1099, and whether you filed those forms</td></tr>
+  </tbody>
+</table>
+
+<h3>Common business codes for line B</h3>
+<table>
+  <thead><tr><th>Work</th><th>Code</th></tr></thead>
+  <tbody>
+    <tr><td>Rideshare driving (Uber, Lyft)</td><td>485300</td></tr>
+    <tr><td>Delivery (DoorDash, Uber Eats)</td><td>492000</td></tr>
+    <tr><td>Graphic and other design</td><td>541400</td></tr>
+    <tr><td>Computer systems design</td><td>541510</td></tr>
+    <tr><td>Business consulting</td><td>541600</td></tr>
+    <tr><td>Photography</td><td>541920</td></tr>
+    <tr><td>Artists, writers and performers</td><td>711510</td></tr>
+    <tr><td>Cleaning</td><td>561720</td></tr>
+    <tr><td>Landscaping</td><td>561730</td></tr>
+    <tr><td>Beauty salon work</td><td>812112</td></tr>
+    <tr><td>Tutoring and teaching</td><td>611000</td></tr>
+  </tbody>
+</table>
+<p>The full list is at the end of the <a href="https://www.irs.gov/instructions/i1040sc" rel="nofollow">IRS instructions</a>. Pick the closest match. If nothing fits, use 999000.</p>
+
+<h2>Income: lines 1 to 7</h2>
+<p><strong>Line 1</strong> is everything you were paid for the work, with or without a form. If an app's 1099-K shows the amount before its fees, report that full amount here and take the fees off on line 10. The IRS gets copies of your 1099s. If your 1099-NEC forms add up to more than line 1, you need to attach a note that explains why. Our <a href="{{SITE}}/guides/1099-forms-explained/">guide to 1099 forms</a> shows how to read each one.</p>
+<p><strong>Line 4</strong> is only for people who sell products. You work it out in Part III. <strong>Line 7</strong> is your gross income.</p>
+
+<h2>Expenses: which line does it go on?</h2>
+<table>
+  <thead><tr><th>Cost</th><th>Line</th><th>Good to know</th></tr></thead>
+  <tbody>
+    <tr><td>Ads, business cards, website</td><td>8</td><td></td></tr>
+    <tr><td>Miles, tolls and parking</td><td>9</td><td>With the mileage rate, you can't also deduct gas, repairs, car insurance or lease payments. Fill in Part IV too</td></tr>
+    <tr><td>App, marketplace and payment fees</td><td>10</td><td>For drivers, often the biggest cost after miles</td></tr>
+    <tr><td>Other freelancers you paid</td><td>11</td><td>Not your own employees, who go on line 26</td></tr>
+    <tr><td>Bigger equipment</td><td>13</td><td>Needs Form 4562 in the year you buy it</td></tr>
+    <tr><td>Business insurance</td><td>15</td><td>Your own <a href="{{SITE}}/self-employed-health-insurance-deduction-calculator/">health insurance</a> goes on Schedule 1, not here</td></tr>
+    <tr><td>Car loan interest</td><td>16b</td><td>Business share only</td></tr>
+    <tr><td>Other business loan and card interest</td><td>16c</td><td></td></tr>
+    <tr><td>Accountant, lawyer</td><td>17</td><td>For the business part of your return</td></tr>
+    <tr><td>Office supplies, postage</td><td>18</td><td></td></tr>
+    <tr><td>Renting a car or equipment</td><td>20a</td><td>Not if you use the mileage rate for that car</td></tr>
+    <tr><td>Renting a studio or desk</td><td>20b</td><td></td></tr>
+    <tr><td>Repairs to equipment</td><td>21</td><td></td></tr>
+    <tr><td>Supplies used on jobs</td><td>22</td><td></td></tr>
+    <tr><td>Licenses and permits</td><td>23</td><td>Not your income tax or self-employment tax</td></tr>
+    <tr><td>Flights and hotels</td><td>24a</td><td>Overnight business trips</td></tr>
+    <tr><td>Business meals</td><td>24b</td><td>Usually 50% of the cost. Lunch on a normal workday doesn't count</td></tr>
+    <tr><td>Phone and internet</td><td>25</td><td>Business share only. You can't deduct the basic cost of the first landline in your home</td></tr>
+    <tr><td>Software, small equipment, everything else</td><td>27b</td><td>List each one in Part V. Items of $2,500 or less can be deducted right away if you make the "de minimis" election with your return</td></tr>
+    <tr><td>Home office</td><td>30</td><td>$5 a square foot up to 300, or Form 8829. <a href="{{SITE}}/home-office-deduction-calculator/">Compare both</a></td></tr>
+  </tbody>
+</table>
+<p>Not sure if a cost counts? Our <a href="{{SITE}}/guides/1099-tax-write-offs/">write-offs guide</a> covers 25 of them. If a cost could fit on two lines, pick one and use it every year. Your profit is the same either way.</p>
+
+<h2>Part IV: the questions about your car</h2>
+<p>If you use the mileage rate, Part IV asks for the date you started using the car for work, and your business, commuting and other miles for the year. It also asks if you have <strong>evidence</strong>, and if it is written. That means a mileage log. The <a href="{{SITE}}/mileage-deduction-calculator/">mileage calculator</a> shows if actual costs would beat the rate.</p>
+
+<h2>Line 31: where your profit goes next</h2>
+<p>Line 31 is your net profit. Tax software copies it to two places:</p>
+<ul>
+  <li><strong>Schedule 1, line 3</strong>, where it joins your other income for income tax</li>
+  <li><strong>Schedule SE, line 2</strong>, where your 15.3% self-employment tax is worked out</li>
+</ul>
+<p>If line 31 is a loss, you also fill in line 32. Check 32a if all the money you put in is your own money at risk, which is the case for most freelancers.</p>
+
+<h2>Example: a freelance photographer</h2>
+<p>Nina is single and has no other job. Clients paid her $48,000 in 2026. She drove 3,000 business miles by the end of June and 4,000 after that, which comes to $5,215. With $120 of tolls, line 9 is $5,335.</p>
+<p>Her other costs add up to $9,280, so line 28 is $14,615. Only half of her $400 in client meals counts. Her 150-square-foot office adds $750 on line 30. That leaves a net profit of <strong>$32,635</strong> on line 31.</p>
+<p>She owes about $4,611 in self-employment tax and $1,138 in income tax, or <strong>$5,750</strong> in total. If she had forgotten her miles and tolls, she would pay about <strong>$1,209 more</strong>. The calculator above starts with Nina's numbers.</p>
+
+<h2>Frequently asked questions</h2>
+<div class="faq">
+<details><summary>Do I need Schedule C if I didn't get a 1099?</summary><p>Yes, if you earned money from your own work. The form is for all business income, and a missing 1099 doesn't make it tax-free.</p></details>
+<details><summary>Can I still use Schedule C-EZ?</summary><p>No. The IRS dropped the short form after 2018. Everyone uses Schedule C now, but most freelancers leave many of its lines blank.</p></details>
+<details><summary>Can I take business expenses and the standard deduction?</summary><p>Yes. Schedule C costs come off your business income first. You still get the full standard deduction on your Form 1040.</p></details>
+<details><summary>Where does the tips deduction go?</summary><p>Not on Schedule C. Tips are part of your income on line 1, and the deduction is on Schedule 1-A. It lowers income tax, but not self-employment tax. Try the <a href="{{SITE}}/tips-deduction-calculator/">tips deduction calculator</a>.</p></details>
+<details><summary>My spouse and I run the business together. Who files?</summary><p>If you're the only two owners, both work in it and you file a joint return, you can choose to be a "qualified joint venture". Each of you then files a Schedule C for your own share. Otherwise it's usually a partnership, which files Form 1065.</p></details>
+<details><summary>When is Schedule C due?</summary><p>With your Form 1040, on April 15, 2027 for 2026. Our <a href="{{SITE}}/guides/tax-filing-checklist/">filing checklist</a> lists what to gather first.</p></details>
+</div>
+
+<p class="sources">Sources: <a href="https://www.irs.gov/pub/irs-pdf/f1040sc.pdf" rel="nofollow">IRS, 2026 Schedule C (Form 1040)</a>; <a href="https://www.irs.gov/instructions/i1040sc" rel="nofollow">IRS, 2026 Instructions for Schedule C</a> (lines, mileage rates, line 16b, 1099 limit, home office limit); IRS Instructions for Schedule C, <a href="https://www.irs.gov/pub/irs-prior/i1040sc--2024.pdf" rel="nofollow">2024</a> (rideshare and delivery codes) and <a href="https://www.irs.gov/pub/irs-prior/i1040sc--2025.pdf" rel="nofollow">2025</a> (photography code); <a href="https://www.irs.gov/publications/p334" rel="nofollow">IRS Publication 334, Tax Guide for Small Business</a>. The tax shown is an estimate for planning. It leaves out credits, tips and other deductions. General information, not tax advice.</p>
+
+<script src="{{SITE}}/assets/tax.js"></script>
+<script>
+(function(){
+  var G=GTK,f=G.fmt;
+  function run(){
+    var n=function(id){return Math.max(0,G.num(id));}, r=Math.round, act=n("actual");
+    var gross=r(n("gross")),ret=r(n("returns")),cogs=r(n("cogs")),l7=gross-ret-cogs;
+    var miles=n("m1")*G.YEARS[2026].mileage+n("m2")*G.YEARS[2026].mileageLate;
+    var ex=[["8","Advertising",n("ads")],["9",act>0?"Car costs, tolls and parking":"Mileage, tolls and parking",(act>0?act:miles)+n("tolls")],
+      ["10","Commissions and fees",n("fees")],["11","Contract labor",n("labor")],["13","Depreciation and Section 179",n("depr")],["15","Insurance",n("ins")],
+      ["16b","Vehicle loan interest",n("carint")],["17","Legal and professional services",n("legal")],["18","Office expense",n("office")],
+      ["22","Supplies",n("supplies")],["24a","Travel",n("travel")],["24b","Meals, 50%",n("meals")/2],["25","Utilities (phone and internet)",n("phone")],
+      ["27b","Other expenses (Part V)",n("misc")],["Other","Lines 16c, 20, 21, 23 and 26",n("rest")]]
+      .map(function(x){return [x[0],x[1],r(x[2])];}).filter(function(x){return x[2]>0;});
+    var l28=ex.reduce(function(s,x){return s+x[2];},0), l29=l7-l28;
+    var full=n("f8829"), want=r(full>0?full:Math.min(300,n("sqft"))*5), l30=Math.min(want,Math.max(0,l29)), l31=l29-l30;
+    var t=G.taxOnSideIncome({year:2026,status:G.val("status"),profit:Math.max(0,l31),wages:n("wages"),wagesSpouse:G.spouse()});
+    var se=t.withP.seTax+t.withP.addlMed;
+    document.getElementById("o-net").textContent=f(l31);
+    document.getElementById("o-netlab").textContent=l31<0?"Net loss (line 31)":"Net profit (line 31)";
+    document.getElementById("o-exp").textContent=f(l28);
+    document.getElementById("o-tax").textContent=f(t.extra);
+    var rows=[["1","Gross receipts",gross]];
+    if(ret) rows.push(["2","Returns and allowances",-ret]);
+    if(cogs) rows.push(["4","Cost of goods sold",-cogs]);
+    rows.push(["7","Gross income",l7,1]);
+    ex.forEach(function(x){rows.push([x[0],x[1],-x[2]]);});
+    rows.push(["28","Total expenses",l28,1],["29","Tentative profit or loss",l29]);
+    if(l30) rows.push(["30","Home office",-l30]);
+    rows.push(["31",l31<0?"Net loss":"Net profit",l31,1],["","Self-employment tax",se],["","Federal income tax this profit adds",t.extra-se],["","Federal tax this profit adds",t.extra,1]);
+    document.getElementById("o-table").innerHTML=rows.map(function(x){return "<tr"+(x[3]?" class='total'":"")+"><td>"+x[0]+"</td><td>"+x[1]+"</td><td class='n'>"+f(x[2])+"</td></tr>";}).join("");
+    var m;
+    if(l31<0) m="This is a loss. It can lower the tax on other income, such as a job, but the calculator doesn't work out that saving. Fill in line 32 as well.";
+    else if(l31===0) m="No profit, so this business adds no tax.";
+    else if(t.withP.seTax===0) m="Your net earnings are under $400, so there is no self-employment tax. You may still owe income tax on the profit.";
+    else m="Copy line 31 to Schedule 1, line 3 and Schedule SE, line 2. Tax software does this for you.";
+    if(want>l30) m+=full>0?" Your home office amount is more than line 29 allows. Form 8829 works out what you can carry to next year.":" Your home office can't be more than line 29, so part of it is lost. The simplified method has no carryover.";
+    if(act>0&&miles>0) m+=" You entered actual car costs, so your miles are not counted. You can't use both.";
+    document.getElementById("o-msg").textContent=m;
+  }
+  G.wire(["gross","returns","cogs","m1","m2","actual","tolls","carint","fees","ads","labor","ins","legal","office","supplies","phone","travel","meals","misc","depr","rest","sqft","f8829","status","wages"],run);
+})();
+</script>
