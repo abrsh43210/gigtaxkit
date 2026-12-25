@@ -1,4 +1,4 @@
-<!--{"path":"/new-york-self-employment-tax-calculator/","kind":"tool","updated":"2026-12-23","checked_with":"New York State and New York City tax publications",
+<!--{"path":"/new-york-self-employment-tax-calculator/","kind":"tool","updated":"2026-12-25","checked_with":"New York State and New York City tax publications",
 "title":"New York 1099 Tax Calculator 2026 (State and NYC Freelancers)",
 "description":"Free New York calculator for 1099, freelance and gig income in 2026. See New York State tax, New York City tax, the city's unincorporated business tax and the MTA tax for the self-employed."}-->
 <h1>New York Tax Calculator for 1099 and Gig Income</h1>
@@ -100,7 +100,7 @@
   <li><strong>Household credits and the city's credit for low-income families.</strong> The state household credit is for lower incomes, up to $28,000 for a single filer.</li>
   <li><strong>Child, child care and earned income credits,</strong> which can be large for families.</li>
   <li><strong>The Yonkers resident surcharge.</strong></li>
-  <li><strong>Work split between places.</strong> The calculator treats all your profit as earned in one place. The UBT return lets you allocate income for work done outside the city.</li>
+  <li><strong>Work split between places.</strong> The calculator treats all your profit as earned in one place. If you work outside the city, it uses the MTA rate of the county group you live in, and no MTA tax for city residents, so add it yourself if that work is in one of the seven suburban counties. The UBT return lets you allocate income for work done outside the city.</li>
 </ul>
 
 <h2>Frequently asked questions</h2>
@@ -138,7 +138,8 @@
       ["Federal tax",r.fed.total],
       ["New York and federal together",r.tax+r.fed.total,1]]);
     $("o-msg").textContent=(o.cityWork&&gross>95000?(r.biz>0?"Your gross income is over $95,000, so you file Form NYC-202 and pay UBT. ":"Your gross income is over $95,000, so you file Form NYC-202 even though the credit brings the tax to $0. "):"")
-      +(r.tax-r.biz+r.bizCredit>=300?"New York expects estimated payments, because you would owe $300 or more unless wage withholding covers it.":"You would owe less than $300 in income tax, so no New York estimated payments are needed.");
+      +(r.tax-r.biz+r.bizCredit>=300?"New York expects estimated payments, because you would owe $300 or more unless wage withholding covers it.":"You would owe less than $300 in income tax, so no New York estimated payments are needed.")
+      +(o.area==="nyc"&&!o.cityWork&&r.fed.nese>150000?" If you do this work in one of the seven suburban MTA counties, add about "+f(r.fed.nese*.0034)+" of MTA tax.":"");
   }
   G.wire(["area","status","gross","profit","wages","deps","where"],run);
 })();
