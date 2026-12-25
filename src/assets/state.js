@@ -72,7 +72,9 @@
     return t <= 3400 ? 0 : t >= 5400 ? t : t - t * (5400 - t) / 2000;
   }
   /* o.area: "nyc" = New York City resident, "sub" = the seven suburban MTA counties, else the rest of the state.
-     o.gross and o.cityWork are for the City business tax. */
+     o.gross and o.cityWork (the work is done in the City) are for the City business tax; o.cityWork also sets the MTA zone. */
+  /* The MTA tax follows where the work is done (Form IT-2105-I), not where the person lives. For work outside the City,
+     the seven suburban counties are assumed only for people who live there. */
   S.NY = function (r, o) {
     var s = o.status, agi = r.agi - r.tipsDed, ded = by(NY.std, s), x = Math.max(0, agi - ded - NY.dependent * (o.deps || 0));
     var st = nyTax(x, agi, s), city = 0, biz = 0, bizCredit = 0;
@@ -85,7 +87,7 @@
       city = Math.max(0, city);
       bizCredit = Math.min(city, biz * (x <= 42000 ? 1 : x >= 142000 ? .23 : 1 - .77 * (x - 42000) / 100000));
     }
-    var mta = r.nese > 150000 ? r.nese * (o.area === "nyc" ? .006 : o.area === "sub" ? .0034 : 0) : 0;
+    var mta = r.nese > 150000 ? r.nese * (o.cityWork ? .006 : o.area === "sub" ? .0034 : 0) : 0;
     return { ded: ded, tips: r.tipsDed, taxable: x, state: st, city: city, biz: biz, bizCredit: bizCredit, mta: mta,
       tax: st + city + biz - bizCredit + mta, rate: rateAt(x, by(NY.b, s)) };
   };

@@ -262,7 +262,7 @@ def layout(meta, body, path):
 <footer class="site"><div class="wrap">
 <div class="foot-links"><nav aria-label="All calculators"><h2>Calculators</h2><ul>{foot_tools}</ul></nav><nav aria-label="All guides"><h2>Guides</h2><ul>{foot_guides}</ul></nav></div>
 <p><a href="{SITE_URL}/about/">About</a><a href="{SITE_URL}/contact/">Contact</a><a href="{SITE_URL}/privacy-policy/">Privacy Policy</a><a href="{SITE_URL}/terms/">Terms &amp; Disclaimer</a></p>
-<p>&copy; {year} {SITE_NAME}. Free estimates for US freelancers, contractors and gig workers. Not tax, legal or financial advice. Figures are for federal tax years 2026 and 2027 and come from IRS and SSA publications.</p>
+<p>&copy; {year} {SITE_NAME}. Free estimates for US freelancers, contractors and gig workers. Not tax, legal or financial advice. Federal figures are for tax years 2026 and 2027 and come from IRS and SSA publications. State figures come from each state's tax agency.</p>
 </div></footer>
 </body>
 </html>
