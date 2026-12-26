@@ -1,4 +1,4 @@
-<!--{"path":"/self-employed-earned-income-credit-calculator/","kind":"tool","updated":"2026-12-24",
+<!--{"path":"/self-employed-earned-income-credit-calculator/","kind":"tool","updated":"2026-12-26",
 "title":"Earned Income Credit Calculator for Self-Employed (2026 and 2027)",
 "description":"Free EITC calculator for freelancers, 1099 contractors and gig drivers. Enter your profit and children to see your earned income credit, and how much of your self-employment tax it covers."}-->
 <h1>Earned Income Credit Calculator for the Self-Employed</h1>
@@ -71,7 +71,7 @@
   <li><strong>Social Security numbers.</strong> You, and your spouse on a joint return, need one that is valid for work, issued by the due date of the return. An ITIN doesn't qualify. A child without a valid number doesn't count toward the larger credit.</li>
   <li><strong>US residence.</strong> You must be a US citizen or resident alien all year. There is an exception for some couples who file jointly.</li>
   <li><strong>No children?</strong> You must be at least 25 and under 65 at the end of the year, have lived in the US for more than half of it, and not be someone else's dependent.</li>
-  <li><strong>With children.</strong> Each child must be your son, daughter, stepchild, foster child, brother, sister, or a descendant of one of them. The child must be under 19, or under 24 and a full-time student, or permanently and totally disabled at any age. The child must have lived with you in the US for more than half the year.</li>
+  <li><strong>With children.</strong> Each child must be your son, daughter, stepchild, foster child, brother, sister, or a descendant of one of them. The child must be younger than you and under 19, or younger than you, under 24 and a full-time student, or permanently and totally disabled at any age. The child must have lived with you in the US for more than half the year. A married child who files a joint return usually doesn't count.</li>
   <li><strong>Married but filing separately?</strong> You can claim it only if your child lived with you for more than half the year, and you lived apart from your spouse for the last 6 months of the year or are legally separated and no longer share a home.</li>
   <li><strong>No Form 2555.</strong> You can't claim it if you exclude foreign earned income.</li>
 </ul>
@@ -111,8 +111,9 @@
     var st=G.val("status"), kids=+G.val("kids"), profit=G.num("profit"), loss=Math.min(0,profit);
     var wages=Math.max(0,G.num("other"))+Math.max(0,G.spouse()), invest=Math.max(0,G.num("invest")), misc=Math.max(0,G.num("misc"));
     $("age-wrap").hidden=kids>0;
-    /* A business loss comes off the wages here, because estimate() starts at a profit of zero. */
-    var r=G.estimate({status:st,profit:profit,wages:Math.max(0,Math.max(0,G.num("other"))+loss),wagesSpouse:Math.max(0,G.spouse()+Math.min(0,Math.max(0,G.num("other"))+loss)),otherIncome:invest+misc});
+    /* estimate() starts at a profit of zero, so a business loss comes off the wages here, then off the other income. */
+    var own=Math.max(0,G.num("other")), left=own+loss, left2=Math.max(0,G.spouse())+Math.min(0,left);
+    var r=G.estimate({status:st,profit:profit,wages:Math.max(0,left),wagesSpouse:Math.max(0,left2),otherIncome:Math.max(0,invest+misc+Math.min(0,left2))});
     var earned=wages+profit-r.halfSE, agi=Math.max(0,earned+invest+misc);
     var c=G.eitc({year:G.Y.year,status:st,kids:kids,earned:earned,agi:agi,invest:invest,ageOk:G.val("ageok")==="1"});
     var net=c.credit-r.total, limit=c.data.end[c.col][c.kids];
