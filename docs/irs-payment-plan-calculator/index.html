@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IRS Payment Plan Calculator for Your 2026 Tax Bill | GigTaxKit</title>
+<meta name="description" content="Can&#x27;t pay your 2026 taxes in full by April 15, 2027? See the monthly payment, how long it takes, and what IRS interest, penalties and setup fees add.">
+<link rel="canonical" href="https://abrsh43210.github.io/gigtaxkit/irs-payment-plan-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GigTaxKit">
+<meta property="og:title" content="IRS Payment Plan Calculator for Your 2026 Tax Bill">
+<meta property="og:description" content="Can&#x27;t pay your 2026 taxes in full by April 15, 2027? See the monthly payment, how long it takes, and what IRS interest, penalties and setup fees add.">
+<meta property="og:url" content="https://abrsh43210.github.io/gigtaxkit/irs-payment-plan-calculator/">
+<meta property="og:image" content="https://abrsh43210.github.io/gigtaxkit/assets/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="msvalidate.01" content="C99909A7F5CE118C5712D96F6952C9E7">
+<meta name="theme-color" content="#0a84ff">
+<link rel="icon" href="https://abrsh43210.github.io/gigtaxkit/favicon.svg" type="image/svg+xml">
+<style>:root{--ink:#0d1526;--ink-2:#3b4660;--muted:#566079;--glass:rgba(255,255,255,.58);--glass-2:rgba(255,255,255,.42);--glass-line:rgba(255,255,255,.75);--line:rgba(13,21,38,.09);--shadow:0 10px 40px rgba(30,50,110,.10),0 1px 2px rgba(30,50,110,.06);--a1:#10b981;--a2:#0a84ff;--grad:linear-gradient(120deg,var(--a1),var(--a2));--grad-ink:linear-gradient(120deg,#047857,#0a62c9);--grad-text:linear-gradient(120deg,#047857,#0a62c9);--brand:#0a6cd6;--brand-2:rgba(10,132,255,.10);--accent:#f59e0b;--warn-bg:rgba(255,196,92,.16);--radius:22px;--blur:saturate(180%) blur(22px);--bg:#eef2f9;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Inter,Roboto,"Helvetica Neue",Arial,sans-serif}*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}:focus-visible{outline:3px solid var(--a2);outline-offset:2px}#calculators{scroll-margin-top:80px}html{-webkit-text-size-adjust:100%}body{margin:0;color:var(--ink);font-size:17px;line-height:1.6;background:var(--bg);min-height:100vh;overflow-x:clip;letter-spacing:-.005em}body:before{content:"";position:fixed;inset:-20vmax;z-index:-1;pointer-events:none;background: radial-gradient(38vmax 38vmax at 12% 8%,rgba(16,185,129,.5),transparent 60%),radial-gradient(42vmax 42vmax at 92% 12%,rgba(10,132,255,.45),transparent 62%),radial-gradient(40vmax 40vmax at 78% 88%,rgba(175,82,222,.34),transparent 60%),radial-gradient(34vmax 34vmax at 8% 92%,rgba(255,159,10,.24),transparent 60%)}a{color:var(--brand);text-decoration-thickness:1px;text-underline-offset:2px}a:hover{color:var(--a2)}img{max-width:100%}.wrap{max-width:1080px;margin:0 auto;padding:0 20px}.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:#fff;padding:6px;z-index:99}.card,.tool,.quick,header.site,footer.site,.faq details,.menu nav,.note{background:var(--glass);border:1px solid var(--glass-line);box-shadow:var(--shadow)}header.site,.menu nav{-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur)}header.site{position:sticky;top:0;z-index:30;border-width:0 0 1px;border-radius:0;box-shadow:0 1px 0 var(--line)}header.site .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:62px}.logo{font-weight:800;font-size:21px;color:var(--ink);text-decoration:none;letter-spacing:-.4px;display:inline-block;white-space:nowrap}.logo:before{content:"";display:inline-block;vertical-align:-6px;width:26px;height:26px;margin-right:10px;border-radius:8px;background:var(--grad);box-shadow:0 4px 14px rgba(10,132,255,.35)}.logo span{background:var(--grad-text);-webkit-background-clip:text;background-clip:text;color:transparent}nav.main{display:flex;gap:4px}nav.main a{color:var(--ink-2);text-decoration:none;font-size:15px;font-weight:500;padding:7px 12px;border-radius:999px}nav.main a:hover{background:var(--glass-2);color:var(--ink)}nav.main a[aria-current]{background:rgba(10,132,255,.12);color:var(--brand)}.menu{display:none}@media(max-width:760px){nav.main{display:none}.menu{display:block;position:relative}.menu summary{list-style:none;cursor:pointer;font-weight:600;font-size:15px;padding:8px 14px;border-radius:999px;background:var(--glass-2);border:1px solid var(--glass-line)}.menu summary::-webkit-details-marker{display:none}.menu nav{position:absolute;right:0;top:46px;border-radius:18px;padding:8px;z-index:40;min-width:260px;max-height:calc(100vh - 80px);max-height:calc(100dvh - 80px);overflow-y:auto;overscroll-behavior:contain;background:rgba(255,255,255,.98)}.menu nav a{display:block;padding:11px 12px;color:var(--ink);text-decoration:none;border-radius:12px}.menu nav a:hover{background:var(--brand-2)}}main{padding:30px 0 56px}.crumbs{font-size:14px;color:var(--muted);margin-bottom:8px}.crumbs a{color:var(--muted)}h1{font-size:clamp(30px,4.6vw,44px);line-height:1.08;margin:.15em 0 .45em;letter-spacing:-.03em;text-wrap:balance;font-weight:800}h2{font-size:25px;margin:1.9em 0 .55em;line-height:1.25;letter-spacing:-.02em}h3{font-size:19px;margin:1.4em 0 .4em;letter-spacing:-.01em}.lede{font-size:19px;color:var(--ink-2);max-width:760px}.updated{font-size:14px;color:var(--muted)}.grid{display:grid;gap:24px;grid-template-columns:minmax(0,1fr) 300px}@media(max-width:920px){.grid{grid-template-columns:1fr}}.card{border-radius:var(--radius);padding:22px}.tool{border-radius:26px;padding:24px;margin:20px 0}@media(max-width:600px){.tool{padding:18px;border-radius:22px}}.fields{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}label{display:block;font-weight:600;font-size:15px;margin-bottom:5px}.hint{font-weight:400;color:var(--muted);font-size:13px;display:block}input,select{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1px solid rgba(13,21,38,.12);border-radius:14px;background:rgba(255,255,255,.7);color:var(--ink);transition:border-color .15s,box-shadow .15s}input:focus,select:focus{outline:none;border-color:var(--a2);box-shadow:0 0 0 4px rgba(10,132,255,.18)}.money{position:relative}.money input{padding-left:27px}.money:before{content:"$";position:absolute;left:13px;top:12px;color:var(--muted)}.check{display:flex;gap:8px;align-items:center;font-weight:500;flex-wrap:wrap}.check input{width:auto;accent-color:var(--a2)}.checks .check{flex-wrap:nowrap;align-items:flex-start;margin-top:8px}.checks .check input{margin-top:4px;flex:none}button,.btn{font:inherit;font-weight:700;background:var(--grad-ink);color:#fff;border:0;border-radius:999px;padding:11px 20px;cursor:pointer;text-decoration:none;display:inline-block;box-shadow:0 6px 20px rgba(10,132,255,.28)}button:hover,.btn:hover{filter:brightness(1.06);color:#fff}.btn-ghost{font:inherit;font-size:14px;font-weight:600;background:var(--glass-2);color:var(--brand);border:1px solid var(--glass-line);border-radius:999px;padding:8px 14px;cursor:pointer;box-shadow:none}.btn-ghost:hover{background:rgba(10,132,255,.12);filter:none;color:var(--brand)}.more-ded{margin-top:18px;border:1px solid var(--line);border-radius:16px;padding:12px 16px;background:var(--glass-2)}.more-ded summary{cursor:pointer;font-weight:600;font-size:15px;color:var(--brand)}.more-ded .fields{margin-top:14px}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.results{scroll-margin-top:76px;margin-top:22px;border-top:1px solid var(--line);padding-top:20px}.big{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-bottom:14px}.stat{border-radius:18px;padding:14px 16px;background:rgba(255,255,255,.55);border:1px solid var(--glass-line)}.stat b{display:block;font-size:28px;line-height:1.15;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.stat:first-child{background:var(--grad-ink);border-color:transparent;color:#fff;box-shadow:0 10px 28px rgba(10,132,255,.25)}.stat:first-child small{color:rgba(255,255,255,.88)}.stat small{display:block;line-height:1.35;margin-top:3px;color:var(--ink-2);font-size:13px}table{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:13px;color:var(--muted);font-weight:600}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.tablewrap{overflow-x:auto}@media(max-width:600px){th,td{padding:8px 6px}th.n{white-space:normal}article>.tablewrap table{font-size:14px}article>.tablewrap td.n{white-space:normal}}tr.total td{font-weight:700;border-top:1.5px solid var(--ink)}.note{border-radius:16px;padding:13px 16px;font-size:15px;margin:16px 0;background:var(--warn-bg);border-color:rgba(245,158,11,.35);box-shadow:none}.side .card{position:sticky;top:84px}.side h3{margin-top:0;font-size:15px;color:var(--muted)}.side ul{padding:0;margin:0;list-style:none}.side li{margin:2px 0;font-size:15px}.side li a{display:block;padding:7px 10px;border-radius:10px;text-decoration:none;color:var(--ink)}.side li a.all{color:var(--brand);font-weight:600}.side li a:hover{background:var(--brand-2);color:var(--brand)}h3.group{font-size:16px;color:var(--muted);margin:26px 0 0}h3.group+.cards{margin-top:12px}.cards{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));margin:18px 0}.cards a.card{text-decoration:none;color:var(--ink);transition:transform .2s ease,box-shadow .2s ease}.cards a.card:hover{transform:translateY(-3px);box-shadow:0 16px 44px rgba(30,50,110,.16)}.cards .card h3{margin:0 0 6px;font-size:18px}.cards .card p{margin:0;font-size:15px;color:var(--ink-2)}@media(max-width:600px){.cards.tools{grid-template-columns:1fr 1fr;gap:10px}.cards.tools .card{padding:14px;border-radius:18px}.cards.tools .card p{font-size:13px}.cards.tools .card h3{font-size:15.5px}}.band{padding:28px 0 12px}.band h1{background:linear-gradient(120deg,var(--ink) 30%,#0a6cd6 75%,#047857);-webkit-background-clip:text;background-clip:text;color:transparent;font-size:clamp(34px,5.4vw,56px)}.hero2{display:grid;gap:30px;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center}@media(max-width:860px){.hero2{grid-template-columns:1fr}}.quick{border-radius:28px;padding:24px}.quick h2{margin:0 0 14px;font-size:18px}.quick .fields{grid-template-columns:1fr 1fr}@media(max-width:440px){.quick .fields{grid-template-columns:1fr}.quick{padding:20px}}.quick .out{display:flex;gap:12px;margin-top:14px}.quick .out .stat{flex:1}.quick a.more{display:block;margin-top:14px;font-weight:600;font-size:15px;text-decoration:none}.trust{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}.trust li{font-size:13.5px;font-weight:600;color:var(--ink-2);padding:6px 12px;border-radius:999px;background:var(--glass-2);border:1px solid var(--glass-line)}.prose{max-width:760px}.prose li{margin:4px 0}.faq details{border-radius:16px;padding:12px 16px;margin:10px 0;box-shadow:none}.faq summary{font-weight:600;cursor:pointer}.sources{font-size:14px;color:var(--muted)}.sources-box{margin:36px 0 8px;padding:18px 20px;border-radius:18px;background:var(--glass-2);border:1px solid var(--glass-line);font-size:14.5px;color:var(--ink-2)}.sources-box h2{font-size:17px;margin:0 0 6px;color:var(--ink)}.sources-box p{margin:6px 0}.sources-box .checked{color:var(--muted)}.ad-slot{margin:22px 0}footer.site{border-radius:0;border-width:1px 0 0;padding:28px 0;font-size:14px;color:var(--muted);box-shadow:none}footer.site a{color:var(--ink-2);margin-right:16px}footer.site p{margin:8px 0}.foot-links{display:grid;gap:8px 32px;grid-template-columns:2fr 1fr;margin-bottom:18px}.foot-links h2{font-size:14px;margin:0 0 6px;color:var(--ink);letter-spacing:0}.foot-links ul{list-style:none;margin:0;padding:0;columns:2;column-gap:32px}.foot-links nav+nav ul{columns:1}.foot-links li{break-inside:avoid}.foot-links li a{display:block;padding:5px 0;margin:0;text-decoration:none}.foot-links li a:hover{text-decoration:underline}@media(max-width:760px){.foot-links{grid-template-columns:1fr;gap:16px}.foot-links ul{columns:1}.foot-links li a{padding:8px 0}}@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){:root{--glass:rgba(255,255,255,.92);--glass-2:rgba(255,255,255,.8)}}.rbar{display:none}@media(max-width:760px){.rbar{display:flex;align-items:center;justify-content:space-between;gap:12px;position:fixed;left:10px;right:10px;bottom:max(10px,env(safe-area-inset-bottom));z-index:35;padding:10px 12px 10px 16px;border-radius:18px;background:var(--grad-ink);color:#fff;box-shadow:0 10px 30px rgba(10,132,255,.35);transition:transform .25s,opacity .25s}.rbar.off{transform:translateY(130%);opacity:0;pointer-events:none}.rbar b{display:block;font-size:21px;line-height:1.15;font-variant-numeric:tabular-nums}.rbar small{display:block;font-size:12.5px;line-height:1.3;color:rgba(255,255,255,.9)}.rbar button{flex:none;font:inherit;font-size:14px;font-weight:600;color:#fff;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:9px 14px;cursor:pointer}body:has(.rbar){padding-bottom:84px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}@media(prefers-color-scheme:dark){:root{--ink:#eef2fa;--ink-2:#b6c0d4;--muted:#9aa5bb;--bg:#070b14;--glass:rgba(22,30,48,.55);--glass-2:rgba(255,255,255,.06);--glass-line:rgba(255,255,255,.10);--line:rgba(255,255,255,.09);--shadow:0 10px 40px rgba(0,0,0,.45);--brand:#5ab0ff;--brand-2:rgba(90,176,255,.14);--warn-bg:rgba(245,158,11,.12);--grad-text:var(--grad)}body:before{opacity:.75}input,select{background:rgba(255,255,255,.06);color:var(--ink);border-color:rgba(255,255,255,.14)}.stat{background:rgba(255,255,255,.05)}.menu nav{background:rgba(22,30,48,.98)}.band h1{background:linear-gradient(120deg,#fff 30%,#7cc4ff 70%,#5eead4);-webkit-background-clip:text;background-clip:text}tr.total td{border-top-color:var(--ink)}.skip:focus{background:#111}}@media print{header.site,footer.site,.side,.ad-slot,button,.toolbar,.foot-links,.rbar{display:none}body:before{display:none}body{background:#fff}.tool,.card{box-shadow:none;border:1px solid #ccc;background:#fff}}</style>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('consent','default',{"ad_storage":"denied","ad_user_data":"denied","ad_personalization":"denied","analytics_storage":"denied","region":["AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IE","IT","LV","LT","LU","MT","NL","PL","PT","RO","SK","SI","ES","SE","IS","LI","NO","GB","CH"]});gtag('js',new Date());addEventListener('load',function(){setTimeout(function(){var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtm.js?id=GTM-MNXD93D2';document.head.appendChild(s)},1)})</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "IRS Payment Plan Calculator for Your 2026 Tax Bill", "url": "https://abrsh43210.github.io/gigtaxkit/irs-payment-plan-calculator/", "description": "Can't pay your 2026 taxes in full by April 15, 2027? See the monthly payment, how long it takes, and what IRS interest, penalties and setup fees add.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://abrsh43210.github.io/gigtaxkit/"}, {"@type": "ListItem", "position": 2, "name": "IRS Payment Plan Calculator for Your 2026 Tax Bill", "item": "https://abrsh43210.github.io/gigtaxkit/irs-payment-plan-calculator/"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the minimum monthly payment on an IRS plan?", "acceptedAnswer": {"@type": "Answer", "text": "The IRS doesn't publish one flat minimum. On Form 9465, if you leave the amount blank, it divides what you owe by 72 months. Your payment has to clear the bill before the IRS runs out of time to collect, which is usually 10 years."}}, {"@type": "Question", "name": "Will the IRS keep my refund while I'm on a plan?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Any federal refund goes toward what you owe until it's paid. Keep making your monthly payments too."}}, {"@type": "Question", "name": "Can I pay it off early?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, and it saves money, because interest and the penalty are charged only on what's left."}}, {"@type": "Question", "name": "What happens if I miss a payment?", "acceptedAnswer": {"@type": "Answer", "text": "The IRS can end the plan and start collecting. If you can't make a payment, change the plan before it's late. Changing it online costs $6, and nothing for direct debit plans."}}, {"@type": "Question", "name": "Does an IRS plan cover my state taxes?", "acceptedAnswer": {"@type": "Answer", "text": "No. Your state has its own payment plans. Ask your state's tax department."}}, {"@type": "Question", "name": "What if I can't afford any payment?", "acceptedAnswer": {"@type": "Answer", "text": "Call the IRS. It can pause collection if paying would leave you unable to cover basic living costs, though interest and penalties keep growing. Some people can settle for less with an offer in compromise."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap"><a class="logo" href="https://abrsh43210.github.io/gigtaxkit/">Gig<span>Tax</span>Kit</a><nav class="main" aria-label="Main"><a href="https://abrsh43210.github.io/gigtaxkit/">Tools</a><a href="https://abrsh43210.github.io/gigtaxkit/self-employment-tax-calculator/">Self-employment tax</a><a href="https://abrsh43210.github.io/gigtaxkit/quarterly-estimated-tax-calculator/">Quarterly taxes</a><a href="https://abrsh43210.github.io/gigtaxkit/mileage-deduction-calculator/">Mileage</a><a href="https://abrsh43210.github.io/gigtaxkit/guides/">Guides</a></nav><details class="menu"><summary>Menu</summary><nav aria-label="Menu"><a href="https://abrsh43210.github.io/gigtaxkit/self-employment-tax-calculator/">Self-Employment Tax</a><a href="https://abrsh43210.github.io/gigtaxkit/quarterly-estimated-tax-calculator/">Quarterly Estimated Tax</a><a href="https://abrsh43210.github.io/gigtaxkit/driver-tax-calculator/">Rideshare &amp; Delivery Driver Tax</a><a href="https://abrsh43210.github.io/gigtaxkit/mileage-deduction-calculator/">Mileage Deduction</a><a href="https://abrsh43210.github.io/gigtaxkit/freelance-hourly-rate-calculator/">Freelance Hourly Rate</a><a href="https://abrsh43210.github.io/gigtaxkit/1099-vs-w2-calculator/">1099 vs. W-2 Job</a><a href="https://abrsh43210.github.io/gigtaxkit/tips-deduction-calculator/">Tips Deduction</a><a href="https://abrsh43210.github.io/gigtaxkit/llc-vs-s-corp-calculator/">LLC vs. S Corp</a><a href="https://abrsh43210.github.io/gigtaxkit/home-office-deduction-calculator/">Home Office Deduction</a><a href="https://abrsh43210.github.io/gigtaxkit/estimated-tax-penalty-calculator/">Estimated Tax Penalty</a><a href="https://abrsh43210.github.io/gigtaxkit/irs-payment-plan-calculator/">IRS Payment Plan</a><a href="https://abrsh43210.github.io/gigtaxkit/overtime-deduction-calculator/">Overtime Deduction</a><a href="https://abrsh43210.github.io/gigtaxkit/senior-deduction-calculator/">Senior Deduction (65+)</a><a href="https://abrsh43210.github.io/gigtaxkit/car-loan-interest-deduction/">Car Loan Interest Deduction Checker</a><a href="https://abrsh43210.github.io/gigtaxkit/etsy-ebay-seller-tax-calculator/">Etsy &amp; eBay Seller Tax</a><a href="https://abrsh43210.github.io/gigtaxkit/self-employed-health-insurance-deduction-calculator/">Self-Employed Health Insurance Deduction</a><a href="https://abrsh43210.github.io/gigtaxkit/california-self-employment-tax-calculator/">California 1099 Tax</a><a href="https://abrsh43210.github.io/gigtaxkit/new-york-self-employment-tax-calculator/">New York 1099 Tax</a><a href="https://abrsh43210.github.io/gigtaxkit/pennsylvania-self-employment-tax-calculator/">Pennsylvania 1099 Tax</a><a href="https://abrsh43210.github.io/gigtaxkit/illinois-self-employment-tax-calculator/">Illinois 1099 Tax</a><a href="https://abrsh43210.github.io/gigtaxkit/new-jersey-self-employment-tax-calculator/">New Jersey 1099 Tax</a><a href="https://abrsh43210.github.io/gigtaxkit/georgia-self-employment-tax-calculator/">Georgia 1099 Tax</a><a href="https://abrsh43210.github.io/gigtaxkit/north-carolina-self-employment-tax-calculator/">North Carolina 1099 Tax</a><a href="https://abrsh43210.github.io/gigtaxkit/guides/">All guides</a></nav></details></div></header>
+<main id="main"><div class="wrap"><div class="grid"><article><div class="crumbs"><a href="https://abrsh43210.github.io/gigtaxkit/">Home</a></div>
+<h1>IRS Payment Plan Calculator</h1>
+<p class="lede">No tax is taken out of gig and freelance pay, so the bill in April can be more than you have. The IRS lets most people pay it monthly. Enter what you'll still owe after April 15, 2027 to see the payment and the full cost.</p>
+<p class="updated">Updated December 26, 2026</p>
+
+<section class="tool" aria-label="Calculator">
+  <div class="fields">
+    <div><label for="owe">Tax you can't pay by April 15, 2027 <span class="hint">What's left after the part you can pay now</span></label><div class="money"><input id="owe" inputmode="decimal" value="4000"></div></div>
+    <div><label for="mode">I want to choose <span class="hint">The other one is worked out for you</span></label><select id="mode"><option value="pay">The monthly payment</option><option value="months">The number of months</option></select></div>
+    <div id="pay-wrap"><label for="pay">Monthly payment <span class="hint">An amount you can keep up</span></label><div class="money"><input id="pay" inputmode="decimal" value="200"></div></div>
+    <div id="months-wrap" hidden><label for="months">Number of months <span class="hint">1 to 120</span></label><input id="months" inputmode="numeric" value="24"></div>
+    <div><label for="fee">How you'll set it up and pay <span class="hint">Low income: 250% of the federal poverty level or less</span></label><select id="fee">
+      <option value="29">$29: online, automatic bank payments</option>
+      <option value="69">$69: online, paying another way</option>
+      <option value="107">$107: phone or mail, automatic bank payments</option>
+      <option value="178">$178: phone or mail, paying another way</option>
+      <option value="0">$0: low income, automatic bank payments</option>
+      <option value="43">$43: low income, paying another way</option></select></div>
+    <div><label for="rate">IRS interest rate, % a year <span class="hint">8% for January to March 2027. It can change every quarter</span></label><input id="rate" inputmode="decimal" value="8"></div>
+  </div>
+  <div class="checks">
+    <label class="check"><input type="checkbox" id="ontime" checked> <span>I'll file my 2026 return on time <span class="hint">By April 15, 2027, or by October 15 with an extension</span></span></label>
+    <label class="check"><input type="checkbox" id="clean"> <span>I filed on time and paid on time for 2023, 2024 and 2025 <span class="hint">Years you didn't have to file count as good. The IRS now skips the late payment penalty after three good years</span></span></label>
+  </div>
+  <div class="results">
+    <div class="big" aria-live="polite">
+      <div class="stat"><b id="o-extra">-</b><small>Extra cost of paying over time</small></div>
+      <div class="stat alt"><b id="o-pay">-</b><small>Monthly payment</small></div>
+      <div class="stat alt"><b id="o-end">-</b><small id="o-endl">Paid off</small></div>
+    </div>
+    <div class="tablewrap"><table><tbody>
+      <tr><td>Tax you still owe</td><td class="n" id="t-tax"></td></tr>
+      <tr><td>Interest</td><td class="n" id="t-int"></td></tr>
+      <tr><td>Late payment penalty <span class="hint" id="t-late"></span></td><td class="n" id="t-pen"></td></tr>
+      <tr><td>Setup fee</td><td class="n" id="t-fee"></td></tr>
+      <tr class="total"><td>Total you'll pay</td><td class="n" id="t-tot"></td></tr>
+    </tbody></table></div>
+    <p id="o-msg" class="note"></p>
+    <h3>Compare other plan lengths</h3>
+    <div class="tablewrap"><table><thead><tr><th>Paid off in</th><th class="n">Each month</th><th class="n">Extra cost</th></tr></thead><tbody id="o-cmp"></tbody></table></div>
+  </div>
+</section>
+
+<p>The calculator starts on April 15, 2027, with the first payment a month later. It keeps the same interest rate for the whole plan. Your real cost will move a little as the rate changes.</p>
+
+<h2>What to do if you can't pay your taxes</h2>
+<ol>
+  <li><strong>File on time anyway.</strong> The late filing penalty is usually 5% of the unpaid tax a month. The late payment penalty is 0.5%. An extension gives you more time to file, but no extra time to pay.</li>
+  <li><strong>Pay what you can by April 15.</strong> Interest and penalties are only charged on what's left.</li>
+  <li><strong>Ask for a plan.</strong> Apply on IRS.gov with the Online Payment Agreement tool. You can also attach <strong>Form 9465</strong> to your return, but the setup fee is higher.</li>
+  <li><strong>Keep up with your 2027 taxes.</strong> See the next section. This is where self-employed people slip.</li>
+</ol>
+
+<h2>The catch for gig workers: your 2027 payments</h2>
+<p>To get a plan and keep it, you have to file on time and pay your new taxes as they come due. For you that means <a href="https://abrsh43210.github.io/gigtaxkit/quarterly-estimated-tax-calculator/">quarterly estimated payments</a>. A new unpaid bill next April can end the plan.</p>
+<p>So you'll have two payments to fit in: the plan, and tax on this year's income. Pick a plan payment that leaves room for both. The first 2027 estimated payment is also due on April 15, 2027.</p>
+
+<h2>Which plan fits</h2>
+<div class="tablewrap"><table>
+  <thead><tr><th>Plan</th><th>Who can apply online</th><th class="n">Time</th><th class="n">Setup fee</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Short-term</strong></td><td>You owe less than $100,000 in tax, penalties and interest</td><td class="n">Up to 180 days</td><td class="n">$0</td></tr>
+    <tr><td><strong>Long-term</strong> (installment agreement)</td><td>You owe $50,000 or less in tax, penalties and interest, and have filed all your returns</td><td class="n">Monthly, usually up to 10 years</td><td class="n">$29 or $69</td></tr>
+  </tbody>
+</table></div>
+<p>If you owe $10,000 or less in tax, the IRS has to accept your plan when you meet its rules. The main ones: you'll pay it off within 3 years, you can't pay it all now, and for the past 5 years you filed and paid on time and had no other plan.</p>
+<p>If you owe more than $50,000, you apply by mail or phone and may have to show your finances.</p>
+
+<h3>Setup fees for a long-term plan</h3>
+<div class="tablewrap"><table>
+  <thead><tr><th>How you pay</th><th class="n">Online</th><th class="n">Phone or mail</th><th class="n">Low income</th></tr></thead>
+  <tbody>
+    <tr><td>Automatic bank payments (direct debit)</td><td class="n">$29</td><td class="n">$107</td><td class="n">$0</td></tr>
+    <tr><td>Any other way</td><td class="n">$69</td><td class="n">$178</td><td class="n">$43, may be refunded</td></tr>
+  </tbody>
+</table></div>
+<p>The online direct debit fee went up from $22 to $29 on July 5, 2026. These are the fees on IRS.gov in December 2026. The IRS has <a href="https://www.reginfo.gov/public/do/eAgendaViewRule?pubId=202510&amp;RIN=1545-BR70&amp;operation=OPERATION_PRINT_RULE" rel="nofollow">another fee update planned</a>, so check the amount before you apply.</p>
+
+<h2>What the plan costs</h2>
+<ul>
+  <li><strong>Interest.</strong> 8% a year for January to March 2027, added every day. The IRS sets a new rate each quarter.</li>
+  <li><strong>Late payment penalty.</strong> 0.5% of the unpaid tax for each month or part of a month, up to 25%. It drops to <strong>0.25%</strong> in months when a long-term plan is in effect, if you filed on time. A short-term plan doesn't get the lower rate.</li>
+  <li><strong>Setup fee.</strong> Only for long-term plans.</li>
+</ul>
+
+<h3>New: no late payment penalty after three good years</h3>
+<p>The IRS now has an <strong>Automatic Exemption from Penalty</strong>. If you filed and paid on time for the three years before, it doesn't charge the late filing or late payment penalty on this return. You don't have to ask. For returns due in 2027 or later, it replaces the old "first-time abatement" that you had to request.</p>
+<p>A past penalty for missed quarterly payments doesn't rule you out, and neither does a year when you didn't have to file. You still pay interest.</p>
+
+<h2>Example: Sam owes $4,000</h2>
+<p>Sam drives for two delivery apps and still owes $4,000 on April 15, 2027. Sam files on time and sets up automatic payments online.</p>
+<div class="tablewrap"><table>
+  <thead><tr><th>Sam's plan</th><th class="n">Months</th><th class="n">Interest</th><th class="n">Penalty</th><th class="n">Fee</th><th class="n">Extra cost</th></tr></thead>
+  <tbody>
+    <tr><td>$100 a month</td><td class="n">50</td><td class="n">$727</td><td class="n">$205</td><td class="n">$29</td><td class="n">$961</td></tr>
+    <tr><td>$200 a month</td><td class="n">23</td><td class="n">$321</td><td class="n">$105</td><td class="n">$29</td><td class="n">$455</td></tr>
+    <tr><td>$400 a month</td><td class="n">11</td><td class="n">$158</td><td class="n">$55</td><td class="n">$29</td><td class="n">$242</td></tr>
+    <tr><td>$200 a month, with three good years</td><td class="n">22</td><td class="n">$310</td><td class="n">$0</td><td class="n">$29</td><td class="n">$339</td></tr>
+  </tbody>
+</table></div>
+<p>Paying $400 instead of $200 a month cuts the extra cost almost in half. Three good years of filing and paying on time save Sam about $117.</p>
+
+<h2>Is a plan better than a credit card or a loan?</h2>
+<p>With a long-term plan you pay about 8% interest plus 0.25% a month in penalty, so roughly 11% a year, plus the setup fee. If you have three good years, it's about 8%. Compare that with the yearly rate on your card or loan. Card companies that process tax payments also charge a fee.</p>
+
+<h2>Frequently asked questions</h2>
+<div class="faq">
+<details><summary>What is the minimum monthly payment on an IRS plan?</summary><p>The IRS doesn't publish one flat minimum. On Form 9465, if you leave the amount blank, it divides what you owe by 72 months. Your payment has to clear the bill before the IRS runs out of time to collect, which is usually 10 years.</p></details>
+<details><summary>Will the IRS keep my refund while I'm on a plan?</summary><p>Yes. Any federal refund goes toward what you owe until it's paid. Keep making your monthly payments too.</p></details>
+<details><summary>Can I pay it off early?</summary><p>Yes, and it saves money, because interest and the penalty are charged only on what's left.</p></details>
+<details><summary>What happens if I miss a payment?</summary><p>The IRS can end the plan and start collecting. If you can't make a payment, change the plan before it's late. Changing it online costs $6, and nothing for direct debit plans.</p></details>
+<details><summary>Does an IRS plan cover my state taxes?</summary><p>No. Your state has its own payment plans. Ask your state's tax department.</p></details>
+<details><summary>What if I can't afford any payment?</summary><p>Call the IRS. It can pause collection if paying would leave you unable to cover basic living costs, though interest and penalties keep growing. Some people can settle for less with an offer in compromise.</p></details>
+</div>
+
+<aside class="sources-box" aria-label="Sources and fact check"><h2>Sources and fact check</h2><p>Sources: <a href="https://www.irs.gov/payments/payment-plans-installment-agreements" rel="nofollow">IRS, Payment plans</a>; <a href="https://www.irs.gov/payments/online-payment-agreement-application" rel="nofollow">Online payment agreement</a>; <a href="https://www.irs.gov/instructions/i9465" rel="nofollow">Form 9465 instructions (December 2026)</a>; <a href="https://www.irs.gov/taxtopics/tc202" rel="nofollow">Topic 202, payment options</a>; <a href="https://www.irs.gov/taxtopics/tc653" rel="nofollow">Topic 653, penalties and interest</a>; <a href="https://www.irs.gov/payments/failure-to-pay-penalty" rel="nofollow">Failure to pay penalty</a>; <a href="https://www.irs.gov/payments/administrative-penalty-relief" rel="nofollow">Automatic Exemption from Penalty</a>; <a href="https://www.irs.gov/payments/quarterly-interest-rates" rel="nofollow">Quarterly interest rates</a>; <a href="https://www.taxpayeradvocate.irs.gov/notices/installment-agreements/" rel="nofollow">Taxpayer Advocate, Installment agreements</a>. This is an estimate for planning, not tax advice.</p><p class="checked">Written and checked by Abraham Fikadu. Figures last checked against IRS and SSA publications on December 26, 2026. Found a mistake? <a href="https://abrsh43210.github.io/gigtaxkit/contact/">Tell us</a> and we will fix it.</p></aside>
+
+<script>/* GigTaxKit federal tax engine. Tax years 2026 and 2027.
+   2027: IRS Rev. Proc. 2026-35 (brackets, standard deduction, QBI thresholds), SSA (2027 wage base $192,300).
+   2026 mileage: 72.5c for miles driven Jan 1 - Jun 30 (IR-2025-128) and 76c from Jul 1 - Dec 31 (IR-2026-29).
+   The 2027 mileage rate is not out yet (IRS usually announces it in December), so 2027 uses the latest rate (76c) until then.
+   Sources: IRS Rev. Proc. 2025-32 via Tax Foundation (brackets, standard deduction, QBI thresholds),
+   SSA (2026 wage base $184,500), IRS Topic 554 / Schedule SE (92.35%, 12.4% + 2.9%),
+   IRS Topic 560 (Additional Medicare Tax thresholds, not indexed),
+   IRS "No tax on tips" guidance (qualified tips deduction, 2025-2028).
+   Overtime deduction (2025-2028): IRS FS-2026-13 and "What to know about the No Tax on Overtime deduction".
+   Senior and car loan interest deductions (2025-2028): IRS "Tax deductions for working Americans and seniors",
+   IRS Tax Tip 2026-79, final regulations T.D. 10054 (Sept. 2026).
+   Phase-out steps follow the 2026 Schedule 1-A: tips and overtime lose $100 per full $1,000 of MAGI over the start
+   (rounded down), car loan interest loses $200 per $1,000 or part of $1,000 (rounded up), seniors lose 6% of the excess.
+   Additional standard deduction for age 65+: Rev. Proc. 2025-32 (2026) and Rev. Proc. 2026-35 (2027).
+   Long-term care premium limits (section 213(d)(10)): Rev. Proc. 2025-32 sec. 4.27 (2026), Rev. Proc. 2026-35 sec. 3.29 (2027).
+   QBI (section 199A): the phase-in cut applies to the 20% of QBI first, then the 20%-of-taxable-income cap.
+   Minimum deduction for active QBI (199A(i)): $400 on $1,000+ (2026), $415 on $1,030+ (2027, Rev. Proc. 2026-35).
+   Deducted tips are not QBI (199A(c)(4)(D)). */
+(function (w) {
+  "use strict";
+  var Y2026 = {
+    year: 2026,
+    brackets: {
+      single: [[0, .10], [12400, .12], [50400, .22], [105700, .24], [201775, .32], [256225, .35], [640600, .37]],
+      mfj:    [[0, .10], [24800, .12], [100800, .22], [211400, .24], [403550, .32], [512450, .35], [768700, .37]],
+      hoh:    [[0, .10], [17700, .12], [67450, .22], [105700, .24], [201750, .32], [256200, .35], [640600, .37]],
+      mfs:    [[0, .10], [12400, .12], [50400, .22], [105700, .24], [201775, .32], [256225, .35], [384350, .37]]
+    },
+    stdDed: { single: 16100, mfj: 32200, hoh: 24150, mfs: 16100 },
+    ssWageBase: 184500,
+    addlMedicare: { single: 200000, hoh: 200000, mfj: 250000, mfs: 125000 },
+    qbi: { start: { single: 201750, hoh: 201750, mfs: 201775, mfj: 403500 },
+           range: { single: 75000, hoh: 75000, mfs: 75000, mfj: 150000 }, min: 400, minIncome: 1000 },
+    /* Two rates in 2026: mileage for Jan-Jun, mileageLate for Jul-Dec. */
+    mileage: 0.725, mileageLate: 0.76, mileageFinal: true,
+    /* Qualified tips deduction: up to $25,000 per return, cut by $100 per $1,000 of MAGI over the limit.
+       Not allowed for married filing separately. Lowers income tax only, not SE tax. */
+    tips: { cap: 25000, phaseStart: { single: 150000, hoh: 150000, mfs: 150000, mfj: 300000 } },
+    /* Qualified overtime deduction: only the FLSA overtime premium (the "half" of time-and-a-half).
+       Up to $12,500 ($25,000 joint), cut by $100 per $1,000 of MAGI over the start. Not for married filing separately.
+       Lowers income tax only, not Social Security or Medicare. Tax years 2025-2028; not adjusted for inflation. */
+    overtime: { cap: { single: 12500, hoh: 12500, mfs: 0, mfj: 25000 }, phaseStart: { single: 150000, hoh: 150000, mfs: 150000, mfj: 300000 } },
+    /* Extra deduction for each person 65 or older: $6,000, cut by 6% of MAGI over the start. Not for married filing separately. */
+    senior: { amt: 6000, rate: 0.06, phaseStart: { single: 75000, hoh: 75000, mfs: 75000, mfj: 150000 } },
+    /* Car loan interest (new US-assembled vehicle, loan after 2024): up to $10,000, cut by $200 per $1,000 (or part) of MAGI over the start. */
+    carLoan: { cap: 10000, phaseStart: { single: 100000, hoh: 100000, mfs: 100000, mfj: 200000 } },
+    /* The older additional standard deduction for age 65+ (per person; the higher amount if unmarried). */
+    addlStd: { single: 2050, hoh: 2050, mfj: 1650, mfs: 1650 },
+    /* Most long-term care premium that counts as medical care, per person, by age at the end of the year: [max age, limit]. */
+    ltc: [[40, 500], [50, 930], [60, 1860], [70, 4960], [999, 6200]],
+    nec1099: 2000
+  };
+  var Y2027 = {
+    year: 2027,
+    brackets: {
+      single: [[0, .10], [12800, .12], [52025, .22], [109125, .24], [208325, .32], [264550, .35], [661375, .37]],
+      mfj:    [[0, .10], [25600, .12], [104050, .22], [218250, .24], [416650, .32], [529100, .35], [793650, .37]],
+      hoh:    [[0, .10], [18250, .12], [69650, .22], [109100, .24], [208300, .32], [264550, .35], [661350, .37]],
+      mfs:    [[0, .10], [12800, .12], [52025, .22], [109125, .24], [208325, .32], [264550, .35], [396825, .37]]
+    },
+    stdDed: { single: 16600, mfj: 33200, hoh: 24925, mfs: 16600 },
+    ssWageBase: 192300,
+    addlMedicare: { single: 200000, hoh: 200000, mfj: 250000, mfs: 125000 },
+    qbi: { start: { single: 208300, hoh: 208300, mfs: 208325, mfj: 416600 },
+           range: { single: 75000, hoh: 75000, mfs: 75000, mfj: 150000 }, min: 415, minIncome: 1030 },
+    mileage: 0.76, mileageFinal: false,
+    tips: { cap: 25000, phaseStart: { single: 150000, hoh: 150000, mfs: 150000, mfj: 300000 } },
+    overtime: { cap: { single: 12500, hoh: 12500, mfs: 0, mfj: 25000 }, phaseStart: { single: 150000, hoh: 150000, mfs: 150000, mfj: 300000 } },
+    senior: { amt: 6000, rate: 0.06, phaseStart: { single: 75000, hoh: 75000, mfs: 75000, mfj: 150000 } },
+    carLoan: { cap: 10000, phaseStart: { single: 100000, hoh: 100000, mfs: 100000, mfj: 200000 } },
+    addlStd: { single: 2100, hoh: 2100, mfj: 1700, mfs: 1700 },
+    ltc: [[40, 500], [50, 945], [60, 1890], [70, 5030], [999, 6290]],
+    nec1099: 2100
+  };
+  var YEARS = { 2026: Y2026, 2027: Y2027 }, cur = Y2026;
+  function setYear(y) { cur = YEARS[y] || Y2026; w.GTK.Y = cur; return cur; }
+
+  function bracketTax(taxable, status, Y) {
+    var b = (Y || cur).brackets[status], tax = 0;
+    for (var i = 0; i < b.length; i++) {
+      var lo = b[i][0], hi = i + 1 < b.length ? b[i + 1][0] : Infinity;
+      if (taxable > lo) tax += (Math.min(taxable, hi) - lo) * b[i][1];
+    }
+    return tax;
+  }
+  function marginalRate(taxable, status, Y) {
+    var b = (Y || cur).brackets[status], r = b[0][1];
+    for (var i = 0; i < b.length; i++) if (taxable > b[i][0]) r = b[i][1];
+    return r;
+  }
+
+  /* Section 199A deduction. qbi = qualified business income, pre = taxable income before this deduction,
+     w2 = W-2 wages the business itself pays (0 for a sole proprietor with no staff). */
+  function qbiDeduction(qbi, pre, status, w2, Y) {
+    Y = Y || cur; qbi = Math.max(0, qbi); pre = Math.max(0, pre);
+    var part = qbi * 0.2, phase = Math.min(1, Math.max(0, pre - Y.qbi.start[status]) / Y.qbi.range[status]);
+    part -= Math.max(0, part - (+w2 || 0) * 0.5) * phase;
+    var ded = Math.min(part, pre * 0.2);
+    if (qbi >= Y.qbi.minIncome) ded = Math.max(ded, Math.min(Y.qbi.min, pre));
+    return { ded: ded, phase: phase };
+  }
+
+  /* opts: {status, profit (Schedule C net), wages (the business owner's own W-2 box 1), withholding,
+           wagesSpouse (spouse's W-2 pay on a joint return: it does not use up the owner's Social Security cap),
+           otherIncome (taxable income that is not wages, such as a pension or interest), otherDeductions (above the line), itemized,
+           tips (qualified tips included in profit, for the tips deduction), tipsW2 (qualified tips in W-2 wages),
+           otPrem (qualified overtime premium included in W-2 wages, for the overtime deduction),
+           over65 (number of people on the return who are 65+, for the older extra standard deduction),
+           seniors (number of people who qualify for the new $6,000 senior deduction),
+           carInt (car loan interest claimed under the new car loan interest deduction),
+           qbiAdj (above-the-line deductions that come from the business, such as SE health insurance and SEP/solo 401(k)
+                   contributions; they also lower qualified business income)} */
+  function estimate(o) {
+    var Y = YEARS[o.year] || cur, s = o.status || "single";
+    var profit = Math.max(0, +o.profit || 0), own = Math.max(0, +o.wages || 0);
+    var wages = own + (s === "mfj" ? Math.max(0, +o.wagesSpouse || 0) : 0), otherInc = Math.max(0, +o.otherIncome || 0);
+    var nese = profit * 0.9235;
+    if (nese < 400) nese = 0;
+    var ssRoom = Math.max(0, Y.ssWageBase - own);
+    var seSS = Math.min(nese, ssRoom) * 0.124;
+    var seMed = nese * 0.029;
+    var seTax = seSS + seMed;
+    var addlRoom = Math.max(0, Y.addlMedicare[s] - wages);
+    var addlMed = Math.max(0, nese - addlRoom) * 0.009;
+    var halfSE = seTax / 2;
+    var adj = Math.max(0, +o.otherDeductions || 0);
+    var agi = Math.max(0, wages + otherInc + profit - halfSE - adj);
+    var ded = Math.max(Y.stdDed[s] + Math.max(0, +o.over65 || 0) * Y.addlStd[s], +o.itemized || 0);
+    /* Tips deduction: capped at $25,000 and at the business's net profit, then phased out by MAGI (= AGI here). */
+    var tipsDed = 0;
+    if (s !== "mfs") {
+      /* tips: earned in the business (capped at its profit); tipsW2: tips reported on a W-2 */
+      tipsDed = Math.min(Math.min(Math.max(0, +o.tips || 0), profit) + Math.max(0, +o.tipsW2 || 0), Y.tips.cap);
+      tipsDed = Math.max(0, tipsDed - Math.floor(Math.max(0, agi - Y.tips.phaseStart[s]) / 1000) * 100);
+    }
+    /* Overtime deduction: the overtime premium, capped, then phased out by MAGI (= AGI here). */
+    var otDed = 0;
+    if (s !== "mfs" && Y.overtime) {
+      otDed = Math.min(Math.max(0, +o.otPrem || 0), wages, Y.overtime.cap[s]);
+      otDed = Math.max(0, otDed - Math.floor(Math.max(0, agi - Y.overtime.phaseStart[s]) / 1000) * 100);
+    }
+    /* Senior deduction: $6,000 per qualifying person, each cut by 6% of MAGI over the start. */
+    var seniorDed = 0;
+    if (s !== "mfs" && Y.senior) {
+      var nSr = Math.min(s === "mfj" ? 2 : 1, Math.max(0, +o.seniors || 0));
+      seniorDed = nSr * Math.max(0, Y.senior.amt - Y.senior.rate * Math.max(0, agi - Y.senior.phaseStart[s]));
+    }
+    /* Car loan interest deduction: capped first, then $200 off per $1,000 (or part) of MAGI over the start. */
+    var carDed = 0;
+    if (Y.carLoan) {
+      carDed = Math.min(Math.max(0, +o.carInt || 0), Y.carLoan.cap);
+      carDed = Math.max(0, carDed - Math.ceil(Math.max(0, agi - Y.carLoan.phaseStart[s]) / 1000) * 200);
+    }
+    var preQbi = Math.max(0, agi - ded - tipsDed - otDed - seniorDed - carDed);
+    /* Tips that are deducted don't count as QBI (section 199A(c)(4)(D)). */
+    var q = qbiDeduction(profit - halfSE - tipsDed - Math.max(0, +o.qbiAdj || 0), preQbi, s, 0, Y), qbi = q.ded, phase = q.phase;
+    var taxable = Math.max(0, preQbi - qbi);
+    var incomeTax = bracketTax(taxable, s, Y);
+    var total = incomeTax + seTax + addlMed;
+    return {
+      nese: nese, seSS: seSS, seMed: seMed, seTax: seTax, addlMed: addlMed, halfSE: halfSE,
+      agi: agi, deduction: ded, tipsDed: tipsDed, otDed: otDed, seniorDed: seniorDed, carDed: carDed, qbi: qbi, qbiPhase: phase, taxable: taxable, incomeTax: incomeTax,
+      total: total, withholding: Math.max(0, +o.withholding || 0),
+      balance: total - Math.max(0, +o.withholding || 0),
+      marginal: marginalRate(taxable, s, Y)
+    };
+  }
+
+  /* Standard mileage deduction. late = business miles driven in the second half of the year (only used
+     when the year has a mid-year rate). Leave it null/NaN to assume half the miles fall in each half. */
+  function mileageDed(miles, late, Y) {
+    Y = Y || cur; miles = Math.max(0, +miles || 0);
+    if (!Y.mileageLate) return { ded: miles * Y.mileage, early: miles, late: 0, split: false, guessed: false };
+    var guessed = late == null || !isFinite(late);
+    late = guessed ? miles / 2 : Math.min(miles, Math.max(0, late));
+    return { ded: (miles - late) * Y.mileage + late * Y.mileageLate, early: miles - late, late: late, split: true, guessed: guessed };
+  }
+
+  /* Extra federal tax caused by the 1099 profit (vs. same return with zero profit). */
+  function taxOnSideIncome(o) {
+    var withP = estimate(o), noP = estimate(Object.assign({}, o, { profit: 0, qbiAdj: 0,
+      otherDeductions: Math.max(0, (+o.otherDeductions || 0) - (+o.qbiAdj || 0)) }));
+    return { extra: withP.total - noP.total, withP: withP, noP: noP };
+  }
+
+  function fmt(n, dp) {
+    if (!isFinite(n)) return "-";
+    n = +n.toFixed(dp || 0);
+    var neg = n < 0; n = Math.abs(n);
+    var s = n.toLocaleString("en-US", { minimumFractionDigits: dp || 0, maximumFractionDigits: dp || 0 });
+    return (neg ? "-$" : "$") + s;
+  }
+  function pct(n, dp) { return isFinite(n) ? (n * 100).toFixed(dp == null ? 1 : dp) + "%" : "-"; }
+  function num(id) {
+    var el = document.getElementById(id); if (!el) return 0;
+    var v = parseFloat(String(el.value).replace(/[$,\s]/g, ""));
+    return isFinite(v) ? v : 0;
+  }
+  function val(id) { var el = document.getElementById(id); return el ? el.value : ""; }
+
+  /* Inputs never stay in the page address, because analytics records page addresses. They are kept in this browser
+     tab (sessionStorage) so a reload doesn't lose them, and "Copy link" puts them after a #, which browsers
+     don't send to the server. Older links with ?name=value still work. */
+  var keep = "gtk:" + location.pathname, wired = [];
+  function inputs(ids) {
+    var p = new URLSearchParams();
+    ids.forEach(function (id) { var el = document.getElementById(id); if (!el) return;
+      var v = el.type === "checkbox" ? (el.checked ? "1" : "0") : el.value; if (v !== "") p.set(id, v); });
+    return p.toString();
+  }
+  function shareLink() { return location.origin + location.pathname + "#" + inputs(wired); }
+  function saveInputs(ids) { try { sessionStorage.setItem(keep, inputs(ids)); } catch (e) {} }
+  function loadInputs(ids) {
+    var hash = location.hash.indexOf("=") > 0 ? location.hash.slice(1) : "", raw = hash || location.search.slice(1), known;
+    var p = new URLSearchParams(raw);
+    known = ids.some(function (id) { return p.has(id); });
+    if (known) { try { history.replaceState(null, "", location.pathname); } catch (e) {} }
+    else { try { raw = sessionStorage.getItem(keep) || ""; } catch (e) { raw = ""; } p = new URLSearchParams(raw); }
+    ids.forEach(function (id) { var el = document.getElementById(id); if (!el || !p.has(id)) return;
+      if (el.type === "checkbox") el.checked = p.get(id) === "1"; else el.value = p.get(id); });
+    if (known) saveInputs(ids);
+  }
+  function toolbar() {
+    var r = document.querySelector(".tool .results"); if (!r || r.querySelector(".toolbar")) return;
+    var t = document.createElement("div"); t.className = "toolbar";
+    t.innerHTML = '<button type="button" class="btn-ghost" data-a="copy">Copy link to these results</button><button type="button" class="btn-ghost" data-a="print">Print</button>';
+    t.addEventListener("click", function (e) {
+      var a = e.target.getAttribute("data-a"); if (!a) return;
+      if (a === "print") { try { window.print(); } catch (x) {} return; }
+      var done = function () { e.target.textContent = "Link copied"; setTimeout(function () { e.target.textContent = "Copy link to these results"; }, 2000); };
+      if (navigator.clipboard) navigator.clipboard.writeText(shareLink()).then(done, function () {}); });
+    r.appendChild(t);
+  }
+  /* Phone: a small bar pinned to the bottom of the screen shows the main result while the inputs are being filled in.
+     It hides itself once the results box is on screen. */
+  var bar = null;
+  function resultBar() {
+    var r = document.querySelector(".tool .results"), st = r && r.querySelector(".stat");
+    if (!st || !("IntersectionObserver" in w)) return;
+    bar = document.createElement("div"); bar.className = "rbar"; bar.setAttribute("aria-hidden", "true");
+    bar.innerHTML = '<div><b></b><small></small></div><button type="button" tabindex="-1">See details</button>';
+    bar.querySelector("button").addEventListener("click", function () { r.scrollIntoView({ behavior: "smooth", block: "start" }); });
+    document.body.appendChild(bar);
+    new IntersectionObserver(function (e) { bar.classList.toggle("off", e[0].isIntersecting); }).observe(r);
+    bar.classList.add("off");
+  }
+  function updateBar() {
+    if (!bar) return;
+    var st = document.querySelector(".tool .results .stat");
+    bar.querySelector("b").textContent = st.querySelector("b").textContent;
+    bar.querySelector("small").textContent = st.querySelector("small").textContent;
+  }
+  /* Optional tax-year switch: <select id="taxyear" data-flip="YYYY-MM-DD">. Before the flip date the
+     default is 2026, after it 2027. The page can read GTK.Y for the chosen year's figures. */
+  function yearSwitch(ids) {
+    var ys = document.getElementById("taxyear"); if (!ys) return null;
+    var flip = ys.getAttribute("data-flip") || "2027-04-16";
+    ys.value = new Date() >= new Date(flip + "T00:00:00") ? "2027" : "2026";
+    if (ids.indexOf("taxyear") < 0) ids.unshift("taxyear");
+    return ys;
+  }
+  /* Spouse's W-2 pay: the field build.py adds for <div id="spouse-wrap" hidden><label for="spouse">Spouse's W-2 wages <span class="hint">0 if none</span></label><div class="money"><input id="spouse" inputmode="decimal" value="0"></div></div>. Counts only on a joint return. */
+  function spouse() { return val("status") === "mfj" ? num("spouse") : 0; }
+  /* The optional "More deductions" fields build.py adds for <details class="more-ded"><summary>More deductions: tips, health insurance, retirement, age 65+</summary>
+  <div class="fields">
+    <div><label for="xtips">Tips included in your profit <span class="hint">Tipped jobs only, such as driving and delivery</span></label><div class="money"><input id="xtips" inputmode="decimal" value="0"></div></div>
+    <div><label for="xadj">Health insurance and SEP or solo 401(k) <span class="hint">The deductible amounts for the year, added together</span></label><div class="money"><input id="xadj" inputmode="decimal" value="0"></div></div>
+    <div><label for="x65">People 65 or older on the return <span class="hint">You, and your spouse if filing jointly</span></label><select id="x65"><option value="0">None</option><option value="1">One</option><option value="2">Two (joint return)</option></select></div>
+  </div></details>. Returns estimate() inputs. */
+  function extras() {
+    var adj = Math.max(0, num("xadj")), n = Math.min(val("status") === "mfj" ? 2 : 1, num("x65"));
+    return { tips: num("xtips"), otherDeductions: adj, qbiAdj: adj, over65: n, seniors: n };
+  }
+  function wire(ids, run) {
+    ["spouse", "xtips", "xadj", "x65"].forEach(function (id) { if (document.getElementById(id) && ids.indexOf(id) < 0) ids.push(id); });
+    wired = ids;
+    toolbar();
+    resultBar();
+    var ys = yearSwitch(ids);
+    loadInputs(ids);
+    /* A shared link pasted into a tab that already shows this page only changes the part after the #. */
+    w.addEventListener("hashchange", function () { if (location.hash.indexOf("=") > 0) location.reload(); });
+    var more = document.querySelector("details.more-ded"), sw = document.getElementById("spouse-wrap");
+    if (more && (num("xtips") || num("xadj") || num("x65"))) more.open = true;
+    var go = function () {
+      if (sw) sw.hidden = val("status") !== "mfj";
+      if (ys) { setYear(ys.value); [].forEach.call(document.querySelectorAll("[data-yr]"), function (e) {
+        e.textContent = String(cur.year + (+e.getAttribute("data-yr") || 0)); }); }
+      run(); updateBar();
+    };
+    ids.forEach(function (id) { var el = document.getElementById(id); if (el) el.addEventListener("input", function () { go(); saveInputs(ids); }); });
+    go();
+  }
+
+  w.GTK = { spouse: spouse, extras: extras, qbiDeduction: qbiDeduction, Y: Y2026, YEARS: YEARS, setYear: setYear, estimate: estimate, mileageDed: mileageDed, taxOnSideIncome: taxOnSideIncome, bracketTax: bracketTax,
+            marginalRate: marginalRate, fmt: fmt, pct: pct, num: num, val: val, wire: wire };
+})(window);
+</script>
+<script>/* IRS payment plan estimate, used only on /irs-payment-plan-calculator/. Test: node tests/payplan.js
+   Rules (checked 2026-12-26):
+   - Interest: the IRS underpayment rate, compounded daily, from the return's due date (Topic 653).
+   - Late payment penalty: 0.5% of the unpaid tax for each month or part of a month, up to 25%. 0.25% in months when a
+     long-term plan is in effect and the return was filed on time (Reg. 301.6651-1(a)(4)). A short-term plan keeps 0.5%.
+     None if the last three years were filed and paid on time (Automatic Exemption from Penalty).
+   - Payments go to tax first, then penalty, then interest. A month's penalty is on the tax unpaid when that month starts.
+   - Interest is also counted on the penalty from the start. The IRS starts that a little later, so this errs slightly high. */
+(function (w) {
+  "use strict";
+  var DAY = 86400000, MAX = 120;            /* the IRS generally has 10 years to collect */
+  var DUE = Date.UTC(2027, 3, 15);          /* 2026 returns */
+  function payDate(k) { return Date.UTC(2027, 3 + k, 15); }
+
+  /* o: tax (unpaid on the due date), pay (a month), rate (0.08), late (monthly penalty rate). First payment is one month after the due date. */
+  function run(o) {
+    var tax = o.tax, pen = 0, int = 0, sumPen = 0, sumInt = 0, paid = 0, n = 0, cap = o.tax * .25, last = DUE;
+    while (tax + pen + int > .005) {
+      if (n >= MAX) return { never: true };
+      n++;
+      var charge = Math.min(tax * o.late, cap - sumPen), at = payDate(n);
+      pen += charge; sumPen += charge;
+      var i = (tax + pen + int) * (Math.pow(1 + o.rate / 365, Math.round((at - last) / DAY)) - 1);
+      int += i; sumInt += i; last = at;
+      var left = Math.min(o.pay, tax + pen + int); paid += left;
+      var a = Math.min(left, tax); tax -= a; left -= a;
+      a = Math.min(left, pen); pen -= a; left -= a;
+      int -= Math.min(left, int);
+    }
+    return { months: n, interest: sumInt, penalty: sumPen, paid: paid, end: last, days: Math.round((last - DUE) / DAY) };
+  }
+
+  /* o: tax, rate, onTime (filed by the deadline), clean (three good years), fee (long-term setup fee), and pay or months. */
+  function plan(o) {
+    function go(short) {
+      var late = o.clean ? 0 : (!short && o.onTime ? .0025 : .005), pay = o.pay;
+      if (o.months) {
+        var lo = 0, hi = o.tax * 2;
+        for (var k = 0; k < 60; k++) {
+          var mid = (lo + hi) / 2, t = run({ tax: o.tax, pay: mid, rate: o.rate, late: late });
+          if (t.never || t.months > o.months) lo = mid; else hi = mid;
+        }
+        pay = Math.ceil(hi * 100 - 1e-6) / 100;
+      }
+      var r = run({ tax: o.tax, pay: pay, rate: o.rate, late: late });
+      r.pay = pay; r.late = late; r.short = short; r.fee = short ? 0 : o.fee;
+      r.extra = r.never ? NaN : r.interest + r.penalty + r.fee;
+      return r;
+    }
+    var s = go(true);                       /* a short-term plan has to be paid off within 180 days */
+    return !s.never && s.days <= 180 && o.tax < 100000 ? s : go(false);
+  }
+  w.PAYPLAN = { plan: plan, run: run, MAX: MAX };
+})(window);
+</script>
+<script>
+(function(){
+  var G=GTK,f=G.fmt,$=function(id){return document.getElementById(id);};
+  function cents(x){return "$"+x.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
+  function when(t){return new Date(t).toLocaleDateString("en-US",{month:"short",year:"numeric",timeZone:"UTC"});}
+  function len(m){return m+(m===1?" month":" months");}
+  function run(){
+    var tax=G.num("owe"),byPay=G.val("mode")==="pay",o={tax:tax,rate:Math.min(Math.max(G.num("rate"),0),30)/100,onTime:$("ontime").checked,clean:$("clean").checked,fee:+G.val("fee")};
+    $("pay-wrap").hidden=!byPay; $("months-wrap").hidden=byPay;
+    if(byPay) o.pay=G.num("pay"); else o.months=Math.min(PAYPLAN.MAX,Math.max(1,Math.round(G.num("months"))));
+    var ok=tax>0,r=ok?PAYPLAN.plan(o):null,bad=!ok||r.never,dash="-";
+    $("o-extra").textContent=bad?dash:f(r.extra);
+    $("o-pay").textContent=ok?cents(r.pay):dash;
+    $("o-end").textContent=bad?dash:when(r.end);
+    $("o-endl").textContent=bad?"Paid off":"Paid off, after "+len(r.months);
+    $("t-tax").textContent=f(tax);
+    $("t-int").textContent=bad?dash:f(r.interest);
+    $("t-pen").textContent=bad?dash:f(r.penalty);
+    $("t-late").textContent=!ok?"":r.late?r.late*100+"% a month":"None, after three good years";
+    $("t-fee").textContent=bad?dash:f(r.fee);
+    $("t-tot").textContent=bad?dash:f(tax+r.extra);
+    var m;
+    if(!ok) m="Enter the tax you can't pay by April 15, 2027.";
+    else if(r.never) m="At "+cents(r.pay)+" a month, this bill isn't paid off within 10 years. The IRS usually has 10 years to collect, so it would ask about your finances before accepting. Try a higher payment.";
+    else if(r.short) m="This fits a short-term plan: paid off within 180 days, with no setup fee.";
+    else m="This is a long-term plan (an installment agreement)."+(r.months===6?" Six monthly payments run just past the 180 days of a free short-term plan. Paying it off in five would avoid the setup fee.":"");
+    if(!bad&&!r.short&&r.months>6){var y=PAYPLAN.plan({tax:tax,rate:o.rate,onTime:o.onTime,clean:o.clean,fee:o.fee,pay:r.pay*1.25});
+      if(r.extra-y.extra>=1) m+=" Paying "+cents(r.pay*1.25)+" a month instead would save about "+f(r.extra-y.extra)+" and finish in "+len(y.months)+".";}
+    if(ok&&tax>50000&&!r.short) m+=" You'd owe more than $50,000, so you can't apply online. Expect the phone or mail fee and questions about your finances.";
+    if(ok&&!o.onTime&&!o.clean) m+=" If you file late, the late filing penalty is usually 5% of the unpaid tax a month. It isn't in this total.";
+    $("o-msg").textContent=m;
+    $("o-cmp").innerHTML=!ok?"":[5,12,24,36,72].map(function(k){
+      var x=PAYPLAN.plan({tax:tax,rate:o.rate,onTime:o.onTime,clean:o.clean,fee:o.fee,months:k});
+      return "<tr><td>"+len(k)+"</td><td class='n'>"+(x.never?dash:cents(x.pay))+"</td><td class='n'>"+(x.never?dash:f(x.extra))+"</td></tr>";
+    }).join("");
+  }
+  G.wire(["owe","mode","pay","months","fee","rate","ontime","clean"],run);
+})();
+</script>
+</article><aside class="side"><div class="card"><h3>Free calculators</h3><ul><li><a href="https://abrsh43210.github.io/gigtaxkit/self-employment-tax-calculator/">Self-Employment Tax Calculator</a></li><li><a href="https://abrsh43210.github.io/gigtaxkit/quarterly-estimated-tax-calculator/">Quarterly Estimated Tax Calculator</a></li><li><a href="https://abrsh43210.github.io/gigtaxkit/driver-tax-calculator/">Rideshare &amp; Delivery Driver Tax Calculator</a></li><li><a href="https://abrsh43210.github.io/gigtaxkit/estimated-tax-penalty-calculator/">Estimated Tax Penalty Calculator</a></li><li><a href="https://abrsh43210.github.io/gigtaxkit/etsy-ebay-seller-tax-calculator/">Etsy &amp; eBay Seller Tax Calculator</a></li><li><a href="https://abrsh43210.github.io/gigtaxkit/mileage-deduction-calculator/">Mileage Deduction Calculator</a></li><li><a class="all" href="https://abrsh43210.github.io/gigtaxkit/#calculators">All 23 calculators</a></li></ul>
+<h3 style="margin-top:18px">Guides</h3><ul><li><a href="https://abrsh43210.github.io/gigtaxkit/guides/quarterly-estimated-tax-due-dates/">Quarterly Estimated Tax Due Dates for 2026 and 2027</a></li><li><a href="https://abrsh43210.github.io/gigtaxkit/guides/how-much-to-save-for-taxes-1099/">How Much Should You Save for Taxes on 1099 Income?</a></li><li><a href="https://abrsh43210.github.io/gigtaxkit/guides/gig-driver-taxes/">Taxes for Rideshare and Delivery Drivers</a></li><li><a class="all" href="https://abrsh43210.github.io/gigtaxkit/guides/">All guides</a></li></ul></div></aside></div></div></main>
+<footer class="site"><div class="wrap">
+<div class="foot-links"><nav aria-label="All calculators"><h2>Calculators</h2><ul><li><a href="https://abrsh43210.github.io/gigtaxkit/self-employment-tax-calculator/">Self-Employment Tax Calculator</a></li><li><a href="https://abrsh43210.github.io/gigtaxkit/quarterly-estimated-tax-calculator/">Quarterly Estimated Tax Calculator</a></li><li><a href="https://abrsh43210.github.io/gigtaxkit/driver-tax-calculator/">Rideshare &amp; Delivery Driver Tax Calculator</a></li><li><a href="https://abrsh43210.github.io/gigtaxkit/mileage-deduction-calculator/">Mileage Deduction Calculator</a></li><li><a href="https://abrsh43210.github.io/gigtaxkit/freelance-hourly-rate-calculator/">Freelance Hourly Rate Calculator</a></li><li><a href="https://abrsh43210.github.io/gigtaxkit/1099-vs-w2-calculator/">1099 vs. W-2 Job Calculator</a></li><li><a href="https://abrsh43210.github.io/gigtaxkit/tips-deduction-calculator/">Tips Deduction Calculator</a></li><li><a href="https://abrsh43210.github.io/gigtaxkit/llc-vs-s-corp-calculator/">LLC vs. S Corp Calculator</a></li><li><a href="https://abrsh43210.github.io/gigtaxkit/home-office-deduction-calculator/">Home Office Deduction Calculator</a></li><li><a href="https://abrsh43210.github.io/gigtaxkit/estimated-tax-penalty-calculator/">Estimated Tax Penalty Calculator</a></li><li><a href="https://abrsh43210.github.io/gigtaxkit/irs-payment-plan-calculator/">IRS Payment Plan Calculator</a></li><li><a href="https://abrsh43210.github.io/gigtaxkit/overtime-deduction-calculator/">Overtime Deduction Calculator</a></li><li><a href="https://abrsh43210.github.io/gigtaxkit/senior-deduction-calculator/">Senior Deduction Calculator (65+)</a></li><li><a href="https://abrsh43210.github.io/gigtaxkit/car-loan-interest-deduction/">Car Loan Interest Deduction Checker</a></li><li><a href="https://abrsh43210.github.io/gigtaxkit/etsy-ebay-seller-tax-calculator/">Etsy &amp; eBay Seller Tax Calculator</a></li><li><a href="https://abrsh43210.github.io/gigtaxkit/self-employed-health-insurance-deduction-calculator/">Self-Employed Health Insurance Deduction Calculator</a></li><li><a href="https://abrsh43210.github.io/gigtaxkit/california-self-employment-tax-calculator/">California 1099 Tax Calculator</a></li><li><a href="https://abrsh43210.github.io/gigtaxkit/new-york-self-employment-tax-calculator/">New York 1099 Tax Calculator</a></li><li><a href="https://abrsh43210.github.io/gigtaxkit/pennsylvania-self-employment-tax-calculator/">Pennsylvania 1099 Tax Calculator</a></li><li><a href="https://abrsh43210.github.io/gigtaxkit/illinois-self-employment-tax-calculator/">Illinois 1099 Tax Calculator</a></li><li><a href="https://abrsh43210.github.io/gigtaxkit/new-jersey-self-employment-tax-calculator/">New Jersey 1099 Tax Calculator</a></li><li><a href="https://abrsh43210.github.io/gigtaxkit/georgia-self-employment-tax-calculator/">Georgia 1099 Tax Calculator</a></li><li><a href="https://abrsh43210.github.io/gigtaxkit/north-carolina-self-employment-tax-calculator/">North Carolina 1099 Tax Calculator</a></li></ul></nav><nav aria-label="All guides"><h2>Guides</h2><ul><li><a href="https://abrsh43210.github.io/gigtaxkit/guides/quarterly-estimated-tax-due-dates/">Quarterly Estimated Tax Due Dates for 2026 and 2027</a></li><li><a href="https://abrsh43210.github.io/gigtaxkit/guides/how-much-to-save-for-taxes-1099/">How Much Should You Save for Taxes on 1099 Income?</a></li><li><a href="https://abrsh43210.github.io/gigtaxkit/guides/gig-driver-taxes/">Taxes for Rideshare and Delivery Drivers</a></li><li><a href="https://abrsh43210.github.io/gigtaxkit/guides/uber-driver-taxes/">Uber Driver Taxes for 2026</a></li><li><a href="https://abrsh43210.github.io/gigtaxkit/guides/doordash-taxes/">DoorDash Taxes for 2026</a></li><li><a href="https://abrsh43210.github.io/gigtaxkit/guides/lyft-driver-taxes/">Lyft Driver Taxes for 2026</a></li><li><a href="https://abrsh43210.github.io/gigtaxkit/guides/instacart-shopper-taxes/">Instacart Shopper Taxes for 2026</a></li><li><a href="https://abrsh43210.github.io/gigtaxkit/guides/1099-tax-write-offs/">1099 Tax Write-Offs for Freelancers and Gig Workers</a></li><li><a href="https://abrsh43210.github.io/gigtaxkit/guides/2027-tax-brackets/">2027 Tax Brackets and What Changes for the Self-Employed</a></li><li><a href="https://abrsh43210.github.io/gigtaxkit/guides/no-income-tax-states-freelancers/">No-Income-Tax States: What Freelancers Still Owe</a></li><li><a href="https://abrsh43210.github.io/gigtaxkit/guides/texas-freelancer-taxes/">Texas Taxes for Freelancers and Gig Drivers</a></li><li><a href="https://abrsh43210.github.io/gigtaxkit/guides/florida-freelancer-taxes/">Florida Taxes for Freelancers and Gig Drivers</a></li><li><a href="https://abrsh43210.github.io/gigtaxkit/guides/new-tax-rules-gig-workers-2026/">New Tax Rules for Gig Workers in 2026</a></li><li><a href="https://abrsh43210.github.io/gigtaxkit/guides/january-15-estimated-tax-payment/">January 15, 2027: Your Last Estimated Tax Payment for 2026</a></li><li><a href="https://abrsh43210.github.io/gigtaxkit/guides/1099-forms-explained/">1099 Forms Explained: NEC, K and MISC for 2026 Income</a></li><li><a href="https://abrsh43210.github.io/gigtaxkit/guides/tax-filing-checklist/">Tax Filing Checklist for Freelancers and Gig Drivers</a></li><li><a href="https://abrsh43210.github.io/gigtaxkit/guides/sep-ira-vs-solo-401k/">SEP IRA vs. Solo 401(k): Limits and Deadlines</a></li></ul></nav></div>
+<p><a href="https://abrsh43210.github.io/gigtaxkit/about/">About</a><a href="https://abrsh43210.github.io/gigtaxkit/contact/">Contact</a><a href="https://abrsh43210.github.io/gigtaxkit/privacy-policy/">Privacy Policy</a><a href="https://abrsh43210.github.io/gigtaxkit/terms/">Terms &amp; Disclaimer</a></p>
+<p>&copy; 2026 GigTaxKit. Free estimates for US freelancers, contractors and gig workers. Not tax, legal or financial advice. Figures are for federal tax years 2026 and 2027 and come from IRS and SSA publications.</p>
+</div></footer>
+</body>
+</html>
