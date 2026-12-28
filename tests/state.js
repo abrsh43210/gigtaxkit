@@ -35,7 +35,11 @@ is("NY recapture, single, second step full", window.GTS.nyTax(300000, 400000, "s
 is("NYC single 50,000 before credits", N(50000, "single", "city") + 63 + 12000 * .00171 + 38000 * .00228, 1813, 1);
 is("UBT none at $100,000 profit", window.GTS.ubt(150000, 100000), 0); is("UBT NYC-202 example: $3,900 of tax", window.GTS.ubt(200000, 112500), 975);
 is("UBT full at $150,000", window.GTS.ubt(150000, 150000), 5400); is("UBT needs $95,000 gross", window.GTS.ubt(95000, 95000), 0);
-is("MTA tax on all earnings", ny({ profit: 200000, area: "nyc" }, "mta"), 200000 * .9235 * .006); is("No MTA tax under the line", ny({ profit: 162000, area: "nyc" }, "mta"), 0);
+is("MTA tax on all earnings", ny({ profit: 200000, area: "nyc", cityWork: true }, "mta"), 200000 * .9235 * .006); is("No MTA tax under the line", ny({ profit: 162000, area: "nyc", cityWork: true }, "mta"), 0);
+is("MTA tax follows the work: suburban resident working in the City", ny({ profit: 200000, area: "sub", cityWork: true }, "mta"), 200000 * .9235 * .006);
+is("MTA tax: upstate resident working in the City", ny({ profit: 200000, area: "up", cityWork: true }, "mta"), 200000 * .9235 * .006);
+is("MTA tax: suburban resident working at home", ny({ profit: 200000, area: "sub" }, "mta"), 200000 * .9235 * .0034);
+is("MTA tax: City resident working outside the City", ny({ profit: 200000, area: "nyc" }, "mta"), 0);
 is("NY page: Sam", ny({ profit: 60000, area: "nyc", cityWork: true }), 3977); is("NY page: Sam in Buffalo", ny({ profit: 60000 }), 2414);
 is("NY page: tips saving", ny({ profit: 30000, area: "nyc" }) - ny({ profit: 30000, area: "nyc", tips: 5000 }), 447);
 [...fs.readFileSync(path.join(__dirname, "../src/pages/state-new-york.html"), "utf8").matchAll(/<tr><td>\$([\d,]+)<\/td><td class="n">\$([\d,]+)<\/td><td class="n">\$([\d,]+)<\/td><td class="n">\$([\d,]+)<\/td><\/tr>/g)].forEach(m => {
