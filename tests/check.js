@@ -48,6 +48,14 @@ is("QBI minimum 2026", G.qbiDeduction(1400, 40000, "single", 0, G.YEARS[2026]).d
 is("QBI minimum needs $1,000", G.qbiDeduction(900, 40000, "single", 0, G.YEARS[2026]).ded, 180);
 is("QBI minimum 2027", G.qbiDeduction(1400, 40000, "single", 0, G.YEARS[2027]).ded, 415);
 is("QBI minimum can't pass taxable income", G.qbiDeduction(1400, 100, "single", 0, G.YEARS[2026]).ded, 100);
+// The same minimum through the full estimate: QBI is profit minus half of SE tax
+is("Side job of $1,400 gets the 2026 minimum", e({ profit: 1400, wages: 40000 }).qbi, 400);
+is("Side job of $1,400 gets the 2027 minimum", e({ profit: 1400, wages: 40000, year: 2027 }).qbi, 415);
+is("$1,100 profit is over the 2026 line", e({ profit: 1100, wages: 40000 }).qbi, 400);
+is("$1,100 profit is under the 2027 line", e({ profit: 1100, wages: 40000, year: 2027 }).qbi, 204.46);
+is("20% beats the minimum", e({ profit: 5000, wages: 40000 }).qbi, 929.35);
+is("High income, no staff: minimum still applies", e({ profit: 50000, wages: 400000 }).qbi, 400);
+is("No profit, no minimum", e({ profit: 0, wages: 40000 }).qbi, 0);
 is("QBI half phased in", G.qbiDeduction(200000, 201750 + 37500, "single", 0, G.YEARS[2026]).ded, 20000);
 is("QBI above the range, wage limit", G.qbiDeduction(200000, 400000, "single", 60000, G.YEARS[2026]).ded, 30000);
 is("Senior deduction at $85,000", e({ otherIncome: 85000, seniors: 1 }).seniorDed, 5400);
