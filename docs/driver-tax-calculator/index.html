@@ -27,7 +27,7 @@
 <main id="main"><div class="wrap"><div class="grid"><article><div class="crumbs"><a href="https://abrsh43210.github.io/gigtaxkit/">Home</a></div>
 <h1>Rideshare and Delivery Driver Tax Calculator</h1>
 <p class="lede">This calculator is for Uber, Lyft, DoorDash, Instacart, Grubhub and Amazon Flex drivers. Enter what the apps paid you and how far you drove. It shows your 2026 federal tax and how much to move aside from each weekly payout.</p>
-<p class="updated">Updated December 22, 2026</p>
+<p class="updated">Updated December 30, 2026</p>
 
 <section class="tool" aria-label="Calculator">
   <div class="fields">
@@ -74,7 +74,7 @@
 
 <h2>How the numbers are worked out</h2>
 <ol>
-  <li><strong>Profit</strong> = earnings − mileage − app fees − other costs. For 2026, mileage is miles driven January to June × $0.725 plus miles driven July to December × $0.76. For 2027 we use 76 cents until the IRS sets the 2027 rate.</li>
+  <li><strong>Profit</strong> = earnings − mileage − app fees − other costs. For 2026, mileage is miles driven January to June × $0.725 plus miles driven July to December × $0.76. For 2027 it is $0.765 for every mile.</li>
   <li><strong>Self-employment tax</strong> = 15.3% of 92.35% of profit. If you also have a W-2 job, Social Security stops at the $184,500 wage base.</li>
   <li><strong>Income tax</strong> comes after half of SE tax, the standard deduction, the tips deduction (up to $25,000) and the 20% QBI deduction, using the 2026 brackets. Tips you deduct are left out of the QBI figure, as the law requires.</li>
   <li><strong>Tax on your driving</strong> is your full federal tax minus what you'd owe with no driving income. If you have a day job, this shows only the extra the driving adds.</li>
@@ -90,12 +90,12 @@
 <details><summary>I drive for two apps at once. How do I count miles?</summary><p>Count each mile once, even with both apps on. Add the earnings and expenses from all apps together on one Schedule C.</p></details>
 </div>
 
-<aside class="sources-box" aria-label="Sources and fact check"><h2>Sources and fact check</h2><p>Sources: <a href="https://www.irs.gov/faqs/interest-dividends-other-types-of-income/tips/tips-1" rel="nofollow">IRS, which forms tips must be on to be deducted</a>; <a href="https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts" rel="nofollow">IRS 2027 inflation adjustments (Rev. Proc. 2026-35)</a>; <a href="https://www.irs.gov/businesses/gig-economy-tax-center" rel="nofollow">IRS Gig Economy Tax Center</a>; <a href="https://www.irs.gov/newsroom/the-working-families-tax-cuts-what-gig-economy-workers-should-know" rel="nofollow">IRS: what gig workers should know about the new law</a>; <a href="https://www.irs.gov/tax-professionals/standard-mileage-rates" rel="nofollow">IRS standard mileage rates (72.5¢ Jan-Jun 2026, 76¢ Jul-Dec 2026)</a>; <a href="https://www.irs.gov/newsroom/treasury-irs-issue-final-regulations-listing-occupations-where-workers-customarily-and-regularly-receive-tips-under-the-one-big-beautiful-bill" rel="nofollow">IRS final list of tipped jobs (T.D. 10044)</a>; 2026 brackets from IRS Rev. Proc. 2025-32. This is an estimate for planning, not tax advice.</p><p class="checked">Written and checked by Abraham Fikadu. Figures last checked against IRS and SSA publications on December 22, 2026. Found a mistake? <a href="https://abrsh43210.github.io/gigtaxkit/contact/">Tell us</a> and we will fix it.</p></aside>
+<aside class="sources-box" aria-label="Sources and fact check"><h2>Sources and fact check</h2><p>Sources: <a href="https://www.irs.gov/faqs/interest-dividends-other-types-of-income/tips/tips-1" rel="nofollow">IRS, which forms tips must be on to be deducted</a>; <a href="https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts" rel="nofollow">IRS 2027 inflation adjustments (Rev. Proc. 2026-35)</a>; <a href="https://www.irs.gov/businesses/gig-economy-tax-center" rel="nofollow">IRS Gig Economy Tax Center</a>; <a href="https://www.irs.gov/newsroom/the-working-families-tax-cuts-what-gig-economy-workers-should-know" rel="nofollow">IRS: what gig workers should know about the new law</a>; <a href="https://www.irs.gov/tax-professionals/standard-mileage-rates" rel="nofollow">IRS standard mileage rates (72.5¢ Jan-Jun 2026, 76¢ Jul-Dec 2026)</a>; <a href="https://www.irs.gov/newsroom/irs-sets-an-increase-in-the-business-standard-mileage-rate-to-76-point-5-cents-per-mile-for-2027" rel="nofollow">IRS, 2027 standard mileage rate (IR-2026-155)</a>; <a href="https://www.irs.gov/newsroom/treasury-irs-issue-final-regulations-listing-occupations-where-workers-customarily-and-regularly-receive-tips-under-the-one-big-beautiful-bill" rel="nofollow">IRS final list of tipped jobs (T.D. 10044)</a>; 2026 brackets from IRS Rev. Proc. 2025-32. This is an estimate for planning, not tax advice.</p><p class="checked">Written and checked by Abraham Fikadu. Figures last checked against IRS and SSA publications on December 30, 2026. Found a mistake? <a href="https://abrsh43210.github.io/gigtaxkit/contact/">Tell us</a> and we will fix it.</p></aside>
 
 <script>/* GigTaxKit federal tax engine. Tax years 2026 and 2027.
    2027: IRS Rev. Proc. 2026-35 (brackets, standard deduction, QBI thresholds), SSA (2027 wage base $192,300).
    2026 mileage: 72.5c for miles driven Jan 1 - Jun 30 (IR-2025-128) and 76c from Jul 1 - Dec 31 (IR-2026-29).
-   The 2027 mileage rate is not out yet (IRS usually announces it in December), so 2027 uses the latest rate (76c) until then.
+   2027 mileage: 76.5c all year (IR-2026-155, Notice 2027-2).
    Sources: IRS Rev. Proc. 2025-32 via Tax Foundation (brackets, standard deduction, QBI thresholds),
    SSA (2026 wage base $184,500), IRS Topic 554 / Schedule SE (92.35%, 12.4% + 2.9%),
    IRS Topic 560 (Additional Medicare Tax thresholds, not indexed),
@@ -157,7 +157,7 @@
     addlMedicare: { single: 200000, hoh: 200000, mfj: 250000, mfs: 125000 },
     qbi: { start: { single: 208300, hoh: 208300, mfs: 208325, mfj: 416600 },
            range: { single: 75000, hoh: 75000, mfs: 75000, mfj: 150000 }, min: 415, minIncome: 1030 },
-    mileage: 0.76, mileageFinal: false,
+    mileage: 0.765, mileageFinal: true,
     tips: { cap: 25000, phaseStart: { single: 150000, hoh: 150000, mfs: 150000, mfj: 300000 } },
     overtime: { cap: { single: 12500, hoh: 12500, mfs: 0, mfj: 25000 }, phaseStart: { single: 150000, hoh: 150000, mfs: 150000, mfj: 300000 } },
     senior: { amt: 6000, rate: 0.06, phaseStart: { single: 75000, hoh: 75000, mfs: 75000, mfj: 150000 } },
