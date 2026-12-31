@@ -1,0 +1,154 @@
+<!--{"path":"/premium-tax-credit-calculator/","kind":"tool","updated":"2027-01-01",
+"title":"Premium Tax Credit Repayment Calculator for the Self-Employed (2026)",
+"description":"Free Form 8962 calculator for freelancers and gig workers with Marketplace health insurance. See if you must pay back your 2026 subsidy, how far you are from the income limit, and how a SEP IRA can help."}-->
+<h1>Premium Tax Credit Repayment Calculator</h1>
+<p class="lede">If the Marketplace paid part of your health insurance in 2026, your tax return checks whether it paid the right amount. For 2026 there is no cap on what you pay back, and one dollar over the income limit can cost you the whole credit. Enter your profit and three numbers from Form 1095-A to see where you stand.</p>
+{{UPDATED}}
+
+<section class="tool" aria-label="Calculator">
+  <div class="fields">
+    <div><label for="taxyear">Tax year</label><select id="taxyear"><option value="2026">2026 (the return you file in 2027)</option><option value="2027">2027 (plan ahead)</option></select></div>
+    <div><label for="status">Filing status</label>
+      <select id="status"><option value="single">Single</option><option value="mfj">Married filing jointly</option><option value="hoh">Head of household</option><option value="mfs">Married filing separately</option></select></div>
+    <div><label for="size">People on your tax return <span class="hint">You, your spouse on a joint return, and your dependents</span></label><input id="size" inputmode="numeric" value="1"></div>
+    <div><label for="region">Where you live</label><select id="region"><option value="us">48 states or Washington, D.C.</option><option value="ak">Alaska</option><option value="hi">Hawaii</option></select></div>
+    <div><label for="profit">Net profit from your business <span class="hint">Schedule C line 31. Use a minus sign for a loss</span></label><div class="money"><input id="profit" inputmode="text" value="84000"></div></div>
+    <div><label for="wages">Your W-2 job wages <span class="hint">0 if none</span></label><div class="money"><input id="wages" inputmode="decimal" value="0"></div></div>
+    {{SPOUSE}}
+    <div><label for="other">Other income <span class="hint">Interest (also tax-exempt), pensions, all Social Security, and income of dependents who must file</span></label><div class="money"><input id="other" inputmode="decimal" value="0"></div></div>
+    <div><label for="retire">SEP IRA or solo 401(k) contributions <span class="hint">For this tax year. 0 if none</span></label><div class="money"><input id="retire" inputmode="decimal" value="0"></div></div>
+    <div><label for="prem">Full premiums for the year <span class="hint">Form 1095-A, line 33, column A</span></label><div class="money"><input id="prem" inputmode="decimal" value="14400"></div></div>
+    <div><label for="bench">Benchmark silver plan premiums <span class="hint">Form 1095-A, line 33, column B</span></label><div class="money"><input id="bench" inputmode="decimal" value="13200"></div></div>
+    <div><label for="adv">Credit already paid to your insurer <span class="hint">Form 1095-A, line 33, column C</span></label><div class="money"><input id="adv" inputmode="decimal" value="8892"></div></div>
+    <div><label for="months">Months you had the plan</label><input id="months" inputmode="numeric" value="12"></div>
+    <div><label for="deduct">Do you deduct your premiums as a self-employed person? <span class="hint">Usually yes, if you couldn't join an employer's plan</span></label><select id="deduct"><option value="1">Yes</option><option value="0">No</option></select></div>
+  </div>
+  <div class="results">
+    <div class="big" aria-live="polite">
+      <div class="stat"><b id="o-net">-</b><small id="o-net-l">Credit to pay back</small></div>
+      <div class="stat alt"><b id="o-credit">-</b><small>Your credit for the year</small></div>
+      <div class="stat alt"><b id="o-room">-</b><small id="o-room-l">Room under the income limit</small></div>
+    </div>
+    <table><tbody id="o-table"></tbody></table>
+    <p id="o-msg" class="note"></p>
+  </div>
+</section>
+
+<h2>What changed for 2026</h2>
+<ul>
+  <li><strong>The income limit is back.</strong> From 2021 through 2025 there was no upper limit. For 2026, household income above 400% of the federal poverty line means no credit at all.</li>
+  <li><strong>There is no repayment cap.</strong> In earlier years, people under the limit paid back only up to a set amount. From 2026 you pay back every dollar that was too much.</li>
+  <li><strong>You pay a larger share yourself.</strong> The credit expects you to pay 2.1% to 9.96% of your income for the benchmark plan. In 2025 it was 0% to 8.5%.</li>
+</ul>
+<p>This hits self-employed people hardest. You guessed your income when you signed up, and a good year can push you past the guess.</p>
+
+<h2>Income limits by household size</h2>
+<table>
+  <thead><tr><th>People on the return</th><th class="n">2026 limit</th><th class="n">2027 limit</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td class="n">$62,600</td><td class="n">$63,840</td></tr>
+    <tr><td>2</td><td class="n">$84,600</td><td class="n">$86,560</td></tr>
+    <tr><td>3</td><td class="n">$106,600</td><td class="n">$109,280</td></tr>
+    <tr><td>4</td><td class="n">$128,600</td><td class="n">$132,000</td></tr>
+    <tr><td>5</td><td class="n">$150,600</td><td class="n">$154,720</td></tr>
+    <tr><td>6</td><td class="n">$172,600</td><td class="n">$177,440</td></tr>
+  </tbody>
+</table>
+<p>These are for the 48 states and Washington, D.C. Limits in Alaska and Hawaii are higher, and the calculator has them. The income that counts is your <strong>household income</strong>, not your sales or your profit. It is your adjusted gross income plus tax-exempt interest, untaxed Social Security and untaxed foreign income. Half of your self-employment tax, your retirement contributions and your health insurance deduction all come off first.</p>
+
+<h2>Example: a good year that costs Dana the credit</h2>
+<p>Dana is single, 55, and works as a freelance bookkeeper. When Dana signed up, the guess was $45,000 of income. The Marketplace paid $741 a month to the insurer, or $8,892 for 2026. The plan costs $1,200 a month and the benchmark plan $1,100. Here is what the tax return does at different profits:</p>
+<table>
+  <thead><tr><th>Profit</th><th class="n">Household income</th><th class="n">Credit</th><th class="n">Result</th></tr></thead>
+  <tbody>
+    <tr><td>$45,000</td><td class="n">$37,588</td><td class="n">$10,167</td><td class="n">Get $1,275 more</td></tr>
+    <tr><td>$60,000</td><td class="n">$49,619</td><td class="n">$8,258</td><td class="n">Pay back $634</td></tr>
+    <tr><td>$74,000</td><td class="n">$61,451</td><td class="n">$7,079</td><td class="n">Pay back $1,813</td></tr>
+    <tr><td>$84,000</td><td class="n">$63,666</td><td class="n">$0</td><td class="n">Pay back $8,892</td></tr>
+  </tbody>
+</table>
+<p>At $84,000 Dana's household income is $63,666, about $1,066 over the limit. The credit falls to zero, and all $8,892 goes back.</p>
+<p>Dana still has a way out. A SEP IRA contribution of $8,100 for 2026, made before the filing deadline, brings household income down to $62,537. The credit comes back at $6,971, so Dana pays back $1,921. With the income tax it saves too, the whole federal bill is about <strong>$7,079</strong> lower, and the $8,100 stays in Dana's own retirement account. Putting in a bit more leaves a safety margin. The calculator above starts with this case.</p>
+
+<h2>How to get back under the limit after December 31</h2>
+<p>The year is over, but some deductions for 2026 are still open:</p>
+<ul>
+  <li><strong>SEP IRA.</strong> You can open and fund one for 2026 until your filing deadline, including an extension. The limit is about 20% of your profit after half of your self-employment tax. See our <a href="{{SITE}}/guides/sep-ira-vs-solo-401k/">SEP IRA vs. solo 401(k) guide</a>.</li>
+  <li><strong>Traditional IRA.</strong> Up to $7,500 for 2026 if you are under 50, until April 15, 2027. If you or your spouse has a retirement plan, the deduction can shrink. A Roth IRA doesn't lower your income.</li>
+  <li><strong>Health savings account (HSA).</strong> Since January 1, 2026, bronze and catastrophic Marketplace plans count as HSA plans. If you had one all year and no other health cover, you can put in up to $4,400 for 2026 with cover for yourself only, or $8,750 with family cover, until April 15, 2027.</li>
+  <li><strong>Missed expenses.</strong> Check your <a href="{{SITE}}/mileage-deduction-calculator/">mileage</a>, <a href="{{SITE}}/home-office-deduction-calculator/">home office</a> and <a href="{{SITE}}/guides/1099-tax-write-offs/">other write-offs</a>. Each one lowers your household income.</li>
+</ul>
+<p>The calculator has no box for an IRA or HSA. To test one, add it to the SEP box. The credit will be right, but the income tax can be off by a little.</p>
+<div class="note"><strong>The standard deduction doesn't help here.</strong> Neither do the 20% QBI deduction, the <a href="{{SITE}}/tips-deduction-calculator/">tips deduction</a> or the senior deduction. They lower your tax, but they come after the income figure that the credit uses.</div>
+
+<h2>How the credit is worked out</h2>
+<ol>
+  <li>Divide your household income by the poverty line for your household. For 2026 that line is $15,650 for one person, plus $5,500 for each extra person.</li>
+  <li>Find your share. For 2026 it is 2.1% of income below 133% of the poverty line, and it climbs to 9.96% from 300% to 400%.</li>
+  <li>Take that share away from the price of the benchmark plan, the second-cheapest silver plan in your area. The rest is your credit. It can't be more than your own plan costs.</li>
+  <li>Compare it with what the Marketplace already paid. You get the difference, or you pay it back.</li>
+</ol>
+<p>Self-employed people have one more step. Your health insurance deduction lowers your income, a lower income raises the credit, and a higher credit lowers the deduction. The IRS lets you repeat the two sums until they stop moving, or use a shorter version. The calculator repeats them for you.</p>
+
+<h2>What to do now</h2>
+<ol>
+  <li><strong>Wait for Form 1095-A.</strong> It comes from the Marketplace, not the IRS. HealthCare.gov can have it in your online account from mid-January, and it is mailed by mid-February. Don't file before you have it.</li>
+  <li><strong>Check the form.</strong> If the premiums, months or people are wrong, ask the Marketplace for a corrected one.</li>
+  <li><strong>File Form 8962</strong> with your return. You must file it if any credit was paid for you, even if your income is low.</li>
+  <li><strong>Update your income for 2027.</strong> Tell the Marketplace as soon as your income changes, so next year's surprise is smaller.</li>
+</ol>
+<p>If you owe more than you can pay, file on time anyway. The penalty for not filing is much larger than the one for paying late.</p>
+
+<h2>Frequently asked questions</h2>
+<div class="faq">
+<details><summary>Do I have to pay back all of my 2026 subsidy if I earn too much?</summary><p>Yes, if your household income is above 400% of the poverty line. That is $62,600 for one person in the 48 states. Below that line you pay back only the part that was too much, but there is no cap on it.</p></details>
+<details><summary>What if I was paid too little?</summary><p>You get the rest as a credit on your tax return. It can be refunded even if you owe no tax. You can also get the credit if you paid full price for a Marketplace plan all year and your income fits.</p></details>
+<details><summary>What if my income was below the poverty line?</summary><p>Below 100% you normally can't get the credit. But if the Marketplace expected you to be over 100% and paid the credit for at least one month, you can usually still keep it. That doesn't apply if you gave wrong information on purpose or carelessly.</p></details>
+<details><summary>Can I get the credit if I'm married and file separately?</summary><p>Usually not, and you have to pay back what was paid for you. There are exceptions for people who live apart from their spouse with a child, and for victims of domestic abuse or abandonment.</p></details>
+<details><summary>Can I deduct the subsidy I pay back?</summary><p>In effect, yes, if you can take the self-employed health insurance deduction. You deduct the premiums that the final credit doesn't cover, so a smaller credit means a larger deduction. The calculator includes this. More on the rules in our <a href="{{SITE}}/self-employed-health-insurance-deduction-calculator/">health insurance deduction calculator</a>.</p></details>
+<details><summary>Does a plan I bought outside the Marketplace count?</summary><p>No. The credit is only for plans bought through HealthCare.gov or your state's Marketplace. You also can't get it for months when you could join Medicare, Medicaid or an affordable employer plan.</p></details>
+</div>
+
+<p class="sources">Sources: <a href="https://www.irs.gov/pub/irs-dft/i8962--dft.pdf" rel="nofollow">2026 Form 8962 instructions (draft)</a> and <a href="https://www.irs.gov/pub/irs-dft/f8962--dft.pdf" rel="nofollow">2026 Form 8962 (draft)</a>; <a href="https://irs.gov/affordable-care-act/individuals-and-families/questions-and-answers-on-the-premium-tax-credit" rel="nofollow">IRS questions and answers on the premium tax credit</a> (no repayment cap after 2025); <a href="https://www.irs.gov/pub/irs-drop/rp-26-26.pdf" rel="nofollow">Rev. Proc. 2026-26</a> (2027 percentages); <a href="https://www.federalregister.gov/documents/2026/01/15/2026-00755/annual-update-of-the-hhs-poverty-guidelines" rel="nofollow">HHS 2026 poverty guidelines</a> (used for 2027); <a href="https://www.irs.gov/publications/p974" rel="nofollow">IRS Publication 974</a> and Rev. Proc. 2014-41 (credit and self-employed deduction together); <a href="https://www.irs.gov/pub/irs-drop/n-26-05.pdf" rel="nofollow">Notice 2026-5</a> (HSA plans); <a href="https://www.healthcare.gov/tax-form-1095/" rel="nofollow">HealthCare.gov on Form 1095-A</a>. This is an estimate for planning, not tax advice. It assumes the same premium every month, one household on the policy and only Marketplace premiums. It leaves out state subsidies, special rules for immigrants and the year of a marriage.</p>
+
+<script src="{{SITE}}/assets/tax.js"></script>
+<script src="{{SITE}}/assets/ptc.js"></script>
+<script>
+(function(){
+  var G=GTK,f=G.fmt,$=function(id){return document.getElementById(id);},pos=function(id){return Math.max(0,G.num(id));};
+  function run(){
+    var st=G.val("status"),o={year:G.Y.year,status:st,region:G.val("region"),size:Math.max(st==="mfj"?2:1,Math.round(G.num("size"))),
+      profit:G.num("profit"),wages:pos("wages"),wagesSpouse:G.spouse(),otherIncome:pos("other"),retire:pos("retire"),
+      prem:pos("prem"),bench:pos("bench"),adv:pos("adv"),months:Math.min(12,Math.max(1,Math.round(G.num("months")||12))),deduct:G.val("deduct")==="1"};
+    var r=G.ptcReturn(o),c=r.c,room=c.limit-c.income,back=r.net<0;
+    $("o-net").textContent=f(Math.abs(r.net)); $("o-net-l").textContent=back?"Credit to pay back":r.net>0?"Extra credit you get":"Nothing to pay back";
+    $("o-credit").textContent=f(c.credit);
+    $("o-room").textContent=f(Math.abs(room)); $("o-room-l").textContent=room>=0?"Room under the income limit":"Over the income limit";
+    var rows=[["Household income",f(c.income)]];
+    if(r.ded>0) rows.push(["Health insurance deduction, already taken off",f(r.ded)]);
+    rows.push(["Income limit for "+o.size+(o.size===1?" person":" people"),f(c.limit)],["Income compared with the poverty line",c.pct>400?"over 400%":c.pct+"%"]);
+    if(c.share!=null) rows.push(["Your share, "+(c.figure*100).toFixed(2)+"% of income"+(o.months<12?" for "+o.months+" month"+(o.months===1?"":"s"):""),f(c.share)],["Benchmark plan",f(o.bench)]);
+    rows.push(["Your credit",f(c.credit),1],["Already paid to your insurer",f(r.adv)],[back?"To pay back":"Extra credit",f(Math.abs(r.net)),1],["Income tax and self-employment tax, before this",f(r.e.total)]);
+    $("o-table").innerHTML=rows.map(function(x){return "<tr"+(x[2]?" class='total'":"")+"><td>"+x[0]+"</td><td class='n'>"+x[1]+"</td></tr>";}).join("");
+    var m;
+    if(!(o.bench>0)||!(o.prem>0)) m="Enter columns A and B from line 33 of Form 1095-A. If column B is empty or 0, look up the benchmark premium with the HealthCare.gov tax tool.";
+    else if(c.why==="mfs") m="Married people who file separately usually can't get this credit. There are exceptions if you live apart with a child, or for domestic abuse or abandonment.";
+    else if(c.why==="over"){
+      var x=G.sepFix(o);
+      m=r.edge?"Your health insurance deduction decides which side of the limit you land on, and the two sums never settle. This shows the strict result from the shorter IRS method. Tax software or a tax professional may find a better one. ":"Your income is over the limit, so there is no credit"+(back?" and all of it goes back. ":". ");
+      if(x) m+="A SEP IRA contribution of at least "+f(x.add)+(o.retire>0?" more":"")+" would bring you under it. Your credit would be "+f(x.after.c.credit)+", and your federal bill would drop by "+(r.edge?"up to ":"about ")+f(x.saves)+", income tax included. The money stays yours, in your retirement account.";
+      else m+="A SEP IRA alone would not bring back a credit here.";
+    }
+    else if(c.why==="low") m="Your income is under 100% of the poverty line and no credit was paid in advance, so there is no credit. You may qualify for Medicaid in your state.";
+    else if(c.why==="share") m="At your income, your own share is more than the benchmark plan costs, so there is no credit"+(back?" and what was paid goes back.":".");
+    else {
+      m=back?"The Marketplace paid more than your income allows. You pay the difference with your tax return.":r.net>0?"The Marketplace paid less than you should get. The difference comes to you on your tax return.":"The amount paid was exactly right.";
+      if(c.pct<100) m+=" Your income is under 100% of the poverty line. You keep the credit only if the Marketplace expected more and you gave honest information.";
+      else if(room<5000) m+=" Careful: you are only "+f(room)+" under the limit. Above it, the whole "+f(c.credit)+" credit is gone.";
+      if(!r.settled) m+=" The two sums didn't settle exactly here, so this uses the shorter IRS method.";
+    }
+    $("o-msg").textContent=m;
+  }
+  G.wire(["status","size","region","profit","wages","other","retire","prem","bench","adv","months","deduct"],run);
+})();
+</script>

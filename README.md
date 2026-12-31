@@ -10,6 +10,7 @@ A static site with no build tools beyond Python 3. It is built to qualify for Go
 - `tests/check.js`: checks the tax engine and the worked examples printed on the pages. Run `node tests/check.js` after changing `tax.js`.
 - `src/assets/state.js` and `src/pages/state-*.html`: state income tax for 2026, inlined only on the state pages. Run `node tests/state.js` after changing them.
 - `src/assets/eitc.js`: the earned income credit for 2026 and 2027, inlined only on its own page. Update it each November too, and run `node tests/eitc.js` after changing it.
+- `src/assets/ptc.js`: the premium tax credit (Form 8962) for 2026 and 2027, inlined only on its own page. Run `node tests/ptc.js` after changing it.
 - `build.py`: wraps each page in the layout, then writes `docs/`, `sitemap.xml`, `robots.txt` and `ads.txt`.
 - `docs/`: the built site that GitHub Pages serves. Don't edit it by hand.
 
