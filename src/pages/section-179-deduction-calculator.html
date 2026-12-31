@@ -53,7 +53,7 @@
 <h2>When it's better to go slow</h2>
 <ul>
   <li><strong>Your profit is low this year.</strong> A deduction is worth more in a year with higher profit and a higher tax rate.</li>
-  <li><strong>The deduction is bigger than your profit.</strong> A loss lowers tax on your other income, but it can't lower self-employment tax below zero.</li>
+  <li><strong>The deduction is bigger than your profit.</strong> A loss lowers tax on your other income, but it can't lower self-employment tax below zero. Very large losses also have a yearly limit: $256,000 for 2026, or $512,000 on a joint return.</li>
   <li><strong>You may stop using it for work.</strong> If work use of a vehicle or a Section 179 item falls to 50% or less in later years, you may have to pay part of the deduction back as income. If you sell the item, the money you get is usually taxed too.</li>
 </ul>
 <p>Never buy something only for the deduction. In Maya's example the camera still costs her about $2,693 after the tax she saves.</p>
@@ -76,7 +76,7 @@
 <details><summary>I forgot to claim it. Can I fix that?</summary><p>You can choose Section 179 on an amended return. The $2,500 rule is different: you have to choose it on your original return, filed on time, including an extension.</p></details>
 </div>
 
-<p class="sources">Sources: <a href="https://www.irs.gov/publications/p946" rel="nofollow">IRS Publication 946, How To Depreciate Property</a> (2026 Section 179 limits); <a href="https://www.irs.gov/pub/irs-drop/rp-26-35.pdf" rel="nofollow">Rev. Proc. 2026-35</a> (2027 limits); <a href="https://www.irs.gov/pub/irs-drop/rp-26-15.pdf" rel="nofollow">Rev. Proc. 2026-15</a> (2026 vehicle limits); <a href="https://www.irs.gov/instructions/i4562" rel="nofollow">Form 4562 instructions</a>; <a href="https://www.irs.gov/businesses/small-businesses-self-employed/tangible-property-final-regulations" rel="nofollow">IRS, tangible property rules</a> ($2,500 rule); <a href="https://www.irs.gov/taxtopics/tc510" rel="nofollow">IRS Topic 510, Business Use of Car</a>. This is an estimate for planning, not tax advice. It leaves out state tax, credits and the special rule for people who buy most of their equipment in the last three months of the year and use regular depreciation.</p>
+<p class="sources">Sources: <a href="https://www.irs.gov/publications/p946" rel="nofollow">IRS Publication 946, How To Depreciate Property</a> (2026 Section 179 limits); <a href="https://www.irs.gov/pub/irs-drop/rp-25-32.pdf" rel="nofollow">Rev. Proc. 2025-32</a> (2026 limits, sections 4.24 and 4.31); <a href="https://www.irs.gov/pub/irs-drop/rp-26-35.pdf" rel="nofollow">Rev. Proc. 2026-35</a> (2027 limits); <a href="https://www.irs.gov/pub/irs-drop/rp-26-15.pdf" rel="nofollow">Rev. Proc. 2026-15</a> (2026 vehicle limits); <a href="https://www.irs.gov/instructions/i4562" rel="nofollow">Form 4562 instructions</a>; <a href="https://www.irs.gov/businesses/small-businesses-self-employed/tangible-property-final-regulations" rel="nofollow">IRS, tangible property rules</a> ($2,500 rule); <a href="https://www.irs.gov/taxtopics/tc510" rel="nofollow">IRS Topic 510, Business Use of Car</a>. This is an estimate for planning, not tax advice. It leaves out state tax, credits and the special rule for people who buy most of their equipment in the last three months of the year and use regular depreciation.</p>
 
 <script src="{{SITE}}/assets/tax.js"></script>
 <script src="{{SITE}}/assets/writeoff.js"></script>
@@ -102,8 +102,10 @@
       car:"This uses the first-year limit of "+f(20300*use)+" per vehicle for your work share. If you take it, you can't use the standard mileage rate for this car later.",
       heavy:"The first-year vehicle limit doesn't apply over 6,000 pounds. If you take this, you can't use the standard mileage rate for this vehicle later."}[r.why];
     if(kind==="car"&&!r.carFinal) m+=" The IRS has not set the 2027 vehicle limits yet, so this uses the 2026 limits.";
-    if(a.unused>0.5) m+=" "+f(a.unused)+" of the deduction is more than all your income here, so it saves no tax this year. It carries over to later years.";
-    else if(a.loss>0.5) m+=" The deduction is "+f(a.loss)+" more than your profit. That part comes off your wages instead.";
+    if(a.capped) m+=" The IRS limits how much business loss can lower other income in one year. "+f(a.unused)+" is over the limit and carries over to later years.";
+    else if(a.unused>0.5) m+=" "+f(a.unused)+" of the deduction is more than all your income here. That part saves no tax this year and carries over to later years.";
+    else if(a.loss>0.5) m+=" The deduction is "+f(a.loss)+" more than your profit. That part comes off the wages on your return instead.";
+    if(a.loss>0.5&&r.slow!=null&&r.fast>r.slow) m+=" Spreading the cost may save more in total, because a loss doesn't lower self-employment tax.";
     if(!(use>0)) m="Enter the share you use for work. If it's 0%, there is nothing to deduct.";
     $("o-msg").textContent=m;
   }

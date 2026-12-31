@@ -37,5 +37,10 @@ is("Loss against wages", G.taxAfter(lo, 8000).total, G.estimate({ profit: 0, wag
 is("Spouse's wages", G.taxAfter({ year: 2026, status: "mfj", profit: 5000, wages: 1000, wagesSpouse: 60000 }, 10000).total, G.estimate({ status: "mfj", profit: 0, wagesSpouse: 56000 }).total);
 is("Spouse's wages count only on a joint return", G.taxAfter({ year: 2026, status: "single", profit: 5000, wagesSpouse: 60000 }, 10000).unused, 5000);
 is("Unused part", G.taxAfter({ year: 2026, status: "single", profit: 5000 }, 8000).unused, 3000);
+// Yearly limit on business losses, section 461(l)
+const big = { year: 2026, status: "single", profit: 0, wages: 400000 };
+is("Loss limit 2026", G.taxAfter(big, 300000).total, G.estimate({ profit: 0, wages: 144000 }).total); is("Over the loss limit", G.taxAfter(big, 300000).unused, 44000);
+is("Loss limit 2027", G.taxAfter(Object.assign({}, big, { year: 2027 }), 300000).unused, 36000);
+is("Loss limit, joint", G.taxAfter(Object.assign({}, big, { status: "mfj", wagesSpouse: 300000 }), 600000).unused, 88000);
 console.log(bad ? bad + " of " + n + " checks failed" : "All " + n + " checks passed");
 process.exit(bad ? 1 : 0);
