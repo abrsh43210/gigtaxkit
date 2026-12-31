@@ -1,0 +1,112 @@
+<!--{"path":"/section-179-deduction-calculator/","kind":"tool","updated":"2026-12-31",
+"title":"Section 179 Deduction Calculator for Freelancers (2026)",
+"description":"Free Section 179 calculator for freelancers and gig workers. See how much of a laptop, camera, desk, car or van you can write off in the first year, and the real tax it saves."}-->
+<h1>Section 179 Deduction Calculator</h1>
+<p class="lede">Bought a laptop, camera, desk or car for your work? You can often deduct the whole work share in the first year instead of spreading it over several years. Enter what you bought to see the deduction and the real tax it saves.</p>
+{{UPDATED}}
+
+<section class="tool" aria-label="Calculator">
+  <div class="fields">
+    <div><label for="taxyear">Year you started using it</label><select id="taxyear"><option value="2026">2026 (the return you file in 2027)</option><option value="2027">2027 (plan ahead)</option></select></div>
+    <div><label for="kind">What did you buy?</label><select id="kind"><option value="gear">Computer, phone, tools or other gear</option><option value="camera">Camera or video gear</option><option value="furniture">Desk, chair or other furniture</option><option value="car">Car, SUV, truck or van, 6,000 lb or less</option><option value="heavy">SUV, truck or van over 6,000 lb</option></select></div>
+    <div><label for="price">Price of one, with sales tax <span class="hint">The full price, even if you pay monthly</span></label><div class="money"><input id="price" inputmode="decimal" value="3500"></div></div>
+    <div><label for="qty">How many?</label><input id="qty" inputmode="numeric" value="1"></div>
+    <div><label for="use">Share used for work, % <span class="hint">For a vehicle: work miles divided by all miles</span></label><input id="use" inputmode="decimal" value="100"></div>
+    <div><label for="status">Filing status</label>
+      <select id="status"><option value="single">Single</option><option value="mfj">Married filing jointly</option><option value="hoh">Head of household</option><option value="mfs">Married filing separately</option></select></div>
+    <div><label for="profit">Business profit before this purchase <span class="hint">1099 income minus other expenses</span></label><div class="money"><input id="profit" inputmode="decimal" value="60000"></div></div>
+    <div><label for="wages">Your W-2 job wages <span class="hint">0 if none</span></label><div class="money"><input id="wages" inputmode="decimal" value="0"></div></div>
+    {{SPOUSE}}
+  </div>
+  <div class="results">
+    <div class="big" aria-live="polite">
+      <div class="stat"><b id="o-save">-</b><small>Federal tax saved in the first year</small></div>
+      <div class="stat alt"><b id="o-ded">-</b><small>Most you can deduct in the first year</small></div>
+      <div class="stat alt"><b id="o-net">-</b><small>Price after the tax you save</small></div>
+    </div>
+    <table><tbody id="o-table"></tbody></table>
+    <p id="o-msg" class="note"></p>
+  </div>
+</section>
+
+<h2>Three ways to write it off right away</h2>
+<table><thead><tr><th>Rule</th><th>Best for</th><th>Main limits</th></tr></thead><tbody>
+  <tr><td><strong>$2,500 rule</strong> (de minimis safe harbor)</td><td>Phones, laptops, chairs and tools that cost $2,500 or less each</td><td>Add a short election statement to a return filed on time. Shipping and setup count toward the $2,500 if they are on the same invoice</td></tr>
+  <tr><td><strong>Section 179</strong></td><td>Bigger equipment and vehicles</td><td>More than 50% work use. Can't be more than your business income plus wages. The rest carries over to next year</td></tr>
+  <tr><td><strong>100% bonus depreciation</strong></td><td>Bigger equipment and vehicles, new or used</td><td>Bought after January 19, 2025. Used items must be new to you. It has no income limit, so it can create a loss</td></tr>
+</tbody></table>
+<p>For most freelancers all three give the same deduction. Section 179 has a yearly limit of $2,560,000 for 2026 and $2,640,000 for 2027, far more than one person needs. What matters is the share you use for work, and the special limits on vehicles.</p>
+<p>If you do none of these, you spread the cost over the item's tax life: about five years for computers, cameras and cars, and seven for furniture.</p>
+
+<h2>Cars and other vehicles</h2>
+<ul>
+  <li><strong>6,000 pounds or less:</strong> the most you can deduct in the first year is <strong>$20,300</strong> for a vehicle first used in 2026, or $12,300 without bonus depreciation. Multiply that by your work share. The rest is deducted over later years.</li>
+  <li><strong>Over 6,000 pounds:</strong> that yearly limit doesn't apply. Section 179 stops at $32,000 for most heavy SUVs in 2026 ($33,100 in 2027), but bonus depreciation can cover the rest. For an SUV, truck or van, look for the gross vehicle weight rating on the driver's door frame.</li>
+  <li><strong>50% work use or less:</strong> no fast write-off. You deduct the work share evenly over five years.</li>
+</ul>
+<div class="note"><strong>Check mileage first.</strong> If you take Section 179 or bonus depreciation on a car, you can never use the standard mileage rate for that car. If you drive many miles in a cheap car, the mileage rate often gives more. Compare the two with the <a href="{{SITE}}/mileage-deduction-calculator/">mileage deduction calculator</a> before you choose.</div>
+
+<h2>Two examples</h2>
+<p><strong>Maya's camera.</strong> Maya is a single photographer with $60,000 of profit in 2026. She buys a $3,500 camera and uses it only for work. She deducts all $3,500, which cuts her federal tax by about <strong>$807</strong>: $495 of self-employment tax and $312 of income tax. If she used regular depreciation, she would deduct $700 in the first year and save about $161. The rest would come over the next five years.</p>
+<p><strong>Sam's car.</strong> Sam also has $60,000 of profit. He buys a $40,000 car that weighs less than 6,000 pounds and uses it 60% for work. His work share is $24,000, but the first-year limit is 60% of $20,300, or <strong>$12,180</strong>. That saves about $2,808. The other $11,820 waits for later years. A van over 6,000 pounds at the same price would give the full $24,000 in the first year.</p>
+
+<h2>When it's better to go slow</h2>
+<ul>
+  <li><strong>Your profit is low this year.</strong> A deduction is worth more in a year with higher profit and a higher tax rate.</li>
+  <li><strong>The deduction is bigger than your profit.</strong> A loss lowers tax on your other income, but it can't lower self-employment tax below zero.</li>
+  <li><strong>You may stop using it for work.</strong> If work use of a vehicle or a Section 179 item falls to 50% or less in later years, you may have to pay part of the deduction back as income. If you sell the item, the money you get is usually taxed too.</li>
+</ul>
+<p>Never buy something only for the deduction. In Maya's example the camera still costs her about $2,693 after the tax she saves.</p>
+
+<h2>How to claim it</h2>
+<ol>
+  <li><strong>Check the date.</strong> The item must be ready to use for work by December 31, 2026 to count for 2026. Ordering or paying is not enough.</li>
+  <li><strong>Keep proof.</strong> Save the receipt and note your work share. For a vehicle, keep a mileage log.</li>
+  <li><strong>$2,500 rule:</strong> put the cost on Schedule C with your other expenses. Attach a statement titled "Section 1.263(a)-1(f) de minimis safe harbor election" with your name, address and tax ID number, saying that you make the election. Most tax software has a box for it.</li>
+  <li><strong>Section 179 or bonus:</strong> fill in Form 4562. The total goes to the depreciation line of Schedule C.</li>
+</ol>
+<p>Your state may not follow these rules. <a href="{{SITE}}/california-self-employment-tax-calculator/">California</a>, for example, doesn't allow bonus depreciation and caps Section 179 at $25,000.</p>
+
+<h2>Frequently asked questions</h2>
+<div class="faq">
+<details><summary>Can I deduct something I bought with a loan or a credit card?</summary><p>Yes. You can deduct the full work share in the year you start using it, even if you pay it off later. The work share of the interest is a separate expense.</p></details>
+<details><summary>Can I write off a used laptop or car?</summary><p>Yes. Used items qualify for Section 179 and for bonus depreciation, as long as you didn't own them before and didn't buy them from a close family member.</p></details>
+<details><summary>I already owned it and now use it for work. Can I deduct it?</summary><p>Partly. You start from the lower of what you paid and what it's worth on the day you start using it for work. Section 179 is not for things you first used personally in an earlier year. This calculator is only for things you bought and started using for work in the same year.</p></details>
+<details><summary>Do I need an LLC to use Section 179?</summary><p>No. Anyone with self-employment income who files Schedule C can use it. W-2 employees can't use it for things they buy for their job.</p></details>
+<details><summary>I forgot to claim it. Can I fix that?</summary><p>You can choose Section 179 on an amended return. The $2,500 rule is different: you have to choose it on your original return, filed on time, including an extension.</p></details>
+</div>
+
+<p class="sources">Sources: <a href="https://www.irs.gov/publications/p946" rel="nofollow">IRS Publication 946, How To Depreciate Property</a> (2026 Section 179 limits); <a href="https://www.irs.gov/pub/irs-drop/rp-26-35.pdf" rel="nofollow">Rev. Proc. 2026-35</a> (2027 limits); <a href="https://www.irs.gov/pub/irs-drop/rp-26-15.pdf" rel="nofollow">Rev. Proc. 2026-15</a> (2026 vehicle limits); <a href="https://www.irs.gov/instructions/i4562" rel="nofollow">Form 4562 instructions</a>; <a href="https://www.irs.gov/businesses/small-businesses-self-employed/tangible-property-final-regulations" rel="nofollow">IRS, tangible property rules</a> ($2,500 rule); <a href="https://www.irs.gov/taxtopics/tc510" rel="nofollow">IRS Topic 510, Business Use of Car</a>. This is an estimate for planning, not tax advice. It leaves out state tax, credits and the special rule for people who buy most of their equipment in the last three months of the year and use regular depreciation.</p>
+
+<script src="{{SITE}}/assets/tax.js"></script>
+<script src="{{SITE}}/assets/writeoff.js"></script>
+<script>
+(function(){
+  var G=GTK,f=G.fmt,$=function(id){return document.getElementById(id);};
+  function run(){
+    var y=+G.val("taxyear"),kind=G.val("kind"),price=Math.max(0,G.num("price")),qty=Math.max(1,Math.round(G.num("qty"))),use=Math.min(100,Math.max(0,G.num("use")))/100;
+    var o={year:y,status:G.val("status"),profit:G.num("profit"),wages:G.num("wages"),wagesSpouse:G.spouse()};
+    var r=G.writeOff({year:y,kind:kind,price:price,qty:qty,use:use}),b=G.taxAfter(o,0),a=G.taxAfter(o,r.fast),save=b.total-a.total;
+    $("o-save").textContent=f(save); $("o-ded").textContent=f(r.fast); $("o-net").textContent=f(price*qty-save);
+    var rows=[["Total price",f(price*qty)],["Work share, "+G.pct(use,0),f(r.work)],["Deducted in the first year",f(r.fast)]];
+    if(r.later>0.5) rows.push(["Left for later years",f(r.later)]);
+    rows.push(["Self-employment tax saved",f(b.se-a.se)],["Income tax saved",f(b.income-a.income)]);
+    if(!r.half||!r.vehicle){ if(r.slow!=null) rows.push(["If you spread it: first-year deduction",f(r.slow)],["If you spread it: first-year tax saved",f(b.total-G.taxAfter(o,r.slow).total)]); }
+    $("o-table").innerHTML=rows.map(function(x){return "<tr><td>"+x[0]+"</td><td class='n'>"+x[1]+"</td></tr>";}).join("");
+    var m={
+      small:"Each one costs $2,500 or less, so you can use the $2,500 rule. No depreciation form is needed for it.",
+      s179:"Use Section 179 or bonus depreciation on Form 4562.",
+      bonus:"Section 179 needs more than 50% work use, so use bonus depreciation on Form 4562 for the work share.",
+      "half-camera":"A camera used 50% or less for work can't be written off in the first year. You deduct the work share evenly over several years, which this page doesn't work out.",
+      "half-vehicle":"With 50% work use or less there is no fast write-off. You deduct the work share evenly over five years, starting with half a year. The mileage rate is often better.",
+      car:"This uses the first-year limit of "+f(20300*use)+" per vehicle for your work share. If you take it, you can't use the standard mileage rate for this car later.",
+      heavy:"The first-year vehicle limit doesn't apply over 6,000 pounds. If you take this, you can't use the standard mileage rate for this vehicle later."}[r.why];
+    if(kind==="car"&&!r.carFinal) m+=" The IRS has not set the 2027 vehicle limits yet, so this uses the 2026 limits.";
+    if(a.unused>0.5) m+=" "+f(a.unused)+" of the deduction is more than all your income here, so it saves no tax this year. It carries over to later years.";
+    else if(a.loss>0.5) m+=" The deduction is "+f(a.loss)+" more than your profit. That part comes off your wages instead.";
+    if(!(use>0)) m="Enter the share you use for work. If it's 0%, there is nothing to deduct.";
+    $("o-msg").textContent=m;
+  }
+  G.wire(["kind","price","qty","use","status","profit","wages"],run);
+})();
+</script>

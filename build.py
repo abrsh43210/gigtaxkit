@@ -35,6 +35,7 @@ TOOLS = [
     ("/tips-deduction-calculator/", "Tips Deduction Calculator", "How much of your tips you can deduct, up to $25,000, and the tax it saves.", "New deductions for 2025-2028"),
     ("/llc-vs-s-corp-calculator/", "LLC vs. S Corp Calculator", "Whether an S corp saves you tax after payroll and extra costs.", "Rates and business choices"),
     ("/home-office-deduction-calculator/", "Home Office Deduction Calculator", "Simplified vs. regular method, and the tax each one saves.", "Deductions"),
+    ("/section-179-deduction-calculator/", "Section 179 Deduction Calculator", "Bought a laptop, camera or car for work? What you can write off this year, and the tax it saves.", "Deductions"),
     ("/estimated-tax-penalty-calculator/", "Estimated Tax Penalty Calculator", "What missed or late 2026 quarterly payments will cost you.", "What you owe"),
     ("/overtime-deduction-calculator/", "Overtime Deduction Calculator", "How much of your overtime pay you can deduct, up to $12,500, and the tax it saves.", "New deductions for 2025-2028"),
     ("/senior-deduction-calculator/", "Senior Deduction Calculator (65+)", "The new extra $6,000 deduction for people 65 and older, after the income limit.", "New deductions for 2025-2028"),
@@ -81,6 +82,7 @@ def minify_css(css):
 # CSS and the calculator script go inside each page: one download instead of three, so pages show sooner on slow links.
 CSS = minify_css(open(os.path.join(SRC, "assets", "site.css"), encoding="utf-8").read())
 TAX_JS = open(os.path.join(SRC, "assets", "tax.js"), encoding="utf-8").read()
+WRITEOFF_JS = open(os.path.join(SRC, "assets", "writeoff.js"), encoding="utf-8").read()  # only on the Section 179 page
 STATE_JS = open(os.path.join(SRC, "assets", "state.js"), encoding="utf-8").read()  # only on the state tax pages
 EITC_JS = open(os.path.join(SRC, "assets", "eitc.js"), encoding="utf-8").read()  # only on the earned income credit page
 
@@ -192,6 +194,7 @@ def layout(meta, body, path):
     updated_html = f'<p class="updated">Updated {datetime.date.fromisoformat(updated).strftime("%B %-d, %Y")}</p>' if updated else ""
 
     body = body.replace('<script src="{{SITE}}/assets/tax.js"></script>', "<script>" + TAX_JS + "</script>")
+    body = body.replace('<script src="{{SITE}}/assets/writeoff.js"></script>', "<script>" + WRITEOFF_JS + "</script>")
     body = body.replace('<script src="{{SITE}}/assets/state.js"></script>', "<script>" + STATE_JS + "</script>")
     body = body.replace('<script src="{{SITE}}/assets/eitc.js"></script>', "<script>" + EITC_JS + "</script>")
     nd = next_due()
