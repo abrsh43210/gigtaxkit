@@ -1,4 +1,4 @@
-<!--{"path":"/tips-deduction-calculator/","kind":"tool","updated":"2026-12-25",
+<!--{"path":"/tips-deduction-calculator/","kind":"tool","updated":"2027-01-01",
 "title":"No Tax on Tips Calculator (2026 and 2027 Tips Deduction)",
 "description":"Free calculator for the new federal tips deduction. See how much of your tips you can deduct, up to $25,000, and how much income tax it saves for gig drivers, servers and other tipped workers."}-->
 <h1>Tips Deduction Calculator</h1>
@@ -84,7 +84,7 @@
   function run(){
     var se=G.val("where")==="se", st=G.val("status"), inc=G.num("income"), tips=Math.min(G.num("tips"),inc), other=G.num("other");
     document.getElementById("exp-wrap").hidden=!se;
-    var o=se?{status:st,profit:Math.max(0,inc-G.num("expenses")),wages:other,wagesSpouse:G.spouse(),tips:tips}
+    var o=se?{status:st,profit:inc-G.num("expenses"),wages:other,wagesSpouse:G.spouse(),tips:tips}
             :{status:st,profit:0,wages:inc+other,wagesSpouse:G.spouse(),tipsW2:tips};
     var withT=G.estimate(o), noT=G.estimate(Object.assign({},o,{tips:0,tipsW2:0}));
     var save=noT.incomeTax-withT.incomeTax;

@@ -1,4 +1,4 @@
-<!--{"path":"/self-employed-earned-income-credit-calculator/","kind":"tool","updated":"2026-12-26",
+<!--{"path":"/self-employed-earned-income-credit-calculator/","kind":"tool","updated":"2027-01-01",
 "title":"Earned Income Credit Calculator for Self-Employed (2026 and 2027)",
 "description":"Free EITC calculator for freelancers, 1099 contractors and gig drivers. Enter your profit and children to see your earned income credit, and how much of your self-employment tax it covers."}-->
 <h1>Earned Income Credit Calculator for the Self-Employed</h1>
@@ -108,13 +108,11 @@
 (function(){
   var G=GTK,f=G.fmt,$=function(id){return document.getElementById(id);};
   function run(){
-    var st=G.val("status"), kids=+G.val("kids"), profit=G.num("profit"), loss=Math.min(0,profit);
+    var st=G.val("status"), kids=+G.val("kids"), profit=G.num("profit");
     var wages=Math.max(0,G.num("other"))+Math.max(0,G.spouse()), invest=Math.max(0,G.num("invest")), misc=Math.max(0,G.num("misc"));
     $("age-wrap").hidden=kids>0;
-    /* estimate() starts at a profit of zero, so a business loss comes off the wages here, then off the other income. */
-    var own=Math.max(0,G.num("other")), left=own+loss, left2=Math.max(0,G.spouse())+Math.min(0,left);
-    var r=G.estimate({status:st,profit:profit,wages:Math.max(0,left),wagesSpouse:Math.max(0,left2),otherIncome:Math.max(0,invest+misc+Math.min(0,left2))});
-    var earned=wages+profit-r.halfSE, agi=Math.max(0,earned+invest+misc);
+    var r=G.estimate({status:st,profit:profit,wages:Math.max(0,G.num("other")),wagesSpouse:G.spouse(),otherIncome:invest+misc});
+    var earned=wages+profit-r.halfSE, agi=r.agi;
     var c=G.eitc({year:G.Y.year,status:st,kids:kids,earned:earned,agi:agi,invest:invest,ageOk:G.val("ageok")==="1"});
     var net=c.credit-r.total, limit=c.data.end[c.col][c.kids];
     $("o-credit").textContent=f(c.credit);
@@ -124,7 +122,7 @@
     var rows=[[profit<0?"Business loss":"Business profit",profit]];
     if(r.halfSE>0) rows.push(["Deductible half of self-employment tax",-r.halfSE]);
     if(wages>0) rows.push(["Wages",wages]);
-    rows=rows.concat([["Earned income",earned,1],["Adjusted gross income (AGI)",agi],["Income limit for your family",limit],
+    rows=rows.concat([["Earned income",earned,1],["Adjusted gross income (AGI)"+(r.lossCapped?", after the yearly loss limit":""),agi],["Income limit for your family",limit],
       ["Self-employment tax",r.seTax],["Federal income tax",r.incomeTax]]);
     if(r.addlMed>0) rows.push(["Additional Medicare Tax",r.addlMed]);
     rows=rows.concat([["Earned income credit",-c.credit],[net>=0?"Left over, before other credits and payments":"Still owed, before other credits and payments",Math.abs(net),1]]);
