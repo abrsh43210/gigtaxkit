@@ -1,0 +1,148 @@
+<!--{"path":"/self-employed-child-tax-credit-calculator/","kind":"tool","updated":"2027-01-01",
+"title":"Child Tax Credit Calculator for Self-Employed (2026, 2027)",
+"description":"Free child tax credit calculator for freelancers, 1099 contractors and gig drivers. See how much lowers your income tax, and how much can pay self-employment tax or come back as a refund."}-->
+<h1>Child Tax Credit Calculator for the Self-Employed</h1>
+<p class="lede">The child tax credit is worth up to <strong>$2,200</strong> for each child under 17 on your 2026 return. You can get it with only 1099 income. But on a low profit you may not get all of it, because part of the credit depends on how much you earn. Enter your numbers to see your amount.</p>
+{{UPDATED}}
+
+<section class="tool" aria-label="Calculator">
+  <div class="fields">
+    <div><label for="taxyear">Tax year</label><select id="taxyear"><option value="2026">2026 (the return you file in 2027)</option><option value="2027">2027 (plan ahead)</option></select></div>
+    <div><label for="status">Filing status</label>
+      <select id="status"><option value="single">Single</option><option value="hoh" selected>Head of household</option><option value="mfj">Married filing jointly</option><option value="mfs">Married filing separately</option></select></div>
+    <div><label for="kids">Children under 17 <span class="hint">At the end of the year, with a Social Security number valid for work</span></label><input id="kids" inputmode="numeric" value="2"></div>
+    <div><label for="others">Other dependents <span class="hint">Such as a child of 17 or older, or a parent you support</span></label><input id="others" inputmode="numeric" value="0"></div>
+    <div><label for="profit">Net profit from gig or freelance work <span class="hint">After mileage and all other expenses. Use a minus sign for a loss</span></label><div class="money"><input id="profit" inputmode="text" value="30000"></div></div>
+    <div><label for="other">Your W-2 job wages <span class="hint">0 if none</span></label><div class="money"><input id="other" inputmode="decimal" value="0"></div></div>
+    {{SPOUSE}}
+    <div><label for="misc">Other taxable income <span class="hint">Such as interest, unemployment pay or a pension</span></label><div class="money"><input id="misc" inputmode="decimal" value="0"></div></div>
+  </div>
+  {{MORE}}
+  <div class="results">
+    <div class="big" aria-live="polite">
+      <div class="stat"><b id="o-total">-</b><small>Your estimated child tax credit</small></div>
+      <div class="stat alt"><b id="o-refund">-</b><small>Part that can pay self-employment tax or be refunded</small></div>
+      <div class="stat alt"><b id="o-net">-</b><small id="o-net-label">Federal tax left after this credit</small></div>
+    </div>
+    <table><tbody id="o-table"></tbody></table>
+    <p id="o-msg" class="note"></p>
+  </div>
+</section>
+
+<h2>How much the credit is</h2>
+<table>
+  <thead><tr><th></th><th class="n">2026</th><th class="n">2027</th></tr></thead>
+  <tbody>
+    <tr><td>Most you can get for each child under 17</td><td class="n">$2,200</td><td class="n">$2,300</td></tr>
+    <tr><td>Most of it that can be refunded, for each child</td><td class="n">$1,700</td><td class="n">$1,800</td></tr>
+    <tr><td>Credit for each other dependent, never refunded</td><td class="n">$500</td><td class="n">$500</td></tr>
+    <tr><td>Income where it starts to shrink, married filing jointly</td><td class="n">$400,000</td><td class="n">$400,000</td></tr>
+    <tr><td>Income where it starts to shrink, everyone else</td><td class="n">$200,000</td><td class="n">$200,000</td></tr>
+  </tbody>
+</table>
+<p>Above the income limit, you lose $50 for each extra $1,000 or part of $1,000. Income here means your adjusted gross income, after half of your self-employment tax comes off.</p>
+
+<h2>Does it pay self-employment tax?</h2>
+<p>Only part of it does. The credit works in two steps:</p>
+<ol>
+  <li><strong>First it cancels income tax.</strong> This step can't touch self-employment tax.</li>
+  <li><strong>Then the refundable part is added.</strong> It is called the additional child tax credit. It counts like a payment, so it can cover your self-employment tax, and anything left over is usually refunded to you.</li>
+</ol>
+<p>The second step has two limits. It can't be more than $1,700 for each child, and it can't be more than <strong>15% of your earned income above $2,500</strong>. Your earned income is your profit minus the deductible half of your self-employment tax, plus any wages.</p>
+<p>So many gig workers with a low profit don't get the full credit. The part you can't use is gone. It doesn't carry over to next year.</p>
+
+<h2>What you get at different profits</h2>
+<p>For a 2026 head of household return with two children, worth up to $4,400, and no other income:</p>
+<table>
+  <thead><tr><th class="n">Profit</th><th class="n">Lowers income tax</th><th class="n">Refundable part</th><th class="n">Total credit</th></tr></thead>
+  <tbody>
+    <tr><td class="n">$10,000</td><td class="n">$0</td><td class="n">$1,019</td><td class="n">$1,019</td></tr>
+    <tr><td class="n">$20,000</td><td class="n">$0</td><td class="n">$2,413</td><td class="n">$2,413</td></tr>
+    <tr><td class="n">$30,000</td><td class="n">$298</td><td class="n">$3,400</td><td class="n">$3,698</td></tr>
+    <tr><td class="n">$40,000</td><td class="n">$1,042</td><td class="n">$3,358</td><td class="n">$4,400</td></tr>
+    <tr><td class="n">$60,000</td><td class="n">$2,681</td><td class="n">$1,719</td><td class="n">$4,400</td></tr>
+  </tbody>
+</table>
+
+<h2>Example</h2>
+<p>Andre drives for two apps and files as head of household with two children. His 2026 profit after mileage is $30,000. He owes $298 of income tax and $4,239 of self-employment tax.</p>
+<p>The credit first cancels the $298. His earned income is $27,881, and 15% of the part above $2,500 is $3,807. That is more than the limit of $3,400 for two children, so he gets <strong>$3,400</strong>. His total is $3,698, and $702 of the full $4,400 goes unused. He still owes $839, before any other credit.</p>
+<p>At this income he should also check the earned income credit. With two children it would be $6,477 for him, which turns the $839 bill into a refund. Our <a href="{{SITE}}/self-employed-earned-income-credit-calculator/">earned income credit calculator</a> works it out. You can get both credits.</p>
+
+<h2>Who counts as a qualifying child</h2>
+<ul>
+  <li><strong>Age.</strong> Under 17 at the end of the year. A child who turns 17 in December doesn't count, but can bring the $500 credit.</li>
+  <li><strong>Family.</strong> Your son, daughter, stepchild, foster child, brother, sister, or a descendant of one of them, such as a grandchild or niece.</li>
+  <li><strong>Home.</strong> The child lived with you for more than half the year, with some exceptions.</li>
+  <li><strong>Support.</strong> The child didn't pay for more than half of their own support, and you claim them as your dependent.</li>
+  <li><strong>Status.</strong> The child is a US citizen, US national or US resident alien, and doesn't file a joint return, except only to get back tax that was withheld or paid.</li>
+  <li><strong>Social Security numbers.</strong> The child needs one that is valid for work and issued by the due date of your return, including extensions. So do you. On a joint return, one spouse with a valid number is enough, and the other can use an ITIN.</li>
+</ul>
+<p>A dependent with an ITIN, or one who is 17 or older, can't bring the $2,200 but may bring the $500 credit for other dependents.</p>
+
+<h2>Three things that surprise gig workers</h2>
+<ul>
+  <li><strong>More deductions can mean a smaller credit.</strong> Each business expense lowers your earned income, and on a low profit that lowers the refundable part. The same expense lowers your self-employment tax by about as much, and you have to claim every expense you're allowed.</li>
+  <li><strong>The tips deduction may save you less than you think.</strong> It only lowers income tax. If the child tax credit already cancels your income tax, there may be little or nothing left for the deduction to save.</li>
+  <li><strong>A loss counts.</strong> If your business lost money, the loss comes off your wages and can shrink the refundable part.</li>
+</ul>
+
+<h2>How to claim it</h2>
+<ol>
+  <li>File Form 1040, even if your income is so low that you don't have to file. List each child and their Social Security number.</li>
+  <li>Attach <strong>Schedule 8812</strong>, with Schedule C and Schedule SE for your gig work.</li>
+  <li>If you claim the refundable part, also attach the new <strong>Schedule 3-A</strong>. It asks whether you, or your spouse on a joint return, are a US citizen, US national or "qualified alien", a group that includes green card holders. If not, the credit can still pay your own tax, but the rest isn't refunded. We checked a draft of this form, so read the final instructions before you file.</li>
+  <li>Expect the refund after <strong>mid-February</strong>. By law the IRS can't send any part of a refund with the refundable part before then. Filing online with direct deposit is the fastest way.</li>
+</ol>
+<p>Our <a href="{{SITE}}/guides/tax-filing-checklist/">tax filing checklist</a> covers the rest of the return.</p>
+
+<h2>Frequently asked questions</h2>
+<div class="faq">
+<details><summary>Can I get the child tax credit with only 1099 income?</summary><p>Yes. Profit from self-employment is earned income, so you don't need a W-2 job. To get the refundable part, your earned income has to be more than $2,500.</p></details>
+<details><summary>What profit do I need to get the full refundable part?</summary><p>For 2026, about $14,900 with one child, $27,100 with two and $39,300 with three, if you have no wages. Below that, each extra $100 of profit adds about $14 to the credit.</p></details>
+<details><summary>We are divorced. Who claims the child?</summary><p>Usually the parent the child lived with for more nights. That parent can sign Form 8332 and let the other parent claim the child tax credit. The earned income credit can't be passed on this way.</p></details>
+<details><summary>Can I claim it if I'm married and file separately?</summary><p>Yes, if the child is your dependent. Your income limit is $200,000. Only one of you can claim each child.</p></details>
+<details><summary>I have three or more children. Is there another way to work it out?</summary><p>Yes. Schedule 8812 also lets you use the Social Security and Medicare taxes you paid, minus your earned income credit. For most people the 15% method gives more. The other way can help only if you earned less than about $5,200 and don't get the earned income credit. This calculator uses the 15% method.</p></details>
+<details><summary>What does this calculator leave out?</summary><p>Other credits that lower your income tax first, such as those for child care, education and retirement savings. With those, less of this credit is used against income tax, and more may move to the refundable part. It also leaves out foreign income, Puerto Rico rules and combat pay. If you file Form 2555, you can't get the refundable part.</p></details>
+<details><summary>What if I make a mistake?</summary><p>If the IRS turns down your claim, you may have to file Form 8862 to claim the credit again. If it finds you ignored the rules on purpose or carelessly, you can lose the credit for 2 years. For fraud it is 10 years.</p></details>
+</div>
+
+<p class="sources">Sources: <a href="https://www.irs.gov/credits-deductions/individuals/child-tax-credit" rel="nofollow">IRS, child tax credit</a>; <a href="https://www.irs.gov/pub/irs-pdf/f1040s8.pdf" rel="nofollow">2026 Schedule 8812</a> and its <a href="https://www.irs.gov/pub/irs-pdf/i1040s8.pdf" rel="nofollow">instructions</a>; <a href="https://www.irs.gov/pub/irs-drop/rp-25-32.pdf" rel="nofollow">IRS Rev. Proc. 2025-32, section 4.05</a> (2026 amounts); <a href="https://www.irs.gov/pub/irs-drop/rp-26-35.pdf" rel="nofollow">IRS Rev. Proc. 2026-35, section 3.05</a> (2027 amounts); <a href="https://www.law.cornell.edu/uscode/text/26/24" rel="nofollow">26 U.S. Code section 24</a>; <a href="https://www.irs.gov/pub/irs-dft/f1040s3a--dft.pdf" rel="nofollow">2026 Schedule 3-A (draft)</a> and the <a href="https://www.federalregister.gov/documents/2026/12/23/2026-26208/application-of-the-personal-responsibility-and-work-opportunity-reconciliation-act-of-1996-to-the" rel="nofollow">final rule behind it</a>; <a href="https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit/when-to-expect-your-refund-if-you-claimed-the-earned-income-tax-credit-or-additional-child-tax-credit" rel="nofollow">IRS, when to expect your refund</a>; <a href="https://www.irs.gov/tax-professionals/eitc-central/divorced-and-separated-parents" rel="nofollow">IRS, divorced and separated parents</a>. This is an estimate for planning, not tax advice.</p>
+
+<script src="{{SITE}}/assets/tax.js"></script>
+<script src="{{SITE}}/assets/ctc.js"></script>
+<script>
+(function(){
+  var G=GTK,f=G.fmt,$=function(id){return document.getElementById(id);};
+  function run(){
+    var st=G.val("status"), profit=G.num("profit"), own=Math.max(0,G.num("other")), wages=own+Math.max(0,G.spouse());
+    var r=G.estimate(Object.assign({status:st,profit:profit,wages:own,wagesSpouse:G.spouse(),otherIncome:Math.max(0,G.num("misc"))},G.extras()));
+    var earned=Math.max(0,wages+profit-r.halfSE);
+    var c=G.ctc({year:G.Y.year,status:st,kids:G.num("kids"),others:G.num("others"),agi:r.agi,earned:earned,incomeTax:r.incomeTax});
+    var net=r.total-c.total;
+    $("o-total").textContent=f(c.total);
+    $("o-refund").textContent=f(c.refund);
+    $("o-net").textContent=f(Math.abs(net));
+    $("o-net-label").textContent=net>=0?"Federal tax left after this credit":"Left over after the credit pays your tax";
+    var rows=[["Full credit for your family",c.full]];
+    if(c.cut>0) rows.push(["Cut because income is over "+f(c.limit),-c.cut]);
+    rows=rows.concat([["Used against your income tax of "+f(r.incomeTax),c.used],["Credit left after that",c.left]]);
+    if(c.kids>0&&c.left>0) rows=rows.concat([["Earned income",earned],["Limit 1: 15% of earned income above $2,500",c.byEarned],
+      ["Limit 2: "+f(c.data.refund)+" for each child",c.cap],["Refundable part (the smallest amount)",c.refund]]);
+    rows.push(["Your credit",c.total,1]);
+    rows=rows.concat([["Income tax",r.incomeTax],["Self-employment tax",r.seTax]]);
+    if(r.addlMed>0) rows.push(["Additional Medicare Tax",r.addlMed]);
+    rows.push([net>=0?"Tax left, before other credits and payments":"Left over, before other credits and payments",Math.abs(net),1]);
+    $("o-table").innerHTML=rows.map(function(x){return "<tr"+(x[2]?" class='total'":"")+"><td>"+x[0]+"</td><td class='n'>"+f(x[1])+"</td></tr>";}).join("");
+    var m;
+    if(!c.full) m="Enter at least one child or other dependent to see a credit.";
+    else if(c.cut>=c.full) m="Your income is too high for this credit.";
+    else if(c.lost<1) m=c.cut>0?"You get all of the credit that is left after the income limit.":"You get the full credit for your family.";
+    else if(!c.kids) m=f(c.lost)+" goes unused, because the credit for other dependents can only lower income tax. It doesn't carry over.";
+    else if(c.byEarned<Math.min(c.left,c.cap)) m=f(c.lost)+" goes unused this year, because the refundable part grows with your earned income. It doesn't carry over."+(c.partB?" With three or more children, a second method on Schedule 8812 may give you a little more if you don't get the earned income credit.":"");
+    else m=f(c.lost)+" goes unused this year, because you already get the largest refundable part, "+f(c.data.refund)+" for each child. It doesn't carry over.";
+    $("o-msg").textContent=m;
+  }
+  G.wire(["status","kids","others","profit","other","misc"],run);
+})();
+</script>
