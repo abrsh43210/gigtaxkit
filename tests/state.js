@@ -4,7 +4,7 @@ const fs = require("fs"), path = require("path");
 global.window = {}; global.location = { pathname: "/" };
 ["tax", "state"].forEach(f => new Function("window", "location", fs.readFileSync(path.join(__dirname, "../src/assets/" + f + ".js"), "utf8"))(window, location));
 const T = window.GTS; let bad = 0, n = 0;
-function is(name, got, want, tol) { n++; if (Math.abs(got - want) > (tol || 0.6)) { bad++; console.log("FAIL " + name + ": got " + got + ", want " + want); } }
+function is(name, got, want, tol) { n++; if (!(Math.abs(got - want) <= (tol == null ? 0.6 : tol))) { bad++; console.log("FAIL " + name + ": got " + got + ", want " + want); } }
 const s = (code, o) => T.state(code, o);
 
 // The profit table on each page: [profit, single, joint, single state + federal]
@@ -58,6 +58,26 @@ is("IL no exemption over $250,000", s("IL", { otherIncome: 260000 }).ded, 0);
 is("NJ page: Priya", s("NJ", { profit: 60000 }).tax, 1767); is("NJ nothing at $10,000", s("NJ", { profit: 10000 }).tax, 0);
 // Georgia and North Carolina
 is("GA page: Marcus", s("GA", { profit: 40000, tips: 3000 }).tax, 1019); is("NC page: Tasha", s("NC", { profit: 60000, status: "mfj", deps: 2 }).tax, 1008);
+
+// Year 2027: New York base amounts printed in Tax Law 601 for 2027-2032 (the law rounds them to the dollar)
+const ny27 = (x, st) => s("NY", { otherIncome: x + { single: 8000, mfj: 16050, hoh: 11200 }[st], status: st, year: 2027 }).state;
+[["single", 8500, 323], ["single", 11700, 461], ["single", 13900, 572], ["single", 80650, 4110], ["mfj", 17150, 652], ["mfj", 23600, 929], ["mfj", 27900, 1146],
+ ["hoh", 12800, 486], ["hoh", 17650, 695], ["hoh", 20900, 859]].forEach(c => is("NY 2027 " + c[0] + " " + c[1], ny27(c[1], c[0]), c[2], 1.1));
+is("NY 2027 high rates stay", s("NY", { otherIncome: 400000, year: 2027 }).rate, .0685, 1e-9);
+is("NC 2027 rate", s("NC", { profit: 60000, year: 2027 }).tax, s("NC", { profit: 60000, year: 2027 }).taxable * .0349);
+const ph27 = s("PA", { profit: 40000, gross: 50000, philly: true, year: 2027 });
+is("Philadelphia 2027", ph27.city, 40000 * .0373 + 50000 * .00139 + 40000 * .056 * .4, 0.01);
+// A business loss: no negative state tax, and no cut to wages in Pennsylvania and New Jersey
+["CA", "GA", "IL", "NJ", "NY", "NC", "PA"].forEach(c => { const l = s(c, { profit: -20000, tips: 3000, wages: 50000, area: "nyc", cityWork: true }), z = s(c, { profit: 0, wages: 50000, area: "nyc", cityWork: true });
+  if (c === "PA" || c === "NJ") is(c + " loss leaves wages taxed", l.tax, z.tax, 0.01); else is(c + " loss lowers tax", l.tax < z.tax && l.tax >= 0 ? 1 : 0, 1, 0);
+  is(c + " only a loss: no tax", s(c, { profit: -20000 }).tax, 0, 0); });
+is("NJ extra exemption at 65", s("NJ", { profit: 60000 }).ded + 1000, s("NJ", { profit: 60000, over65: 1 }).ded);
+// The state table on the self-employment tax calculator page
+const main = fs.readFileSync(path.join(__dirname, "../src/pages/self-employment-tax-calculator.html"), "utf8"), fed60 = window.GTK.estimate({ profit: 60000 }).total;
+[["California", "CA"], ["Georgia", "GA"], ["Illinois", "IL"], ["New Jersey", "NJ"], ["New York, outside the city", "NY"], ["New York City", "NY", { area: "nyc", cityWork: true }],
+ ["North Carolina", "NC"], ["Pennsylvania, with 1% local tax", "PA", { rate: .01 }], ["Philadelphia", "PA", { philly: true }]].forEach(c => {
+  const m = main.match(new RegExp("<tr><td>" + c[0] + '</td><td class="n">\\$([\\d,]+)</td><td class="n">\\$([\\d,]+)</td></tr>')), t = s(c[1], Object.assign({ profit: 60000, gross: 68000 }, c[2])).tax;
+  is("main page " + c[0], t, m ? +m[1].replace(",", "") : NaN); is("main page with federal " + c[0], t + fed60, m ? +m[2].replace(",", "") : NaN); });
 
 console.log(bad ? bad + " of " + n + " checks failed" : "All " + n + " checks passed");
 process.exit(bad ? 1 : 0);
