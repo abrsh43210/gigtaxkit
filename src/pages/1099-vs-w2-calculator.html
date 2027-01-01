@@ -1,13 +1,13 @@
 <!--{"path":"/1099-vs-w2-calculator/","kind":"tool","updated":"2027-01-01",
 "title":"1099 vs W-2 Calculator: Compare a Contract Rate to a Salary",
-"description":"Compare a 1099 contractor rate with a W-2 salary offer after 2026 taxes, benefits and paid time off, and find the contract rate that breaks even."}-->
+"description":"Compare a 1099 contractor rate with a W-2 salary offer after 2026 or 2027 taxes, benefits and paid time off, and find the contract rate that breaks even."}-->
 <h1>1099 vs. W&#8209;2 Calculator</h1>
 <p class="lede">You have a salaried job offer and a contract offer. Which one actually pays more? Enter both. The calculator compares what you keep after federal tax, and counts the benefits and paid days off a contractor doesn't get.</p>
 {{UPDATED}}
 
 <section class="tool" aria-label="Calculator">
   <div class="fields">
-    <div><label for="taxyear">Tax year</label><select id="taxyear"><option value="2026">2026 (the return you file in 2027)</option><option value="2027">2027 (plan ahead)</option></select></div>
+    <div><label for="taxyear">Tax year</label><select id="taxyear" data-flip="2027-01-01"><option value="2026">2026 (the return you file in 2027)</option><option value="2027">2027 (plan ahead)</option></select></div>
     <div><label for="status">Filing status</label>
       <select id="status"><option value="single">Single</option><option value="mfj">Married filing jointly</option><option value="hoh">Head of household</option><option value="mfs">Married filing separately</option></select></div>
   </div>
@@ -38,7 +38,7 @@
 <h2>What the comparison counts</h2>
 <ul>
   <li><strong>Payroll tax.</strong> An employee pays 7.65% (6.2% Social Security plus 1.45% Medicare) and the employer pays the other 7.65%. A contractor pays the full 15.3% as self-employment tax on 92.35% of profit, then deducts half of it.</li>
-  <li><strong>Income tax.</strong> Both are figured on 2026 brackets with the standard deduction. The contractor also gets the 20% QBI deduction, which narrows the gap.</li>
+  <li><strong>Income tax.</strong> Both are figured on the brackets for the year you pick with the standard deduction. The contractor also gets the 20% QBI deduction, which narrows the gap.</li>
   <li><strong>Benefits.</strong> Count only what you would really use or would otherwise buy: the employer's share of health premiums, a 401(k) match, and maybe life or disability insurance. Benefits are mostly untaxed, so they count at full value.</li>
   <li><strong>Paid time off.</strong> It is already inside the salary. For the contract, set "paid weeks" to the weeks you'll really bill.</li>
   <li><strong>Costs.</strong> A contractor's equipment and software are deductible. Health premiums are partly deductible. Both are subtracted here.</li>

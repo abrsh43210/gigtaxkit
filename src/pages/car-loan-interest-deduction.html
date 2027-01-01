@@ -1,4 +1,4 @@
-<!--{"path":"/car-loan-interest-deduction/","kind":"tool","updated":"2026-12-25",
+<!--{"path":"/car-loan-interest-deduction/","kind":"tool","updated":"2027-01-01",
 "title":"Car Loan Interest Deduction Checker for Gig Drivers (2025-2028)",
 "description":"Check if your car loan qualifies for the new federal car loan interest deduction, up to $10,000, and see how a rideshare or delivery driver should split the interest between Schedule C and the new deduction."}-->
 <h1>Car Loan Interest Deduction Checker</h1>
@@ -16,8 +16,8 @@
       <label class="check"><input type="checkbox" id="q-personal" checked> When I took out the loan, I expected over half of my driving to be personal</label>
     </div>
     <div><label for="taxyear">Tax year</label><select id="taxyear"><option value="2026">2026 (the return you file in 2027)</option><option value="2027">2027 (plan ahead)</option></select></div>
-    <div><label for="interest">Car loan interest paid this year <span class="hint">From your lender's year-end statement</span></label><div class="money"><input id="interest" inputmode="decimal" value="3000"></div></div>
-    <div><label for="bizpct">Business use this year, % <span class="hint">Business miles divided by all miles</span></label><input id="bizpct" inputmode="decimal" value="40"></div>
+    <div><label for="interest">Car loan interest paid in <span data-yr>2026</span> <span class="hint">From your lender's year-end statement</span></label><div class="money"><input id="interest" inputmode="decimal" value="3000"></div></div>
+    <div><label for="bizpct">Business use in <span data-yr>2026</span>, % <span class="hint">Business miles divided by all miles</span></label><input id="bizpct" inputmode="decimal" value="40"></div>
     <div><label for="method">How you deduct driving costs</label>
       <select id="method"><option value="std">Standard mileage rate</option><option value="actual">Actual expenses</option></select></div>
     <div><label for="profit">Gig or 1099 profit <span class="hint">After other expenses, before car loan interest</span></label><div class="money"><input id="profit" inputmode="decimal" value="25000"></div></div>

@@ -1,4 +1,4 @@
-<!--{"path":"/freelance-hourly-rate-calculator/","kind":"tool","updated":"2026-12-25",
+<!--{"path":"/freelance-hourly-rate-calculator/","kind":"tool","updated":"2027-01-01",
 "title":"Freelance Hourly Rate Calculator (After Taxes and Time Off)",
 "description":"Find the hourly rate you need as a freelancer or contractor to reach your take-home pay goal after self-employment tax, income tax, expenses, unbillable hours and time off."}-->
 <h1>Freelance Hourly Rate Calculator</h1>
@@ -7,7 +7,7 @@
 
 <section class="tool" aria-label="Calculator">
   <div class="fields">
-    <div><label for="taxyear">Tax year</label><select id="taxyear"><option value="2026">2026 (the return you file in 2027)</option><option value="2027">2027 (plan ahead)</option></select></div>
+    <div><label for="taxyear">Tax year</label><select id="taxyear" data-flip="2027-01-01"><option value="2026">2026 (the return you file in 2027)</option><option value="2027">2027 (plan ahead)</option></select></div>
     <div><label for="takehome">Take-home pay you want per year <span class="hint">After all taxes and costs</span></label><div class="money"><input id="takehome" inputmode="decimal" value="60000"></div></div>
     <div><label for="expenses">Yearly business costs <span class="hint">Software, equipment, insurance, health plan, fees</span></label><div class="money"><input id="expenses" inputmode="decimal" value="6000"></div></div>
     <div><label for="hours">Billable hours per week <span class="hint">Paid client work only</span></label><input id="hours" inputmode="decimal" value="25"></div>
@@ -33,7 +33,7 @@
   <li><strong>Time off you pay for yourself.</strong> No paid vacation, holidays or sick days. Six weeks off is a realistic total.</li>
   <li><strong>The employer's share of tax and benefits.</strong> You pay the full 15.3% self-employment tax, plus your own health insurance, retirement savings and equipment.</li>
 </ol>
-<p>This calculator replaces the rule of thumb with your own numbers. It solves for the profit that leaves your take-home amount after the 2026 federal tax rules, including the QBI deduction. Then it adds your costs and divides by the hours you will actually bill.</p>
+<p>This calculator replaces the rule of thumb with your own numbers. It solves for the profit that leaves your take-home amount after the federal tax rules for the year you pick, including the QBI deduction. Then it adds your costs and divides by the hours you will actually bill.</p>
 
 <h2>Using the result</h2>
 <ul>

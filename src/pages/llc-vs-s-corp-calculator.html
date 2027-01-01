@@ -1,4 +1,4 @@
-<!--{"path":"/llc-vs-s-corp-calculator/","kind":"tool","updated":"2026-12-25",
+<!--{"path":"/llc-vs-s-corp-calculator/","kind":"tool","updated":"2027-01-01",
 "title":"LLC vs. S Corp Tax Calculator (2026 and 2027)",
 "description":"Free S corp tax savings calculator. Compare a sole proprietorship or single-member LLC with an S corporation: self-employment tax, payroll tax, income tax and the extra costs, side by side."}-->
 <h1>LLC vs. S Corp Tax Calculator</h1>
@@ -7,7 +7,7 @@
 
 <section class="tool" aria-label="Calculator">
   <div class="fields">
-    <div><label for="taxyear">Tax year</label><select id="taxyear"><option value="2026">2026 (the return you file in 2027)</option><option value="2027">2027 (plan ahead)</option></select></div>
+    <div><label for="taxyear">Tax year</label><select id="taxyear" data-flip="2027-01-01"><option value="2026">2026 (the return you file in 2027)</option><option value="2027">2027 (plan ahead)</option></select></div>
     <div><label for="profit">Business profit before paying yourself <span class="hint">Income minus business expenses</span></label><div class="money"><input id="profit" inputmode="decimal" value="100000"></div></div>
     <div><label for="salary">Salary the S corp pays you <span class="hint">Must be a reasonable wage for your work</span></label><div class="money"><input id="salary" inputmode="decimal" value="50000"></div></div>
     <div><label for="costs">Extra yearly costs of an S corp <span class="hint">Payroll service, tax return, state fees</span></label><div class="money"><input id="costs" inputmode="decimal" value="2000"></div></div>
