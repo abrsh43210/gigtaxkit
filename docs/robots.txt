@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://abrsh43210.github.io/gigtaxkit/sitemap.xml
+Sitemap: https://whatgigsowe.com/sitemap.xml
