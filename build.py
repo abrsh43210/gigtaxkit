@@ -26,7 +26,7 @@ NAV = [("Tools", "/"), ("Self-employment tax", "/self-employment-tax-calculator/
 # Each tool: (path, title, one-line description, home page group). A tool with no group goes under "More calculators".
 TOOL_GROUPS = ["What you owe", "Deductions", "New deductions for 2025-2028", "Rates and business choices", "State taxes", "More calculators"]
 TOOLS = [
-    ("/self-employment-tax-calculator/", "Self-Employment Tax Calculator", "Social Security, Medicare and federal income tax on 1099 income, with the QBI deduction.", "What you owe"),
+    ("/self-employment-tax-calculator/", "Self-Employment Tax Calculator", "Social Security, Medicare, federal income tax and state tax for 16 states on 1099 income.", "What you owe"),
     ("/quarterly-estimated-tax-calculator/", "Quarterly Estimated Tax Calculator", "What to pay each quarter, using the IRS safe-harbor rules.", "What you owe"),
     ("/driver-tax-calculator/", "Rideshare & Delivery Driver Tax Calculator", "Uber, Lyft and DoorDash: tax on your driving and what to save each week.", "What you owe"),
     ("/mileage-deduction-calculator/", "Mileage Deduction Calculator", "Standard mileage vs. actual expenses, and how much tax it saves.", "Deductions"),
@@ -81,7 +81,7 @@ def minify_css(css):
 # CSS and the calculator script go inside each page: one download instead of three, so pages show sooner on slow links.
 CSS = minify_css(open(os.path.join(SRC, "assets", "site.css"), encoding="utf-8").read())
 TAX_JS = open(os.path.join(SRC, "assets", "tax.js"), encoding="utf-8").read()
-STATE_JS = open(os.path.join(SRC, "assets", "state.js"), encoding="utf-8").read()  # only on the state tax pages
+STATE_JS = open(os.path.join(SRC, "assets", "state.js"), encoding="utf-8").read()  # on the state tax pages and the self-employment tax calculator
 EITC_JS = open(os.path.join(SRC, "assets", "eitc.js"), encoding="utf-8").read()  # only on the earned income credit page
 
 
