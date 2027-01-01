@@ -81,7 +81,7 @@ def minify_css(css):
 # CSS and the calculator script go inside each page: one download instead of three, so pages show sooner on slow links.
 CSS = minify_css(open(os.path.join(SRC, "assets", "site.css"), encoding="utf-8").read())
 TAX_JS = open(os.path.join(SRC, "assets", "tax.js"), encoding="utf-8").read()
-STATE_JS = open(os.path.join(SRC, "assets", "state.js"), encoding="utf-8").read()  # on the state tax pages and the self-employment tax calculator
+STATE_JS = open(os.path.join(SRC, "assets", "state.js"), encoding="utf-8").read()  # only on the state tax pages
 EITC_JS = open(os.path.join(SRC, "assets", "eitc.js"), encoding="utf-8").read()  # only on the earned income credit page
 
 
