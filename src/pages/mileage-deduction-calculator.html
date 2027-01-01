@@ -73,7 +73,7 @@
     document.getElementById("late-wrap").hidden=!md.split;
     var rate=miles>0?md.ded/miles:(y==="2025"?0.70:Y.mileage);
     var std=md.ded+extra, st=G.val("status"), profit=G.num("profit"), w=G.num("wages"), sp=G.spouse();
-    var tax=function(p){return G.estimate({status:st,profit:Math.max(0,p),wages:w,wagesSpouse:sp}).total;};
+    var est=function(p){return G.estimate({status:st,profit:p,wages:w,wagesSpouse:sp});}, tax=function(p){return est(p).total;};
     var total=G.num("total"), costs=G.num("costs");
     var share=total>0?Math.min(1,miles/total):0, act=costs*share+extra;
     var best=Math.max(std,act);
@@ -90,6 +90,7 @@
       m+=act>std?"Actual expenses give you "+f(act-std)+" more in deductions (about "+f(saveAct-saveStd)+" less tax), but you need receipts for every cost."
                :"The standard rate is better by "+f(std-act)+" and needs far less paperwork.";
     }
+    var ln=G.lossNote(est(profit-std)); if(ln) m+=" With the standard mileage rate: "+ln.charAt(0).toLowerCase()+ln.slice(1);
     document.getElementById("o-msg").textContent=m;
   }
   G.wire(["year","miles","late","extra","status","profit","wages","total","costs"],run);

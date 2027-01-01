@@ -1,4 +1,4 @@
-<!--{"path":"/1099-vs-w2-calculator/","kind":"tool","updated":"2026-12-25",
+<!--{"path":"/1099-vs-w2-calculator/","kind":"tool","updated":"2027-01-01",
 "title":"1099 vs W-2 Calculator: Compare a Contract Rate to a Salary",
 "description":"Compare a 1099 contractor rate with a W-2 salary offer after 2026 taxes, benefits and paid time off, and find the contract rate that breaks even."}-->
 <h1>1099 vs. W&#8209;2 Calculator</h1>
@@ -66,7 +66,7 @@
 (function(){
   var G=GTK,f=G.fmt;
   function fica(w,st){var Y=G.Y;return Math.min(w,Y.ssWageBase)*0.062+w*0.0145+Math.max(0,w-Y.addlMedicare[st])*0.009;}
-  function contract(rate,hrs,wks,costs,st){var gross=rate*hrs*wks,p=Math.max(0,gross-costs),e=G.estimate({status:st,profit:p});return{gross:gross,profit:p,e:e,keep:p-e.total};}
+  function contract(rate,hrs,wks,costs,st){var gross=rate*hrs*wks,p=gross-costs,e=G.estimate({status:st,profit:p});return{gross:gross,profit:p,e:e,keep:p-e.total};}
   function run(){
     var st=G.val("status"),sal=G.num("salary"),ben=G.num("benefits"),pto=G.num("pto");
     var rate=G.num("rate"),hrs=G.num("hours"),wks=G.num("weeks"),costs=G.num("costs");

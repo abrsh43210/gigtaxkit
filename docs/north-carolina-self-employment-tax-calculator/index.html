@@ -149,7 +149,9 @@
    Long-term care premium limits (section 213(d)(10)): Rev. Proc. 2025-32 sec. 4.27 (2026), Rev. Proc. 2026-35 sec. 3.29 (2027).
    QBI (section 199A): the phase-in cut applies to the 20% of QBI first, then the 20%-of-taxable-income cap.
    Minimum deduction for active QBI (199A(i)): $400 on $1,000+ (2026), $415 on $1,030+ (2027, Rev. Proc. 2026-35).
-   Deducted tips are not QBI (199A(c)(4)(D)). */
+   Deducted tips are not QBI (199A(c)(4)(D)).
+   Business losses: a loss lowers wages and other income, up to a yearly limit (section 461(l)): 2026 $256,000, joint $512,000
+   (Rev. Proc. 2025-32 sec. 4.31); 2027 $264,000, joint $528,000 (Rev. Proc. 2026-35 sec. 3.33). */
 (function (w) {
   "use strict";
   var Y2026 = {
@@ -182,6 +184,8 @@
     addlStd: { single: 2050, hoh: 2050, mfj: 1650, mfs: 1650 },
     /* Most long-term care premium that counts as medical care, per person, by age at the end of the year: [max age, limit]. */
     ltc: [[40, 500], [50, 930], [60, 1860], [70, 4960], [999, 6200]],
+    /* Largest business loss that can lower other income in one year; double on a joint return. */
+    lossCap: 256000,
     nec1099: 2000
   };
   var Y2027 = {
@@ -204,6 +208,7 @@
     carLoan: { cap: 10000, phaseStart: { single: 100000, hoh: 100000, mfs: 100000, mfj: 200000 } },
     addlStd: { single: 2100, hoh: 2100, mfj: 1700, mfs: 1700 },
     ltc: [[40, 500], [50, 945], [60, 1890], [70, 5030], [999, 6290]],
+    lossCap: 264000,
     nec1099: 2100
   };
   var YEARS = { 2026: Y2026, 2027: Y2027 }, cur = Y2026;
@@ -234,7 +239,7 @@
     return { ded: ded, phase: phase };
   }
 
-  /* opts: {status, profit (Schedule C net), wages (the business owner's own W-2 box 1), withholding,
+  /* opts: {status, profit (Schedule C net; below zero = a loss, which comes off wages and other income), wages (the business owner's own W-2 box 1), withholding,
            wagesSpouse (spouse's W-2 pay on a joint return: it does not use up the owner's Social Security cap),
            otherIncome (taxable income that is not wages, such as a pension or interest), otherDeductions (above the line), itemized,
            tips (qualified tips included in profit, for the tips deduction), tipsW2 (qualified tips in W-2 wages),
@@ -246,8 +251,9 @@
                    contributions; they also lower qualified business income)} */
   function estimate(o) {
     var Y = YEARS[o.year] || cur, s = o.status || "single";
-    var profit = Math.max(0, +o.profit || 0), own = Math.max(0, +o.wages || 0);
+    var net = +o.profit || 0, profit = Math.max(0, net), loss = Math.max(0, -net), own = Math.max(0, +o.wages || 0);
     var wages = own + (s === "mfj" ? Math.max(0, +o.wagesSpouse || 0) : 0), otherInc = Math.max(0, +o.otherIncome || 0);
+    var lossMax = Y.lossCap * (s === "mfj" ? 2 : 1), lossUsed = Math.min(loss, lossMax, wages + otherInc);
     var nese = profit * 0.9235;
     if (nese < 400) nese = 0;
     var ssRoom = Math.max(0, Y.ssWageBase - own);
@@ -258,7 +264,7 @@
     var addlMed = Math.max(0, nese - addlRoom) * 0.009;
     var halfSE = seTax / 2;
     var adj = Math.max(0, +o.otherDeductions || 0);
-    var agi = Math.max(0, wages + otherInc + profit - halfSE - adj);
+    var agi = Math.max(0, wages + otherInc - lossUsed + profit - halfSE - adj);
     var ded = Math.max(Y.stdDed[s] + Math.max(0, +o.over65 || 0) * Y.addlStd[s], +o.itemized || 0);
     /* Tips deduction: capped at $25,000 and at the business's net profit, then phased out by MAGI (= AGI here). */
     var tipsDed = 0;
@@ -293,11 +299,22 @@
     var total = incomeTax + seTax + addlMed;
     return {
       nese: nese, seSS: seSS, seMed: seMed, seTax: seTax, addlMed: addlMed, halfSE: halfSE,
+      loss: loss, lossUsed: lossUsed, lossCapped: loss > lossMax && wages + otherInc > lossMax,
       agi: agi, deduction: ded, tipsDed: tipsDed, otDed: otDed, seniorDed: seniorDed, carDed: carDed, qbi: qbi, qbiPhase: phase, taxable: taxable, incomeTax: incomeTax,
       total: total, withholding: Math.max(0, +o.withholding || 0),
       balance: total - Math.max(0, +o.withholding || 0),
       marginal: marginalRate(taxable, s, Y)
     };
+  }
+
+  /* A sentence or two about a business loss, from an estimate() result. Empty when there is no loss. */
+  function lossNote(r) {
+    if (r.loss < 1) return "";
+    return "Your costs are more than your income, so this is a loss of " + fmt(r.loss) + ". " +
+      (r.lossUsed < 1 ? "There is no other income here for it to lower, so it saves no tax this year, but you may be able to use it in a later year."
+        : r.lossCapped ? "Only " + fmt(r.lossUsed) + " of it can lower your other income this year. The rest may carry over to later years."
+        : r.loss - r.lossUsed >= 1 ? "It cancels all of your other income here, and the rest may carry over to later years."
+        : "It is taken off your other income here.") + " This works only if you run the business to make a profit, not as a hobby.";
   }
 
   /* Standard mileage deduction. late = business miles driven in the second half of the year (only used
@@ -426,7 +443,7 @@
     go();
   }
 
-  w.GTK = { spouse: spouse, extras: extras, qbiDeduction: qbiDeduction, Y: Y2026, YEARS: YEARS, setYear: setYear, estimate: estimate, mileageDed: mileageDed, taxOnSideIncome: taxOnSideIncome, bracketTax: bracketTax,
+  w.GTK = { spouse: spouse, extras: extras, qbiDeduction: qbiDeduction, lossNote: lossNote, Y: Y2026, YEARS: YEARS, setYear: setYear, estimate: estimate, mileageDed: mileageDed, taxOnSideIncome: taxOnSideIncome, bracketTax: bracketTax,
             marginalRate: marginalRate, fmt: fmt, pct: pct, num: num, val: val, wire: wire };
 })(window);
 </script>

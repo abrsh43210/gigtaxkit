@@ -27,7 +27,7 @@
 <main id="main"><div class="wrap"><div class="grid"><article><div class="crumbs"><a href="https://gigtaxwise.com/">Home</a></div>
 <h1>Georgia Tax Calculator for 1099 and Gig Income</h1>
 <p class="lede">Georgia cut its income tax in May 2026, and the cut reaches back to January 1. If you worked out your state payments early in the year, they are probably too high. This calculator uses the new rate and the new deductions.</p>
-<p class="updated">Updated December 25, 2026</p>
+<p class="updated">Updated January 1, 2027</p>
 
 <section class="tool" aria-label="Calculator">
   <div class="fields">
@@ -72,7 +72,7 @@
 
 <h2>Tips: a small state break for drivers and stylists</h2>
 <p>Georgia did not adopt the federal tips deduction of up to $25,000. It made its own: the first <strong>$1,750</strong> of cash tips is free of state tax from 2026 through 2028. Tips paid by card or in an app count as "cash" here, as long as the customer chose to give them and your job is on the federal list of tipped occupations and not one of the fields that the federal rule shuts out.</p>
-<p>The law says tips "received by an individual" and is not limited to employees, so this calculator applies it to 1099 workers as well. The Department of Revenue has not yet said so in its own words, so check the 2026 instructions when you file. The most it can save you is $87. The similar $1,750 break for overtime is only for full-time hourly employees.</p>
+<p>The law says tips "received by an individual" and is not limited to employees, so this calculator applies it to 1099 workers as well. The state's 2026 instruction booklet keeps the overtime break to full-time hourly employees, but its only test for tips is that your occupation regularly receives them. It does not name self-employed people either way, so ask the Department of Revenue if you want a firm answer. The most it can save you is $87. The overtime break is also $1,750.</p>
 
 <h2>Worked example: a rideshare driver in Atlanta</h2>
 <p>Marcus is single. After mileage he has $40,000 of profit, and $3,000 of that is tips.</p>
@@ -120,7 +120,7 @@
 <details><summary>Do I pay Georgia tax on out-of-state clients?</summary><p>Yes, if you live in Georgia. Residents report all their profit, wherever the client is. If another state also taxed part of it, you can usually claim a credit.</p></details>
 </div>
 
-<aside class="sources-box" aria-label="Sources and fact check"><h2>Sources and fact check</h2><p>Sources: <a href="https://dor.georgia.gov/taxes/important-tax-updates" rel="nofollow">Georgia DOR, Important Tax Updates</a>; <a href="https://gov.georgia.gov/document/2026-signed-legislation/hb-463/download" rel="nofollow">House Bill 463, as signed</a>; <a href="https://dor.georgia.gov/document/document/2026-employers-tax-guide-updated-september-2026/download" rel="nofollow">2026 Employer's Tax Guide</a>; <a href="https://dor.georgia.gov/rules-policies/income-tax/income-tax-federal-tax-changes" rel="nofollow">Georgia DOR, Federal Tax Changes (QBI and bonus depreciation)</a>; <a href="https://dor.georgia.gov/500-es-individual-and-fiduciary-estimated-tax-payment-voucher" rel="nofollow">Form 500-ES</a>; <a href="https://dor.georgia.gov/document/document/2025-it-511-individual-income-tax-booklet/download" rel="nofollow">IT-511 booklet</a>. This is an estimate for planning, not tax advice.</p><p class="checked">Written and checked by Abraham Fikadu. Figures last checked against Georgia Department of Revenue publications and House Bill 463 on December 25, 2026. Found a mistake? <a href="https://gigtaxwise.com/contact/">Tell us</a> and we will fix it.</p></aside>
+<aside class="sources-box" aria-label="Sources and fact check"><h2>Sources and fact check</h2><p>Sources: <a href="https://dor.georgia.gov/taxes/important-tax-updates" rel="nofollow">Georgia DOR, Important Tax Updates</a>; <a href="https://gov.georgia.gov/document/2026-signed-legislation/hb-463/download" rel="nofollow">House Bill 463, as signed</a>; <a href="https://dor.georgia.gov/document/document/2026-employers-tax-guide-updated-september-2026/download" rel="nofollow">2026 Employer's Tax Guide</a>; <a href="https://dor.georgia.gov/rules-policies/income-tax/income-tax-federal-tax-changes" rel="nofollow">Georgia DOR, Federal Tax Changes (QBI and bonus depreciation)</a>; <a href="https://dor.georgia.gov/500-es-individual-and-fiduciary-estimated-tax-payment-voucher" rel="nofollow">Form 500-ES</a>; <a href="https://dor.georgia.gov/document/document/2026-it-511-individual-income-tax-booklet/download" rel="nofollow">2026 IT-511 booklet</a>. This is an estimate for planning, not tax advice.</p><p class="checked">Written and checked by Abraham Fikadu. Figures last checked against Georgia Department of Revenue publications and House Bill 463 on January 1, 2027. Found a mistake? <a href="https://gigtaxwise.com/contact/">Tell us</a> and we will fix it.</p></aside>
 
 <script>/* GigTaxWise federal tax engine. Tax years 2026 and 2027.
    2027: IRS Rev. Proc. 2026-35 (brackets, standard deduction, QBI thresholds), SSA (2027 wage base $192,300).
@@ -139,7 +139,9 @@
    Long-term care premium limits (section 213(d)(10)): Rev. Proc. 2025-32 sec. 4.27 (2026), Rev. Proc. 2026-35 sec. 3.29 (2027).
    QBI (section 199A): the phase-in cut applies to the 20% of QBI first, then the 20%-of-taxable-income cap.
    Minimum deduction for active QBI (199A(i)): $400 on $1,000+ (2026), $415 on $1,030+ (2027, Rev. Proc. 2026-35).
-   Deducted tips are not QBI (199A(c)(4)(D)). */
+   Deducted tips are not QBI (199A(c)(4)(D)).
+   Business losses: a loss lowers wages and other income, up to a yearly limit (section 461(l)): 2026 $256,000, joint $512,000
+   (Rev. Proc. 2025-32 sec. 4.31); 2027 $264,000, joint $528,000 (Rev. Proc. 2026-35 sec. 3.33). */
 (function (w) {
   "use strict";
   var Y2026 = {
@@ -172,6 +174,8 @@
     addlStd: { single: 2050, hoh: 2050, mfj: 1650, mfs: 1650 },
     /* Most long-term care premium that counts as medical care, per person, by age at the end of the year: [max age, limit]. */
     ltc: [[40, 500], [50, 930], [60, 1860], [70, 4960], [999, 6200]],
+    /* Largest business loss that can lower other income in one year; double on a joint return. */
+    lossCap: 256000,
     nec1099: 2000
   };
   var Y2027 = {
@@ -194,6 +198,7 @@
     carLoan: { cap: 10000, phaseStart: { single: 100000, hoh: 100000, mfs: 100000, mfj: 200000 } },
     addlStd: { single: 2100, hoh: 2100, mfj: 1700, mfs: 1700 },
     ltc: [[40, 500], [50, 945], [60, 1890], [70, 5030], [999, 6290]],
+    lossCap: 264000,
     nec1099: 2100
   };
   var YEARS = { 2026: Y2026, 2027: Y2027 }, cur = Y2026;
@@ -224,7 +229,7 @@
     return { ded: ded, phase: phase };
   }
 
-  /* opts: {status, profit (Schedule C net), wages (the business owner's own W-2 box 1), withholding,
+  /* opts: {status, profit (Schedule C net; below zero = a loss, which comes off wages and other income), wages (the business owner's own W-2 box 1), withholding,
            wagesSpouse (spouse's W-2 pay on a joint return: it does not use up the owner's Social Security cap),
            otherIncome (taxable income that is not wages, such as a pension or interest), otherDeductions (above the line), itemized,
            tips (qualified tips included in profit, for the tips deduction), tipsW2 (qualified tips in W-2 wages),
@@ -236,8 +241,9 @@
                    contributions; they also lower qualified business income)} */
   function estimate(o) {
     var Y = YEARS[o.year] || cur, s = o.status || "single";
-    var profit = Math.max(0, +o.profit || 0), own = Math.max(0, +o.wages || 0);
+    var net = +o.profit || 0, profit = Math.max(0, net), loss = Math.max(0, -net), own = Math.max(0, +o.wages || 0);
     var wages = own + (s === "mfj" ? Math.max(0, +o.wagesSpouse || 0) : 0), otherInc = Math.max(0, +o.otherIncome || 0);
+    var lossMax = Y.lossCap * (s === "mfj" ? 2 : 1), lossUsed = Math.min(loss, lossMax, wages + otherInc);
     var nese = profit * 0.9235;
     if (nese < 400) nese = 0;
     var ssRoom = Math.max(0, Y.ssWageBase - own);
@@ -248,7 +254,7 @@
     var addlMed = Math.max(0, nese - addlRoom) * 0.009;
     var halfSE = seTax / 2;
     var adj = Math.max(0, +o.otherDeductions || 0);
-    var agi = Math.max(0, wages + otherInc + profit - halfSE - adj);
+    var agi = Math.max(0, wages + otherInc - lossUsed + profit - halfSE - adj);
     var ded = Math.max(Y.stdDed[s] + Math.max(0, +o.over65 || 0) * Y.addlStd[s], +o.itemized || 0);
     /* Tips deduction: capped at $25,000 and at the business's net profit, then phased out by MAGI (= AGI here). */
     var tipsDed = 0;
@@ -283,11 +289,22 @@
     var total = incomeTax + seTax + addlMed;
     return {
       nese: nese, seSS: seSS, seMed: seMed, seTax: seTax, addlMed: addlMed, halfSE: halfSE,
+      loss: loss, lossUsed: lossUsed, lossCapped: loss > lossMax && wages + otherInc > lossMax,
       agi: agi, deduction: ded, tipsDed: tipsDed, otDed: otDed, seniorDed: seniorDed, carDed: carDed, qbi: qbi, qbiPhase: phase, taxable: taxable, incomeTax: incomeTax,
       total: total, withholding: Math.max(0, +o.withholding || 0),
       balance: total - Math.max(0, +o.withholding || 0),
       marginal: marginalRate(taxable, s, Y)
     };
+  }
+
+  /* A sentence or two about a business loss, from an estimate() result. Empty when there is no loss. */
+  function lossNote(r) {
+    if (r.loss < 1) return "";
+    return "Your costs are more than your income, so this is a loss of " + fmt(r.loss) + ". " +
+      (r.lossUsed < 1 ? "There is no other income here for it to lower, so it saves no tax this year, but you may be able to use it in a later year."
+        : r.lossCapped ? "Only " + fmt(r.lossUsed) + " of it can lower your other income this year. The rest may carry over to later years."
+        : r.loss - r.lossUsed >= 1 ? "It cancels all of your other income here, and the rest may carry over to later years."
+        : "It is taken off your other income here.") + " This works only if you run the business to make a profit, not as a hobby.";
   }
 
   /* Standard mileage deduction. late = business miles driven in the second half of the year (only used
@@ -416,7 +433,7 @@
     go();
   }
 
-  w.GTK = { spouse: spouse, extras: extras, qbiDeduction: qbiDeduction, Y: Y2026, YEARS: YEARS, setYear: setYear, estimate: estimate, mileageDed: mileageDed, taxOnSideIncome: taxOnSideIncome, bracketTax: bracketTax,
+  w.GTK = { spouse: spouse, extras: extras, qbiDeduction: qbiDeduction, lossNote: lossNote, Y: Y2026, YEARS: YEARS, setYear: setYear, estimate: estimate, mileageDed: mileageDed, taxOnSideIncome: taxOnSideIncome, bracketTax: bracketTax,
             marginalRate: marginalRate, fmt: fmt, pct: pct, num: num, val: val, wire: wire };
 })(window);
 </script>
