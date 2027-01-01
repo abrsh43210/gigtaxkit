@@ -40,6 +40,7 @@ is("Instacart guide: no tips deduction", e({ profit: 22717.5 }).total, 3611);
 is("Schedule C page: Nina SE tax", e({ profit: 32635 }).seTax, 4611);
 is("Schedule C page: Nina income tax", e({ profit: 32635 }).incomeTax, 1138);
 is("Schedule C page: Nina total", e({ profit: 32635 }).total, 5750);
+is("Schedule C page: $9,615 loss with a $50,000 job", side({ profit: -9615, wages: 50000 }), -1154);
 is("Schedule C page: miles forgotten", e({ profit: 37970 }).total - e({ profit: 32635 }).total, 1209);
 
 // Rules
