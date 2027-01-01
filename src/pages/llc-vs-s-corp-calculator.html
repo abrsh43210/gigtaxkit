@@ -82,7 +82,7 @@
     return {fica:ssCo+ssYou+2*med+addl,k1:k1,qbi:qbi,it:it-base,costs:costs,total:ssCo+ssYou+2*med+addl+(it-base)+costs};
   }
   function run(){
-    var st=G.val("status"),p=G.num("profit"),sal=Math.min(G.num("salary"),p),costs=G.num("costs"),w=G.num("wages"),sp=G.spouse();
+    var st=G.val("status"),p=Math.max(0,G.num("profit")),sal=Math.min(G.num("salary"),p),costs=G.num("costs"),w=G.num("wages"),sp=G.spouse();
     var l=G.taxOnSideIncome({status:st,profit:p,wages:w,wagesSpouse:sp}), lr=l.withP, lit=lr.incomeTax-l.noP.incomeTax;
     var s=scorp(st,p,sal,costs,w,sp), save=l.extra-s.total;
     document.getElementById("o-save").textContent=f(save);
