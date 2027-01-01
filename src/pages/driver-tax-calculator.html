@@ -22,13 +22,14 @@
   </div>
   <div class="results">
     <div class="big" aria-live="polite">
-      <div class="stat"><b id="o-tax">-</b><small>Federal tax on your driving</small></div>
+      <div class="stat"><b id="o-tax">-</b><small id="o-tax-l">Federal tax on your driving</small></div>
       <div class="stat"><b id="o-week">-</b><small>Set aside each week</small></div>
       <div class="stat alt"><b id="o-pct">-</b><small>Of every dollar the apps pay</small></div>
       <div class="stat alt"><b id="o-saved">-</b><small>Tax the mileage log saves</small></div>
       <div class="stat alt"><b id="o-tipsaved">-</b><small>Tax the tips deduction saves</small></div>
     </div>
     <table><tbody id="o-table"></tbody></table>
+    <p id="o-msg" class="note" hidden></p>
   </div>
 </section>
 
@@ -76,18 +77,20 @@
     var earn=G.num("earn"),tips=Math.min(G.num("tips"),G.num("earn")),miles=G.num("miles"),fees=G.num("fees"),other=G.num("other"),st=G.val("status"),wages=G.num("wages"),sp=G.spouse(),wk=Math.max(1,G.num("weeks"));
     var lateRaw=G.val("late").replace(/[$,\s]/g,""), md=G.mileageDed(miles,lateRaw===""?null:parseFloat(lateRaw));
     document.getElementById("late-wrap").hidden=!md.split;
-    var mile=md.ded, profit=Math.max(0,earn-mile-fees-other);
+    var mile=md.ded, profit=earn-mile-fees-other;
     var side=G.taxOnSideIncome({status:st,profit:profit,wages:wages,wagesSpouse:sp,tips:tips}), r=side.withP;
-    var noLog=G.taxOnSideIncome({status:st,profit:Math.max(0,earn-fees-other),wages:wages,wagesSpouse:sp,tips:tips}).extra;
+    var noLog=G.taxOnSideIncome({status:st,profit:earn-fees-other,wages:wages,wagesSpouse:sp,tips:tips}).extra;
     var noTips=G.taxOnSideIncome({status:st,profit:profit,wages:wages,wagesSpouse:sp}).extra;
-    document.getElementById("o-tax").textContent=f(side.extra);
-    document.getElementById("o-week").textContent=f(side.extra/wk);
-    document.getElementById("o-pct").textContent=earn>0?G.pct(side.extra/earn,0):"-";
+    document.getElementById("o-tax").textContent=f(Math.abs(side.extra));
+    document.getElementById("o-tax-l").textContent=side.extra<0?"Federal tax your driving loss saves":"Federal tax on your driving";
+    document.getElementById("o-week").textContent=f(Math.max(0,side.extra)/wk);
+    document.getElementById("o-pct").textContent=earn>0?G.pct(Math.max(0,side.extra)/earn,0):"-";
     document.getElementById("o-saved").textContent=f(noLog-side.extra);
     document.getElementById("o-tipsaved").textContent=f(noTips-side.extra);
     var rows=[["Earnings from apps",earn],["Mileage deduction ("+(md.split?Math.round(md.early).toLocaleString("en-US")+" × $"+G.Y.mileage.toFixed(3)+" + "+Math.round(md.late).toLocaleString("en-US")+" × $"+G.Y.mileageLate.toFixed(3)+(md.guessed?", half and half":""):Math.round(miles).toLocaleString("en-US")+" × $"+G.Y.mileage.toFixed(3)+(G.Y.mileageFinal?"":", latest IRS rate until the 2027 rate is set"))+")",-mile],["App fees",-fees],["Other costs",-other],
-      ["Net profit (Schedule C)",profit,1],["Self-employment tax",r.seTax+r.addlMed],["Tips deduction (income tax only)",-r.tipsDed],["Federal income tax (whole return)",r.incomeTax],["Federal tax caused by driving",side.extra,1]];
+      [profit<0?"Net loss (Schedule C)":"Net profit (Schedule C)",profit,1],["Self-employment tax",r.seTax+r.addlMed],["Tips deduction (income tax only)",-r.tipsDed],["Federal income tax (whole return)",r.incomeTax],["Federal tax caused by driving",side.extra,1]];
     document.getElementById("o-table").innerHTML=rows.map(function(x){return "<tr"+(x[2]?" class='total'":"")+"><td>"+x[0]+"</td><td class='n'>"+f(x[1])+"</td></tr>";}).join("");
+    var m=document.getElementById("o-msg"); m.textContent=G.lossNote(r); m.hidden=!m.textContent;
   }
   G.wire(["earn","tips","miles","late","fees","other","status","wages","weeks"],run);
 })();
