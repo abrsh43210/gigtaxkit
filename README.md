@@ -1,4 +1,4 @@
-# GigTaxWise
+# WhatGigsOwe
 
 Free 2026 tax calculators and guides for US freelancers, 1099 contractors and gig drivers.
 A static site with no build tools beyond Python 3. It is built to qualify for Google AdSense.
@@ -30,4 +30,4 @@ Settings are at the top of `build.py`, or you can pass them as environment varia
 
 ## Custom domain
 
-The site address is set in two places that must match: `CNAME` in the repo root (the bare domain) and `SITE_URL` in `build.py`. `build.py` copies `CNAME` into `docs/`, which is where GitHub Pages reads it. The steps for the move to gigtaxwise.com are in `DOMAIN-MOVE.md`.
+The site address is set in two places that must match: `CNAME` in the repo root (the bare domain) and `SITE_URL` in `build.py`. `build.py` copies `CNAME` into `docs/`, which is where GitHub Pages reads it. The steps for the move to whatgigsowe.com are in `DOMAIN-MOVE.md`.

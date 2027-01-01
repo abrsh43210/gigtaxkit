@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://gigtaxwise.com/sitemap.xml
+Sitemap: https://whatgigsowe.com/sitemap.xml
