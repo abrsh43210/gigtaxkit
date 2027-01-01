@@ -41,6 +41,7 @@ TOOLS = [
     ("/car-loan-interest-deduction/", "Car Loan Interest Deduction Checker", "Whether your new-car loan qualifies, and how drivers should split the interest.", "New deductions for 2025-2028"),
     ("/etsy-ebay-seller-tax-calculator/", "Etsy & eBay Seller Tax Calculator", "Profit after fees, cost of goods and shipping, the tax it adds, and whether you get a 1099-K.", "What you owe"),
     ("/self-employed-health-insurance-deduction-calculator/", "Self-Employed Health Insurance Deduction Calculator", "How much of your health, dental and long-term care premiums you can deduct, and the tax it saves.", "Deductions"),
+    ("/premium-tax-credit-calculator/", "Premium Tax Credit Repayment Calculator", "Marketplace health plan? Whether you must pay back your subsidy, and how close you are to the income limit.", "What you owe"),
     ("/self-employed-earned-income-credit-calculator/", "Earned Income Credit Calculator for the Self-Employed", "Your EITC on gig and 1099 income, and how much of your self-employment tax it covers.", "What you owe"),
     ("/california-self-employment-tax-calculator/", "California 1099 Tax Calculator", "State income tax on freelance and gig income, and California's uneven quarterly payments.", "State taxes"),
     ("/new-york-self-employment-tax-calculator/", "New York 1099 Tax Calculator", "State and New York City income tax, the city business tax and the MTA tax on freelance and gig income.", "State taxes"),
@@ -80,6 +81,7 @@ def minify_css(css):
 
 # CSS and the calculator script go inside each page: one download instead of three, so pages show sooner on slow links.
 CSS = minify_css(open(os.path.join(SRC, "assets", "site.css"), encoding="utf-8").read())
+PTC_JS = open(os.path.join(SRC, "assets", "ptc.js"), encoding="utf-8").read()  # only on the premium tax credit page
 TAX_JS = open(os.path.join(SRC, "assets", "tax.js"), encoding="utf-8").read()
 STATE_JS = open(os.path.join(SRC, "assets", "state.js"), encoding="utf-8").read()  # only on the state tax pages
 EITC_JS = open(os.path.join(SRC, "assets", "eitc.js"), encoding="utf-8").read()  # only on the earned income credit page
@@ -191,6 +193,7 @@ def layout(meta, body, path):
     updated = meta.get("updated")
     updated_html = f'<p class="updated">Updated {datetime.date.fromisoformat(updated).strftime("%B %-d, %Y")}</p>' if updated else ""
 
+    body = body.replace('<script src="{{SITE}}/assets/ptc.js"></script>', "<script>" + PTC_JS + "</script>")
     body = body.replace('<script src="{{SITE}}/assets/tax.js"></script>', "<script>" + TAX_JS + "</script>")
     body = body.replace('<script src="{{SITE}}/assets/state.js"></script>', "<script>" + STATE_JS + "</script>")
     body = body.replace('<script src="{{SITE}}/assets/eitc.js"></script>', "<script>" + EITC_JS + "</script>")
