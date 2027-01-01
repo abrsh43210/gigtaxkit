@@ -1,0 +1,160 @@
+<!--{"path":"/irs-payment-plan-calculator/","kind":"tool","updated":"2026-12-26",
+"title":"IRS Payment Plan Calculator for Your 2026 Tax Bill",
+"description":"Can't pay your 2026 taxes in full by April 15, 2027? See the monthly payment, how long it takes, and what IRS interest, penalties and setup fees add."}-->
+<h1>IRS Payment Plan Calculator</h1>
+<p class="lede">No tax is taken out of gig and freelance pay, so the bill in April can be more than you have. The IRS lets most people pay it monthly. Enter what you'll still owe after April 15, 2027 to see the payment and the full cost.</p>
+{{UPDATED}}
+
+<section class="tool" aria-label="Calculator">
+  <div class="fields">
+    <div><label for="owe">Tax you can't pay by April 15, 2027 <span class="hint">What's left after the part you can pay now</span></label><div class="money"><input id="owe" inputmode="decimal" value="4000"></div></div>
+    <div><label for="mode">I want to choose <span class="hint">The other one is worked out for you</span></label><select id="mode"><option value="pay">The monthly payment</option><option value="months">The number of months</option></select></div>
+    <div id="pay-wrap"><label for="pay">Monthly payment <span class="hint">An amount you can keep up</span></label><div class="money"><input id="pay" inputmode="decimal" value="200"></div></div>
+    <div id="months-wrap" hidden><label for="months">Number of months <span class="hint">1 to 120</span></label><input id="months" inputmode="numeric" value="24"></div>
+    <div><label for="fee">How you'll set it up and pay <span class="hint">Low income: 250% of the federal poverty level or less</span></label><select id="fee">
+      <option value="29">$29: online, automatic bank payments</option>
+      <option value="69">$69: online, paying another way</option>
+      <option value="107">$107: phone or mail, automatic bank payments</option>
+      <option value="178">$178: phone or mail, paying another way</option>
+      <option value="0">$0: low income, automatic bank payments</option>
+      <option value="43">$43: low income, paying another way</option></select></div>
+    <div><label for="rate">IRS interest rate, % a year <span class="hint">8% for January to March 2027. It can change every quarter</span></label><input id="rate" inputmode="decimal" value="8"></div>
+  </div>
+  <div class="checks">
+    <label class="check"><input type="checkbox" id="ontime" checked> <span>I'll file my 2026 return on time <span class="hint">By April 15, 2027, or by October 15 with an extension</span></span></label>
+    <label class="check"><input type="checkbox" id="clean"> <span>I filed on time and paid on time for 2023, 2024 and 2025 <span class="hint">Years you didn't have to file count as good. The IRS now skips the late payment penalty after three good years</span></span></label>
+  </div>
+  <div class="results">
+    <div class="big" aria-live="polite">
+      <div class="stat"><b id="o-extra">-</b><small>Extra cost of paying over time</small></div>
+      <div class="stat alt"><b id="o-pay">-</b><small>Monthly payment</small></div>
+      <div class="stat alt"><b id="o-end">-</b><small id="o-endl">Paid off</small></div>
+    </div>
+    <table><tbody>
+      <tr><td>Tax you still owe</td><td class="n" id="t-tax"></td></tr>
+      <tr><td>Interest</td><td class="n" id="t-int"></td></tr>
+      <tr><td>Late payment penalty <span class="hint" id="t-late"></span></td><td class="n" id="t-pen"></td></tr>
+      <tr><td>Setup fee</td><td class="n" id="t-fee"></td></tr>
+      <tr class="total"><td>Total you'll pay</td><td class="n" id="t-tot"></td></tr>
+    </tbody></table>
+    <p id="o-msg" class="note"></p>
+    <h3>Compare other plan lengths</h3>
+    <table><thead><tr><th>Paid off in</th><th class="n">Each month</th><th class="n">Extra cost</th></tr></thead><tbody id="o-cmp"></tbody></table>
+  </div>
+</section>
+
+<p>The calculator starts on April 15, 2027, with the first payment a month later. It keeps the same interest rate for the whole plan. Your real cost will move a little as the rate changes.</p>
+
+<h2>What to do if you can't pay your taxes</h2>
+<ol>
+  <li><strong>File on time anyway.</strong> The late filing penalty is usually 5% of the unpaid tax a month. The late payment penalty is 0.5%. An extension gives you more time to file, but no extra time to pay.</li>
+  <li><strong>Pay what you can by April 15.</strong> Interest and penalties are only charged on what's left.</li>
+  <li><strong>Ask for a plan.</strong> Apply on IRS.gov with the Online Payment Agreement tool. You can also attach <strong>Form 9465</strong> to your return, but the setup fee is higher.</li>
+  <li><strong>Keep up with your 2027 taxes.</strong> See the next section. This is where self-employed people slip.</li>
+</ol>
+
+<h2>The catch for gig workers: your 2027 payments</h2>
+<p>To get a plan and keep it, you have to file on time and pay your new taxes as they come due. For you that means <a href="{{SITE}}/quarterly-estimated-tax-calculator/">quarterly estimated payments</a>. A new unpaid bill next April can end the plan.</p>
+<p>So you'll have two payments to fit in: the plan, and tax on this year's income. Pick a plan payment that leaves room for both. The first 2027 estimated payment is also due on April 15, 2027.</p>
+
+<h2>Which plan fits</h2>
+<table>
+  <thead><tr><th>Plan</th><th>Who can apply online</th><th class="n">Time</th><th class="n">Setup fee</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Short-term</strong></td><td>You owe less than $100,000 in tax, penalties and interest</td><td class="n">Up to 180 days</td><td class="n">$0</td></tr>
+    <tr><td><strong>Long-term</strong> (installment agreement)</td><td>You owe $50,000 or less in tax, penalties and interest, and have filed all your returns</td><td class="n">Monthly, usually up to 10 years</td><td class="n">$29 or $69</td></tr>
+  </tbody>
+</table>
+<p>If you owe $10,000 or less in tax, the IRS has to accept your plan when you meet its rules. The main ones: you'll pay it off within 3 years, you can't pay it all now, and for the past 5 years you filed and paid on time and had no other plan.</p>
+<p>If you owe more than $50,000, you apply by mail or phone and may have to show your finances.</p>
+
+<h3>Setup fees for a long-term plan</h3>
+<table>
+  <thead><tr><th>How you pay</th><th class="n">Online</th><th class="n">Phone or mail</th><th class="n">Low income</th></tr></thead>
+  <tbody>
+    <tr><td>Automatic bank payments (direct debit)</td><td class="n">$29</td><td class="n">$107</td><td class="n">$0</td></tr>
+    <tr><td>Any other way</td><td class="n">$69</td><td class="n">$178</td><td class="n">$43, may be refunded</td></tr>
+  </tbody>
+</table>
+<p>The online direct debit fee went up from $22 to $29 on July 5, 2026. These are the fees on IRS.gov in December 2026. The IRS has <a href="https://www.reginfo.gov/public/do/eAgendaViewRule?pubId=202510&amp;RIN=1545-BR70&amp;operation=OPERATION_PRINT_RULE" rel="nofollow">another fee update planned</a>, so check the amount before you apply.</p>
+
+<h2>What the plan costs</h2>
+<ul>
+  <li><strong>Interest.</strong> 8% a year for January to March 2027, added every day. The IRS sets a new rate each quarter.</li>
+  <li><strong>Late payment penalty.</strong> 0.5% of the unpaid tax for each month or part of a month, up to 25%. It drops to <strong>0.25%</strong> in months when a long-term plan is in effect, if you filed on time. A short-term plan doesn't get the lower rate.</li>
+  <li><strong>Setup fee.</strong> Only for long-term plans.</li>
+</ul>
+
+<h3>New: no late payment penalty after three good years</h3>
+<p>The IRS now has an <strong>Automatic Exemption from Penalty</strong>. If you filed and paid on time for the three years before, it doesn't charge the late filing or late payment penalty on this return. You don't have to ask. For returns due in 2027 or later, it replaces the old "first-time abatement" that you had to request.</p>
+<p>A past penalty for missed quarterly payments doesn't rule you out, and neither does a year when you didn't have to file. You still pay interest.</p>
+
+<h2>Example: Sam owes $4,000</h2>
+<p>Sam drives for two delivery apps and still owes $4,000 on April 15, 2027. Sam files on time and sets up automatic payments online.</p>
+<table>
+  <thead><tr><th>Sam's plan</th><th class="n">Months</th><th class="n">Interest</th><th class="n">Penalty</th><th class="n">Fee</th><th class="n">Extra cost</th></tr></thead>
+  <tbody>
+    <tr><td>$100 a month</td><td class="n">50</td><td class="n">$727</td><td class="n">$205</td><td class="n">$29</td><td class="n">$961</td></tr>
+    <tr><td>$200 a month</td><td class="n">23</td><td class="n">$321</td><td class="n">$105</td><td class="n">$29</td><td class="n">$455</td></tr>
+    <tr><td>$400 a month</td><td class="n">11</td><td class="n">$158</td><td class="n">$55</td><td class="n">$29</td><td class="n">$242</td></tr>
+    <tr><td>$200 a month, with three good years</td><td class="n">22</td><td class="n">$310</td><td class="n">$0</td><td class="n">$29</td><td class="n">$339</td></tr>
+  </tbody>
+</table>
+<p>Paying $400 instead of $200 a month cuts the extra cost almost in half. Three good years of filing and paying on time save Sam about $117.</p>
+
+<h2>Is a plan better than a credit card or a loan?</h2>
+<p>With a long-term plan you pay about 8% interest plus 0.25% a month in penalty, so roughly 11% a year, plus the setup fee. If you have three good years, it's about 8%. Compare that with the yearly rate on your card or loan. Card companies that process tax payments also charge a fee.</p>
+
+<h2>Frequently asked questions</h2>
+<div class="faq">
+<details><summary>What is the minimum monthly payment on an IRS plan?</summary><p>The IRS doesn't publish one flat minimum. On Form 9465, if you leave the amount blank, it divides what you owe by 72 months. Your payment has to clear the bill before the IRS runs out of time to collect, which is usually 10 years.</p></details>
+<details><summary>Will the IRS keep my refund while I'm on a plan?</summary><p>Yes. Any federal refund goes toward what you owe until it's paid. Keep making your monthly payments too.</p></details>
+<details><summary>Can I pay it off early?</summary><p>Yes, and it saves money, because interest and the penalty are charged only on what's left.</p></details>
+<details><summary>What happens if I miss a payment?</summary><p>The IRS can end the plan and start collecting. If you can't make a payment, change the plan before it's late. Changing it online costs $6, and nothing for direct debit plans.</p></details>
+<details><summary>Does an IRS plan cover my state taxes?</summary><p>No. Your state has its own payment plans. Ask your state's tax department.</p></details>
+<details><summary>What if I can't afford any payment?</summary><p>Call the IRS. It can pause collection if paying would leave you unable to cover basic living costs, though interest and penalties keep growing. Some people can settle for less with an offer in compromise.</p></details>
+</div>
+
+<p class="sources">Sources: <a href="https://www.irs.gov/payments/payment-plans-installment-agreements" rel="nofollow">IRS, Payment plans</a>; <a href="https://www.irs.gov/payments/online-payment-agreement-application" rel="nofollow">Online payment agreement</a>; <a href="https://www.irs.gov/instructions/i9465" rel="nofollow">Form 9465 instructions (December 2026)</a>; <a href="https://www.irs.gov/taxtopics/tc202" rel="nofollow">Topic 202, payment options</a>; <a href="https://www.irs.gov/taxtopics/tc653" rel="nofollow">Topic 653, penalties and interest</a>; <a href="https://www.irs.gov/payments/failure-to-pay-penalty" rel="nofollow">Failure to pay penalty</a>; <a href="https://www.irs.gov/payments/administrative-penalty-relief" rel="nofollow">Automatic Exemption from Penalty</a>; <a href="https://www.irs.gov/payments/quarterly-interest-rates" rel="nofollow">Quarterly interest rates</a>; <a href="https://www.taxpayeradvocate.irs.gov/notices/installment-agreements/" rel="nofollow">Taxpayer Advocate, Installment agreements</a>. This is an estimate for planning, not tax advice.</p>
+
+<script src="{{SITE}}/assets/tax.js"></script>
+<script src="{{SITE}}/assets/payplan.js"></script>
+<script>
+(function(){
+  var G=GTK,f=G.fmt,$=function(id){return document.getElementById(id);};
+  function cents(x){return "$"+x.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
+  function when(t){return new Date(t).toLocaleDateString("en-US",{month:"short",year:"numeric",timeZone:"UTC"});}
+  function len(m){return m+(m===1?" month":" months");}
+  function run(){
+    var tax=G.num("owe"),byPay=G.val("mode")==="pay",o={tax:tax,rate:Math.min(Math.max(G.num("rate"),0),30)/100,onTime:$("ontime").checked,clean:$("clean").checked,fee:+G.val("fee")};
+    $("pay-wrap").hidden=!byPay; $("months-wrap").hidden=byPay;
+    if(byPay) o.pay=G.num("pay"); else o.months=Math.min(PAYPLAN.MAX,Math.max(1,Math.round(G.num("months"))));
+    var ok=tax>0,r=ok?PAYPLAN.plan(o):null,bad=!ok||r.never,dash="-";
+    $("o-extra").textContent=bad?dash:f(r.extra);
+    $("o-pay").textContent=ok?cents(r.pay):dash;
+    $("o-end").textContent=bad?dash:when(r.end);
+    $("o-endl").textContent=bad?"Paid off":"Paid off, after "+len(r.months);
+    $("t-tax").textContent=f(tax);
+    $("t-int").textContent=bad?dash:f(r.interest);
+    $("t-pen").textContent=bad?dash:f(r.penalty);
+    $("t-late").textContent=!ok?"":r.late?r.late*100+"% a month":"None, after three good years";
+    $("t-fee").textContent=bad?dash:f(r.fee);
+    $("t-tot").textContent=bad?dash:f(tax+r.extra);
+    var m;
+    if(!ok) m="Enter the tax you can't pay by April 15, 2027.";
+    else if(r.never) m="At "+cents(r.pay)+" a month, this bill isn't paid off within 10 years. The IRS usually has 10 years to collect, so it would ask about your finances before accepting. Try a higher payment.";
+    else if(r.short) m="This fits a short-term plan: paid off within 180 days, with no setup fee.";
+    else m="This is a long-term plan (an installment agreement)."+(r.months===6?" Six monthly payments run just past the 180 days of a free short-term plan. Paying it off in five would avoid the setup fee.":"");
+    if(!bad&&!r.short&&r.months>6){var y=PAYPLAN.plan({tax:tax,rate:o.rate,onTime:o.onTime,clean:o.clean,fee:o.fee,pay:r.pay*1.25});
+      if(r.extra-y.extra>=1) m+=" Paying "+cents(r.pay*1.25)+" a month instead would save about "+f(r.extra-y.extra)+" and finish in "+len(y.months)+".";}
+    if(ok&&tax>50000&&!r.short) m+=" You'd owe more than $50,000, so you can't apply online. Expect the phone or mail fee and questions about your finances.";
+    if(ok&&!o.onTime&&!o.clean) m+=" If you file late, the late filing penalty is usually 5% of the unpaid tax a month. It isn't in this total.";
+    $("o-msg").textContent=m;
+    $("o-cmp").innerHTML=!ok?"":[5,12,24,36,72].map(function(k){
+      var x=PAYPLAN.plan({tax:tax,rate:o.rate,onTime:o.onTime,clean:o.clean,fee:o.fee,months:k});
+      return "<tr><td>"+len(k)+"</td><td class='n'>"+(x.never?dash:cents(x.pay))+"</td><td class='n'>"+(x.never?dash:f(x.extra))+"</td></tr>";
+    }).join("");
+  }
+  G.wire(["owe","mode","pay","months","fee","rate","ontime","clean"],run);
+})();
+</script>

@@ -36,6 +36,7 @@ TOOLS = [
     ("/llc-vs-s-corp-calculator/", "LLC vs. S Corp Calculator", "Whether an S corp saves you tax after payroll and extra costs.", "Rates and business choices"),
     ("/home-office-deduction-calculator/", "Home Office Deduction Calculator", "Simplified vs. regular method, and the tax each one saves.", "Deductions"),
     ("/estimated-tax-penalty-calculator/", "Estimated Tax Penalty Calculator", "What missed or late 2026 quarterly payments will cost you.", "What you owe"),
+    ("/irs-payment-plan-calculator/", "IRS Payment Plan Calculator", "Can't pay your tax bill in full? The monthly payment, and what interest, penalties and fees add.", "What you owe"),
     ("/overtime-deduction-calculator/", "Overtime Deduction Calculator", "How much of your overtime pay you can deduct, up to $12,500, and the tax it saves.", "New deductions for 2025-2028"),
     ("/senior-deduction-calculator/", "Senior Deduction Calculator (65+)", "The new extra $6,000 deduction for people 65 and older, after the income limit.", "New deductions for 2025-2028"),
     ("/car-loan-interest-deduction/", "Car Loan Interest Deduction Checker", "Whether your new-car loan qualifies, and how drivers should split the interest.", "New deductions for 2025-2028"),
@@ -82,6 +83,7 @@ def minify_css(css):
 CSS = minify_css(open(os.path.join(SRC, "assets", "site.css"), encoding="utf-8").read())
 TAX_JS = open(os.path.join(SRC, "assets", "tax.js"), encoding="utf-8").read()
 STATE_JS = open(os.path.join(SRC, "assets", "state.js"), encoding="utf-8").read()  # only on the state tax pages
+PAYPLAN_JS = open(os.path.join(SRC, "assets", "payplan.js"), encoding="utf-8").read()  # only on the payment plan page
 EITC_JS = open(os.path.join(SRC, "assets", "eitc.js"), encoding="utf-8").read()  # only on the earned income credit page
 
 
@@ -193,6 +195,7 @@ def layout(meta, body, path):
 
     body = body.replace('<script src="{{SITE}}/assets/tax.js"></script>', "<script>" + TAX_JS + "</script>")
     body = body.replace('<script src="{{SITE}}/assets/state.js"></script>', "<script>" + STATE_JS + "</script>")
+    body = body.replace('<script src="{{SITE}}/assets/payplan.js"></script>', "<script>" + PAYPLAN_JS + "</script>")
     body = body.replace('<script src="{{SITE}}/assets/eitc.js"></script>', "<script>" + EITC_JS + "</script>")
     nd = next_due()
     body = (body.replace("{{SPOUSE}}", SPOUSE).replace("{{MORE}}", MORE)
