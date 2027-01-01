@@ -125,6 +125,17 @@ def tool_cards():
     return out
 
 
+# The home page shows these guides only, so it stays short on a phone. The guides page and the footer list them all.
+HOME_GUIDES = ["/guides/january-15-estimated-tax-payment/", "/guides/tax-filing-checklist/", "/guides/1099-forms-explained/",
+               "/guides/1099-tax-write-offs/", "/guides/how-much-to-save-for-taxes-1099/", "/guides/new-tax-rules-gig-workers-2026/"]
+
+
+def top_guides():
+    by = {g[0]: g for g in GUIDES}
+    return ('<div class="cards">' + "".join(card(*by[p][:3]) for p in HOME_GUIDES) + "</div>"
+            f'<p><a href="{SITE_URL}/guides/">See all {len(GUIDES)} guides</a></p>')
+
+
 def guide_cards():
     return '<div class="cards">' + "".join(card(*g[:3]) for g in GUIDES) + "</div>"
 
@@ -135,11 +146,14 @@ def url(path):
 
 def layout(meta, body, path):
     title = meta["title"]
-    full_title = title if path == "/" else f"{title} | {SITE_NAME}"
+    full_title = title if path == "/" or len(title) + len(SITE_NAME) + 3 > 60 else f"{title} | {SITE_NAME}"  # Google cuts titles at about 60 letters
     desc = meta.get("description", "")
     nav = "".join(
         f'<a href="{SITE_URL}{p}"{" aria-current=page" if p == path else ""}>{html.escape(n)}</a>' for n, p in NAV)
-    mnav = "".join(f'<a href="{SITE_URL}{p}">{html.escape(t.replace(" Calculator", ""))}</a>' for p, t, *_ in TOOLS) + f'<a href="{SITE_URL}/guides/">All guides</a>'
+    mnav = f'<a href="{SITE_URL}/guides/">All guides</a>'
+    for g in TOOL_GROUPS:
+        links = "".join(f'<a href="{SITE_URL}{t[0]}">{html.escape(t[1].replace(" Calculator", ""))}</a>' for t in TOOLS if group_of(t) == g)
+        mnav += f'<b>{html.escape(g)}</b>{links}' if links else ""
     # The sidebar stays short enough to fit on screen: tools of the same kind first. The footer links to everything.
     here = next((group_of(t) for t in TOOLS if t[0] == path), TOOL_GROUPS[0])
     near = sorted((t for t in TOOLS if t[0] != path), key=lambda t: group_of(t) != here)[:6]
@@ -196,7 +210,7 @@ def layout(meta, body, path):
     body = body.replace('<script src="{{SITE}}/assets/eitc.js"></script>', "<script>" + EITC_JS + "</script>")
     nd = next_due()
     body = (body.replace("{{SPOUSE}}", SPOUSE).replace("{{MORE}}", MORE)
-            .replace("{{TOOL_CARDS}}", tool_cards()).replace("{{GUIDE_CARDS}}", guide_cards())
+            .replace("{{TOOL_CARDS}}", tool_cards()).replace("{{GUIDE_CARDS}}", guide_cards()).replace("{{TOP_GUIDES}}", top_guides())
             .replace("{{NEXT_DUE}}", f"<span data-next-due>{nd[1]}</span>").replace("{{NEXT_NTH}}", f"<span data-next-nth>{nd[2]}</span>")
             .replace("{{NEXT_YEAR}}", f"<span data-next-year>{nd[3]}</span>"))
     if "data-next-due" in body:
@@ -218,7 +232,7 @@ def layout(meta, body, path):
         chk = f"Figures last checked against {html.escape(meta.get("checked_with", "IRS and SSA publications"))} on {when}. " if when else ""
         return (f'<aside class="sources-box" aria-label="Sources and fact check"><h2>Sources and fact check</h2>'
                 f'<p>{m.group(1)}</p><p class="checked">{who}{chk}Found a mistake? '
-                f'<a href="{SITE_URL}/contact/">Tell us</a> and we will fix it.</p></aside>')
+                f'<a href="{SITE_URL}/contact/">Tell us</a> and we will fix it. See <a href="{SITE_URL}/how-we-calculate/">how we calculate</a>.</p></aside>')
     body = re.sub(r'<p class="sources">(.*?)</p>', sources_box, body, flags=re.S)
 
     # A table wider than the phone screen scrolls inside its own box instead of stretching the page.
@@ -255,6 +269,7 @@ def layout(meta, body, path):
 <meta name="msvalidate.01" content="C99909A7F5CE118C5712D96F6952C9E7">
 <meta name="theme-color" content="#0a84ff">
 <link rel="icon" href="{SITE_URL}/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{SITE_URL}/assets/icon-180.png">
 <style>{CSS}</style>
 {head_extra}{ld_html}
 </head>
@@ -264,7 +279,7 @@ def layout(meta, body, path):
 <main id="main">{('<div class="band"><div class="wrap">' + band + '</div></div>') if band else ''}<div class="wrap">{content}</div></main>
 <footer class="site"><div class="wrap">
 <div class="foot-links"><nav aria-label="All calculators"><h2>Calculators</h2><ul>{foot_tools}</ul></nav><nav aria-label="All guides"><h2>Guides</h2><ul>{foot_guides}</ul></nav></div>
-<p><a href="{SITE_URL}/about/">About</a><a href="{SITE_URL}/contact/">Contact</a><a href="{SITE_URL}/privacy-policy/">Privacy Policy</a><a href="{SITE_URL}/terms/">Terms &amp; Disclaimer</a></p>
+<p><a href="{SITE_URL}/about/">About</a><a href="{SITE_URL}/how-we-calculate/">How we calculate</a><a href="{SITE_URL}/contact/">Contact</a><a href="{SITE_URL}/privacy-policy/">Privacy Policy</a><a href="{SITE_URL}/terms/">Terms &amp; Disclaimer</a></p>
 <p>&copy; {year} {SITE_NAME}. Free estimates for US freelancers, contractors and gig workers. Not tax, legal or financial advice. Federal figures are for tax years 2026 and 2027 and come from IRS and SSA publications. State figures come from each state's tax agency.</p>
 </div></footer>
 </body>
