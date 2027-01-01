@@ -70,5 +70,7 @@ is("QBI half phased in", G.qbiDeduction(200000, 201750 + 37500, "single", 0, G.Y
 is("QBI above the range, wage limit", G.qbiDeduction(200000, 400000, "single", 60000, G.YEARS[2026]).ded, 30000);
 is("Senior deduction at $85,000", e({ otherIncome: 85000, seniors: 1 }).seniorDed, 5400);
 is("Mileage split", G.mileageDed(15000, null, G.YEARS[2026]).ded, 11137.5);
+is("2027 mileage is one rate, 76.5 cents", G.mileageDed(15000, 7500, G.YEARS[2027]).ded, 11475);
+is("2027 mileage rate is final", G.YEARS[2027].mileageFinal ? 1 : 0, 1);
 console.log(bad ? bad + " of " + n + " checks failed" : "All " + n + " checks passed");
 process.exit(bad ? 1 : 0);
