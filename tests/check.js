@@ -42,6 +42,16 @@ is("Instacart guide: no tips deduction", e({ profit: 22717.5 }).total, 3611);
 is("Own wages use up the Social Security cap", e({ wages: 184500, profit: 50000 }).seSS, 0);
 is("Spouse's wages don't", e({ status: "mfj", wagesSpouse: 184500, profit: 50000 }).seSS, 50000 * .9235 * .124);
 is("Spouse's wages count only on a joint return", e({ wagesSpouse: 90000, profit: 50000 }).agi, e({ profit: 50000 }).agi);
+// Business losses (section 461(l) limit: 2026 $256,000, 2027 $264,000, double on a joint return)
+is("Loss comes off wages", e({ profit: -5000, wages: 50000 }).agi, 45000);
+is("Loss lowers tax like $5,000 less pay", side({ profit: -5000, wages: 50000 }), -600);
+is("Loss comes off the spouse's pay and a pension", e({ status: "mfj", profit: -30000, wages: 10000, wagesSpouse: 15000, otherIncome: 8000 }).agi, 3000);
+is("Loss with no other income: no tax", e({ profit: -5000 }).total, 0);
+is("Loss: no SE tax", e({ profit: -5000, wages: 50000 }).seTax, 0);
+is("Loss limit 2026", e({ profit: -300000, wages: 400000 }).agi, 144000);
+is("Loss limit 2026, joint", e({ status: "mfj", profit: -600000, wages: 700000 }).agi, 188000);
+is("Loss limit 2027", e({ year: 2027, profit: -300000, wages: 400000 }).agi, 136000);
+is("Loss gives no tips deduction", e({ profit: -100, tips: 500, wages: 50000 }).tipsDed, 0);
 is("Pension doesn't use up the cap", e({ otherIncome: 200000, profit: 50000 }).seSS, 50000 * .9235 * .124);
 is("Net earnings under $400: no SE tax", e({ profit: 430 }).seTax, 0);
 is("QBI minimum 2026", G.qbiDeduction(1400, 40000, "single", 0, G.YEARS[2026]).ded, 400);

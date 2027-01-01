@@ -84,7 +84,7 @@
   var RULES=[["q-new","the vehicle must be new"],["q-us","its final assembly must be in the US"],["q-type","it must be a car, SUV, van, pickup or motorcycle under 14,000 lbs"],["q-date","the loan must start after 2024"],["q-lien","it must be a loan, not a lease"],["q-personal","you must have expected mostly personal use when you took out the loan"]];
   function tot(r){return r.incomeTax+r.seTax+r.addlMed;}
   function run(){
-    var st=G.val("status"), I=G.num("interest"), pct=Math.min(100,Math.max(0,G.num("bizpct"))), profit=G.num("profit"), wages=G.num("wages"), sp=G.spouse();
+    var st=G.val("status"), I=G.num("interest"), pct=Math.min(100,Math.max(0,G.num("bizpct"))), profit=Math.max(0,G.num("profit")), wages=G.num("wages"), sp=G.spouse();
     var fails=RULES.filter(function(r){return !document.getElementById(r[0]).checked;}), ok=!fails.length;
     var biz=I*pct/100, pers=I-biz, base={status:st,profit:profit,wages:wages,wagesSpouse:sp};
     var b0=G.estimate(base);

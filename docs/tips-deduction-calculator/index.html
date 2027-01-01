@@ -27,7 +27,7 @@
 <main id="main"><div class="wrap"><div class="grid"><article><div class="crumbs"><a href="https://abrsh43210.github.io/gigtaxkit/">Home</a></div>
 <h1>Tips Deduction Calculator</h1>
 <p class="lede">Since 2025, people who work in tipped jobs can deduct up to $25,000 of tips from their income. Enter your tips and income to see how much you can deduct and what it saves you in federal income tax. It works for 1099 workers, such as delivery and rideshare drivers, and for employees with tips on their W-2.</p>
-<p class="updated">Updated December 25, 2026</p>
+<p class="updated">Updated January 1, 2027</p>
 
 <section class="tool" aria-label="Calculator">
   <div class="fields">
@@ -99,7 +99,7 @@
 <details><summary>Does my state also exempt tips?</summary><p>Not always. This is a federal deduction. Some states follow it and some don't, so check your state's rules.</p></details>
 </div>
 
-<aside class="sources-box" aria-label="Sources and fact check"><h2>Sources and fact check</h2><p>Sources: <a href="https://www.irs.gov/faqs/interest-dividends-other-types-of-income/tips/tips-1" rel="nofollow">IRS, which forms tips must be on to be deducted</a>; <a href="https://www.irs.gov/newsroom/the-working-families-tax-cuts-what-gig-economy-workers-should-know" rel="nofollow">IRS: what gig economy workers should know</a>; <a href="https://www.irs.gov/newsroom/what-the-no-tax-on-tips-deduction-means-for-you" rel="nofollow">IRS: what the "no tax on tips" deduction means for you</a>; <a href="https://www.irs.gov/newsroom/treasury-irs-issue-final-regulations-listing-occupations-where-workers-customarily-and-regularly-receive-tips-under-the-one-big-beautiful-bill" rel="nofollow">IRS final list of tipped jobs (T.D. 10044)</a>; <a href="https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts" rel="nofollow">IRS 2027 inflation adjustments</a>. This is an estimate for planning, not tax advice.</p><p class="checked">Written and checked by Abraham Fikadu. Figures last checked against IRS and SSA publications on December 25, 2026. Found a mistake? <a href="https://abrsh43210.github.io/gigtaxkit/contact/">Tell us</a> and we will fix it.</p></aside>
+<aside class="sources-box" aria-label="Sources and fact check"><h2>Sources and fact check</h2><p>Sources: <a href="https://www.irs.gov/faqs/interest-dividends-other-types-of-income/tips/tips-1" rel="nofollow">IRS, which forms tips must be on to be deducted</a>; <a href="https://www.irs.gov/newsroom/the-working-families-tax-cuts-what-gig-economy-workers-should-know" rel="nofollow">IRS: what gig economy workers should know</a>; <a href="https://www.irs.gov/newsroom/what-the-no-tax-on-tips-deduction-means-for-you" rel="nofollow">IRS: what the "no tax on tips" deduction means for you</a>; <a href="https://www.irs.gov/newsroom/treasury-irs-issue-final-regulations-listing-occupations-where-workers-customarily-and-regularly-receive-tips-under-the-one-big-beautiful-bill" rel="nofollow">IRS final list of tipped jobs (T.D. 10044)</a>; <a href="https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts" rel="nofollow">IRS 2027 inflation adjustments</a>. This is an estimate for planning, not tax advice.</p><p class="checked">Written and checked by Abraham Fikadu. Figures last checked against IRS and SSA publications on January 1, 2027. Found a mistake? <a href="https://abrsh43210.github.io/gigtaxkit/contact/">Tell us</a> and we will fix it.</p></aside>
 
 <script>/* GigTaxKit federal tax engine. Tax years 2026 and 2027.
    2027: IRS Rev. Proc. 2026-35 (brackets, standard deduction, QBI thresholds), SSA (2027 wage base $192,300).
@@ -118,7 +118,9 @@
    Long-term care premium limits (section 213(d)(10)): Rev. Proc. 2025-32 sec. 4.27 (2026), Rev. Proc. 2026-35 sec. 3.29 (2027).
    QBI (section 199A): the phase-in cut applies to the 20% of QBI first, then the 20%-of-taxable-income cap.
    Minimum deduction for active QBI (199A(i)): $400 on $1,000+ (2026), $415 on $1,030+ (2027, Rev. Proc. 2026-35).
-   Deducted tips are not QBI (199A(c)(4)(D)). */
+   Deducted tips are not QBI (199A(c)(4)(D)).
+   Business losses: a loss lowers wages and other income, up to a yearly limit (section 461(l)): 2026 $256,000, joint $512,000
+   (Rev. Proc. 2025-32 sec. 4.31); 2027 $264,000, joint $528,000 (Rev. Proc. 2026-35 sec. 3.33). */
 (function (w) {
   "use strict";
   var Y2026 = {
@@ -151,6 +153,8 @@
     addlStd: { single: 2050, hoh: 2050, mfj: 1650, mfs: 1650 },
     /* Most long-term care premium that counts as medical care, per person, by age at the end of the year: [max age, limit]. */
     ltc: [[40, 500], [50, 930], [60, 1860], [70, 4960], [999, 6200]],
+    /* Largest business loss that can lower other income in one year; double on a joint return. */
+    lossCap: 256000,
     nec1099: 2000
   };
   var Y2027 = {
@@ -173,6 +177,7 @@
     carLoan: { cap: 10000, phaseStart: { single: 100000, hoh: 100000, mfs: 100000, mfj: 200000 } },
     addlStd: { single: 2100, hoh: 2100, mfj: 1700, mfs: 1700 },
     ltc: [[40, 500], [50, 945], [60, 1890], [70, 5030], [999, 6290]],
+    lossCap: 264000,
     nec1099: 2100
   };
   var YEARS = { 2026: Y2026, 2027: Y2027 }, cur = Y2026;
@@ -203,7 +208,7 @@
     return { ded: ded, phase: phase };
   }
 
-  /* opts: {status, profit (Schedule C net), wages (the business owner's own W-2 box 1), withholding,
+  /* opts: {status, profit (Schedule C net; below zero = a loss, which comes off wages and other income), wages (the business owner's own W-2 box 1), withholding,
            wagesSpouse (spouse's W-2 pay on a joint return: it does not use up the owner's Social Security cap),
            otherIncome (taxable income that is not wages, such as a pension or interest), otherDeductions (above the line), itemized,
            tips (qualified tips included in profit, for the tips deduction), tipsW2 (qualified tips in W-2 wages),
@@ -215,8 +220,9 @@
                    contributions; they also lower qualified business income)} */
   function estimate(o) {
     var Y = YEARS[o.year] || cur, s = o.status || "single";
-    var profit = Math.max(0, +o.profit || 0), own = Math.max(0, +o.wages || 0);
+    var net = +o.profit || 0, profit = Math.max(0, net), loss = Math.max(0, -net), own = Math.max(0, +o.wages || 0);
     var wages = own + (s === "mfj" ? Math.max(0, +o.wagesSpouse || 0) : 0), otherInc = Math.max(0, +o.otherIncome || 0);
+    var lossMax = Y.lossCap * (s === "mfj" ? 2 : 1), lossUsed = Math.min(loss, lossMax, wages + otherInc);
     var nese = profit * 0.9235;
     if (nese < 400) nese = 0;
     var ssRoom = Math.max(0, Y.ssWageBase - own);
@@ -227,7 +233,7 @@
     var addlMed = Math.max(0, nese - addlRoom) * 0.009;
     var halfSE = seTax / 2;
     var adj = Math.max(0, +o.otherDeductions || 0);
-    var agi = Math.max(0, wages + otherInc + profit - halfSE - adj);
+    var agi = Math.max(0, wages + otherInc - lossUsed + profit - halfSE - adj);
     var ded = Math.max(Y.stdDed[s] + Math.max(0, +o.over65 || 0) * Y.addlStd[s], +o.itemized || 0);
     /* Tips deduction: capped at $25,000 and at the business's net profit, then phased out by MAGI (= AGI here). */
     var tipsDed = 0;
@@ -262,11 +268,22 @@
     var total = incomeTax + seTax + addlMed;
     return {
       nese: nese, seSS: seSS, seMed: seMed, seTax: seTax, addlMed: addlMed, halfSE: halfSE,
+      loss: loss, lossUsed: lossUsed, lossCapped: loss > lossMax && wages + otherInc > lossMax,
       agi: agi, deduction: ded, tipsDed: tipsDed, otDed: otDed, seniorDed: seniorDed, carDed: carDed, qbi: qbi, qbiPhase: phase, taxable: taxable, incomeTax: incomeTax,
       total: total, withholding: Math.max(0, +o.withholding || 0),
       balance: total - Math.max(0, +o.withholding || 0),
       marginal: marginalRate(taxable, s, Y)
     };
+  }
+
+  /* A sentence or two about a business loss, from an estimate() result. Empty when there is no loss. */
+  function lossNote(r) {
+    if (r.loss < 1) return "";
+    return "Your costs are more than your income, so this is a loss of " + fmt(r.loss) + ". " +
+      (r.lossUsed < 1 ? "There is no other income here for it to lower, so it saves no tax this year, but you may be able to use it in a later year."
+        : r.lossCapped ? "Only " + fmt(r.lossUsed) + " of it can lower your other income this year. The rest may carry over to later years."
+        : r.loss - r.lossUsed >= 1 ? "It cancels all of your other income here, and the rest may carry over to later years."
+        : "It is taken off your other income here.") + " This works only if you run the business to make a profit, not as a hobby.";
   }
 
   /* Standard mileage deduction. late = business miles driven in the second half of the year (only used
@@ -395,7 +412,7 @@
     go();
   }
 
-  w.GTK = { spouse: spouse, extras: extras, qbiDeduction: qbiDeduction, Y: Y2026, YEARS: YEARS, setYear: setYear, estimate: estimate, mileageDed: mileageDed, taxOnSideIncome: taxOnSideIncome, bracketTax: bracketTax,
+  w.GTK = { spouse: spouse, extras: extras, qbiDeduction: qbiDeduction, lossNote: lossNote, Y: Y2026, YEARS: YEARS, setYear: setYear, estimate: estimate, mileageDed: mileageDed, taxOnSideIncome: taxOnSideIncome, bracketTax: bracketTax,
             marginalRate: marginalRate, fmt: fmt, pct: pct, num: num, val: val, wire: wire };
 })(window);
 </script>
@@ -405,7 +422,7 @@
   function run(){
     var se=G.val("where")==="se", st=G.val("status"), inc=G.num("income"), tips=Math.min(G.num("tips"),inc), other=G.num("other");
     document.getElementById("exp-wrap").hidden=!se;
-    var o=se?{status:st,profit:Math.max(0,inc-G.num("expenses")),wages:other,wagesSpouse:G.spouse(),tips:tips}
+    var o=se?{status:st,profit:inc-G.num("expenses"),wages:other,wagesSpouse:G.spouse(),tips:tips}
             :{status:st,profit:0,wages:inc+other,wagesSpouse:G.spouse(),tipsW2:tips};
     var withT=G.estimate(o), noT=G.estimate(Object.assign({},o,{tips:0,tipsW2:0}));
     var save=noT.incomeTax-withT.incomeTax;
@@ -431,7 +448,7 @@
 <footer class="site"><div class="wrap">
 <div class="foot-links"><nav aria-label="All calculators"><h2>Calculators</h2><ul><li><a href="https://abrsh43210.github.io/gigtaxkit/self-employment-tax-calculator/">Self-Employment Tax Calculator</a></li><li><a href="https://abrsh43210.github.io/gigtaxkit/quarterly-estimated-tax-calculator/">Quarterly Estimated Tax Calculator</a></li><li><a href="https://abrsh43210.github.io/gigtaxkit/driver-tax-calculator/">Rideshare &amp; Delivery Driver Tax Calculator</a></li><li><a href="https://abrsh43210.github.io/gigtaxkit/mileage-deduction-calculator/">Mileage Deduction Calculator</a></li><li><a href="https://abrsh43210.github.io/gigtaxkit/freelance-hourly-rate-calculator/">Freelance Hourly Rate Calculator</a></li><li><a href="https://abrsh43210.github.io/gigtaxkit/1099-vs-w2-calculator/">1099 vs. W-2 Job Calculator</a></li><li><a href="https://abrsh43210.github.io/gigtaxkit/tips-deduction-calculator/">Tips Deduction Calculator</a></li><li><a href="https://abrsh43210.github.io/gigtaxkit/llc-vs-s-corp-calculator/">LLC vs. S Corp Calculator</a></li><li><a href="https://abrsh43210.github.io/gigtaxkit/home-office-deduction-calculator/">Home Office Deduction Calculator</a></li><li><a href="https://abrsh43210.github.io/gigtaxkit/estimated-tax-penalty-calculator/">Estimated Tax Penalty Calculator</a></li><li><a href="https://abrsh43210.github.io/gigtaxkit/overtime-deduction-calculator/">Overtime Deduction Calculator</a></li><li><a href="https://abrsh43210.github.io/gigtaxkit/senior-deduction-calculator/">Senior Deduction Calculator (65+)</a></li><li><a href="https://abrsh43210.github.io/gigtaxkit/car-loan-interest-deduction/">Car Loan Interest Deduction Checker</a></li><li><a href="https://abrsh43210.github.io/gigtaxkit/etsy-ebay-seller-tax-calculator/">Etsy &amp; eBay Seller Tax Calculator</a></li><li><a href="https://abrsh43210.github.io/gigtaxkit/self-employed-health-insurance-deduction-calculator/">Self-Employed Health Insurance Deduction Calculator</a></li><li><a href="https://abrsh43210.github.io/gigtaxkit/self-employed-earned-income-credit-calculator/">Earned Income Credit Calculator for the Self-Employed</a></li><li><a href="https://abrsh43210.github.io/gigtaxkit/california-self-employment-tax-calculator/">California 1099 Tax Calculator</a></li><li><a href="https://abrsh43210.github.io/gigtaxkit/new-york-self-employment-tax-calculator/">New York 1099 Tax Calculator</a></li><li><a href="https://abrsh43210.github.io/gigtaxkit/pennsylvania-self-employment-tax-calculator/">Pennsylvania 1099 Tax Calculator</a></li><li><a href="https://abrsh43210.github.io/gigtaxkit/illinois-self-employment-tax-calculator/">Illinois 1099 Tax Calculator</a></li><li><a href="https://abrsh43210.github.io/gigtaxkit/new-jersey-self-employment-tax-calculator/">New Jersey 1099 Tax Calculator</a></li><li><a href="https://abrsh43210.github.io/gigtaxkit/georgia-self-employment-tax-calculator/">Georgia 1099 Tax Calculator</a></li><li><a href="https://abrsh43210.github.io/gigtaxkit/north-carolina-self-employment-tax-calculator/">North Carolina 1099 Tax Calculator</a></li></ul></nav><nav aria-label="All guides"><h2>Guides</h2><ul><li><a href="https://abrsh43210.github.io/gigtaxkit/guides/quarterly-estimated-tax-due-dates/">Quarterly Estimated Tax Due Dates for 2026 and 2027</a></li><li><a href="https://abrsh43210.github.io/gigtaxkit/guides/how-much-to-save-for-taxes-1099/">How Much Should You Save for Taxes on 1099 Income?</a></li><li><a href="https://abrsh43210.github.io/gigtaxkit/guides/gig-driver-taxes/">Taxes for Rideshare and Delivery Drivers</a></li><li><a href="https://abrsh43210.github.io/gigtaxkit/guides/uber-driver-taxes/">Uber Driver Taxes for 2026</a></li><li><a href="https://abrsh43210.github.io/gigtaxkit/guides/doordash-taxes/">DoorDash Taxes for 2026</a></li><li><a href="https://abrsh43210.github.io/gigtaxkit/guides/lyft-driver-taxes/">Lyft Driver Taxes for 2026</a></li><li><a href="https://abrsh43210.github.io/gigtaxkit/guides/instacart-shopper-taxes/">Instacart Shopper Taxes for 2026</a></li><li><a href="https://abrsh43210.github.io/gigtaxkit/guides/1099-tax-write-offs/">1099 Tax Write-Offs for Freelancers and Gig Workers</a></li><li><a href="https://abrsh43210.github.io/gigtaxkit/guides/2027-tax-brackets/">2027 Tax Brackets and What Changes for the Self-Employed</a></li><li><a href="https://abrsh43210.github.io/gigtaxkit/guides/no-income-tax-states-freelancers/">No-Income-Tax States: What Freelancers Still Owe</a></li><li><a href="https://abrsh43210.github.io/gigtaxkit/guides/texas-freelancer-taxes/">Texas Taxes for Freelancers and Gig Drivers</a></li><li><a href="https://abrsh43210.github.io/gigtaxkit/guides/florida-freelancer-taxes/">Florida Taxes for Freelancers and Gig Drivers</a></li><li><a href="https://abrsh43210.github.io/gigtaxkit/guides/new-tax-rules-gig-workers-2026/">New Tax Rules for Gig Workers in 2026</a></li><li><a href="https://abrsh43210.github.io/gigtaxkit/guides/january-15-estimated-tax-payment/">January 15, 2027: Your Last Estimated Tax Payment for 2026</a></li><li><a href="https://abrsh43210.github.io/gigtaxkit/guides/1099-forms-explained/">1099 Forms Explained: NEC, K and MISC for 2026 Income</a></li><li><a href="https://abrsh43210.github.io/gigtaxkit/guides/tax-filing-checklist/">Tax Filing Checklist for Freelancers and Gig Drivers</a></li><li><a href="https://abrsh43210.github.io/gigtaxkit/guides/sep-ira-vs-solo-401k/">SEP IRA vs. Solo 401(k): Limits and Deadlines</a></li></ul></nav></div>
 <p><a href="https://abrsh43210.github.io/gigtaxkit/about/">About</a><a href="https://abrsh43210.github.io/gigtaxkit/contact/">Contact</a><a href="https://abrsh43210.github.io/gigtaxkit/privacy-policy/">Privacy Policy</a><a href="https://abrsh43210.github.io/gigtaxkit/terms/">Terms &amp; Disclaimer</a></p>
-<p>&copy; 2026 GigTaxKit. Free estimates for US freelancers, contractors and gig workers. Not tax, legal or financial advice. Federal figures are for tax years 2026 and 2027 and come from IRS and SSA publications. State figures come from each state's tax agency.</p>
+<p>&copy; 2027 GigTaxKit. Free estimates for US freelancers, contractors and gig workers. Not tax, legal or financial advice. Federal figures are for tax years 2026 and 2027 and come from IRS and SSA publications. State figures come from each state's tax agency.</p>
 </div></footer>
 </body>
 </html>
